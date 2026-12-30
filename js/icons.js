@@ -179,6 +179,21 @@
       grad: "linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)",
       glow: "rgba(79, 70, 229, 0.45)",
       svg: `<svg ${S}><rect x="2.5" y="4" width="19" height="16" rx="3" fill="rgba(255,255,255,0.18)"/><polyline points="7 9.5 10.5 12 7 14.5"/><line x1="12.5" y1="14.5" x2="17" y2="14.5"/></svg>`
+    },
+    diagrams: {
+      grad: "linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)",
+      glow: "rgba(139, 92, 246, 0.42)",
+      svg: `<svg ${S}><rect x="3" y="3" width="7" height="6" rx="1.5" fill="rgba(255,255,255,0.24)"/><rect x="14" y="15" width="7" height="6" rx="1.5" fill="rgba(255,255,255,0.24)"/><path d="M10 6h4a2 2 0 0 1 2 2v7"/></svg>`
+    },
+    "sql-sandbox": {
+      grad: "linear-gradient(135deg, #0d9488 0%, #0284c7 100%)",
+      glow: "rgba(13, 148, 136, 0.42)",
+      svg: `<svg ${S}><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="rgba(255,255,255,0.28)"/><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13" fill="rgba(255,255,255,0.14)"/><polygon points="10.5 10.5 15.5 13.5 10.5 16.5 10.5 10.5" fill="currentColor" stroke="none"/></svg>`
+    },
+    whiteboard: {
+      grad: "linear-gradient(135deg, #f59e0b 0%, #ec4899 100%)",
+      glow: "rgba(245, 158, 11, 0.42)",
+      svg: `<svg ${S}><path d="M12 19l7-7 3 3-7 7-3-3z" fill="rgba(255,255,255,0.22)"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" fill="rgba(255,255,255,0.18)"/><circle cx="11" cy="11" r="1.5" fill="currentColor" stroke="none"/></svg>`
     }
   };
 
