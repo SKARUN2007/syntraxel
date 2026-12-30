@@ -174,6 +174,11 @@
       grad: "linear-gradient(135deg, #ef4444 0%, #f59e0b 100%)",
       glow: "rgba(239, 68, 68, 0.4)",
       svg: `<svg ${S}><circle cx="12" cy="13" r="8" fill="rgba(255,255,255,0.2)"/><polyline points="12 9 12 13 15 15"/><line x1="9" y1="2.5" x2="15" y2="2.5"/></svg>`
+    },
+    compiler: {
+      grad: "linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)",
+      glow: "rgba(79, 70, 229, 0.45)",
+      svg: `<svg ${S}><rect x="2.5" y="4" width="19" height="16" rx="3" fill="rgba(255,255,255,0.18)"/><polyline points="7 9.5 10.5 12 7 14.5"/><line x1="12.5" y1="14.5" x2="17" y2="14.5"/></svg>`
     }
   };
 

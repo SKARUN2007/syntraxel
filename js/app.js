@@ -1375,7 +1375,7 @@ Backup: dev.team+alerts@cloud.io</textarea>
         const href = link.getAttribute("href") || "";
         const target = href.includes("#") ? href.split("#")[1] : "";
         if (!target) return;
-        const isSpecial = ["playground", "quiz", "cheatsheets"].includes(id);
+        const isSpecial = ["compiler", "playground", "quiz", "cheatsheets"].includes(id);
         const shouldBeActive = isSpecial ? target === id : target === "home";
         link.classList.toggle("active", shouldBeActive);
       });
