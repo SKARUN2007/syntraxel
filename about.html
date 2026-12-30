@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Syntraxel</title>
+  <meta name="description" content="Learn about Syntraxel, our privacy-first client-side developer utilities, and why all processing happens locally in your browser." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon"><img src="favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-sm">← Back to Tools</a>
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">☀️</button>
+        <a data-support-link href="https://buymeacoffee.com/yourname" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span>
+          <span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <article class="prose-card">
+      <h1>About <span data-site-name>Syntraxel</span></h1>
+      <p>
+        <strong data-site-name>Syntraxel</strong> is a free, fast, privacy-first collection of everyday utilities built for software engineers, DevOps professionals, and computer science students.
+      </p>
+
+      <h2>Why 100% Client-Side?</h2>
+      <p>
+        Developers routinely paste API payloads, JWT authentication tokens, configuration files, and regex patterns into online tools. Many websites transmit that data to remote servers. Every tool on <span data-site-name>Syntraxel</span> executes entirely inside your browser using native JavaScript and the Web Crypto API — nothing you paste is ever sent to a backend server.
+      </p>
+
+      <h2>Included Utilities</h2>
+      <ul>
+        <li><strong>JSON Formatter &amp; Validator</strong> — Beautify, minify, and diagnose syntax errors.</li>
+        <li><strong>JWT Decoder</strong> — Inspect token headers, payload claims, and expiration timestamps.</li>
+        <li><strong>Regex Tester</strong> — Real-time pattern matching, highlighting, and capture groups.</li>
+        <li><strong>Base64, URL &amp; HTML Encoder</strong> — Full UTF-8 safe encoding and decoding.</li>
+        <li><strong>Diff Checker</strong> — Line-by-line comparison for code and configuration files.</li>
+        <li><strong>Hash &amp; UUID Generator</strong> — SHA-1/256/384/512 digests, UUID v4, and 256-bit keys.</li>
+        <li><strong>Cron Parser</strong> — Human-readable cron explanations and upcoming execution times.</li>
+        <li><strong>Timestamp &amp; Number Base Converter</strong> — Unix epoch and BIN/OCT/DEC/HEX conversion.</li>
+        <li><strong>IPv4 / CIDR Subnet Calculator</strong> — Network ID, broadcast, usable host range, and binary masks.</li>
+        <li><strong>Linux chmod Calculator</strong> — Interactive octal (755) and symbolic (rwxr-xr-x) permissions.</li>
+        <li><strong>Markdown Live Preview</strong> — Real-time Markdown editor with clean HTML export.</li>
+        <li><strong>Color &amp; WCAG Contrast Checker</strong> — HEX/RGB/HSL conversion and AA/AAA accessibility ratios.</li>
+        <li><strong>SQL Formatter &amp; Minifier</strong> — Clean clause indentation and uppercase SQL keywords.</li>
+        <li><strong>JSON ↔ CSV Converter</strong> — RFC 4180 compliant JSON array to CSV and CSV to JSON conversion.</li>
+      </ul>
+
+      <h2>Support This Project</h2>
+      <p>
+        <span data-site-name>Syntraxel</span> is free to use without logins or paywalls. If these tools save you time, you can support ongoing hosting and new utilities by buying us a coffee:
+      </p>
+      <p>
+        <a data-support-link href="https://buymeacoffee.com/yourname" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span>
+          <span data-support-label>Buy me a coffee</span>
+        </a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong data-site-name>Syntraxel</strong></div>
+      <div class="footer-links">
+        <a href="index.html">Tools</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

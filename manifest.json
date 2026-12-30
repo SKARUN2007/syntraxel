@@ -1,0 +1,16 @@
+{
+  "name": "Syntraxel — Developer Toolkit",
+  "short_name": "Syntraxel",
+  "description": "14 free, privacy-first developer utilities running 100% locally in your browser.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

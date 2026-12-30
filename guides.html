@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Guides &amp; Tutorials — Syntraxel</title>
+  <meta name="description" content="Original, practical computer science and software engineering guides: JWT Authentication, IPv4 CIDR Subnetting, Linux chmod permissions, and Essential Regex patterns." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon"><img src="favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="index.html">Tools</a>
+        <a href="index.html#cheatsheets">Cheat Sheets</a>
+        <a href="guides.html" class="active">Guides</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/yourname" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span>
+          <span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container" style="max-width:960px">
+    <div class="prose-card" style="margin-bottom:1.5rem">
+      <h1>Developer Guides &amp; Technical Reference</h1>
+      <p>Concise, practical engineering guides paired with interactive browser tools — written for software developers, DevOps engineers, and computer science students.</p>
+      <div class="category-bar" style="margin-top:1rem;margin-bottom:0">
+        <a class="cat-pill" href="#guide-jwt">JWT Auth</a>
+        <a class="cat-pill" href="#guide-cidr">CIDR Subnetting</a>
+        <a class="cat-pill" href="#guide-chmod">Linux chmod</a>
+        <a class="cat-pill" href="#guide-regex">Regex Patterns</a>
+        <a class="cat-pill" href="#guide-git">Git Rebase vs Merge</a>
+        <a class="cat-pill" href="#guide-rest">REST vs GraphQL</a>
+        <a class="cat-pill" href="#guide-http">HTTP Status Codes</a>
+        <a class="cat-pill" href="#guide-hash">SHA-256 vs HMAC</a>
+        <a class="cat-pill" href="#guide-flex">Flexbox vs Grid</a>
+        <a class="cat-pill" href="#guide-cron">Cron Mastery</a>
+      </div>
+    </div>
+
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+
+    <article id="guide-jwt" class="prose-card" style="margin-bottom:1.5rem">
+      <h2>1. How JWT Authentication Works (and Common Pitfalls)</h2>
+      <p>A <strong>JSON Web Token (JWT)</strong> is a compact, URL-safe token used to pass signed identity claims between a client and an API without querying a session store on every request. Every JWT has three dot-separated Base64URL parts: <code>Header.Payload.Signature</code>.</p>
+      <ul>
+        <li><strong>Header:</strong> Declares the signing algorithm (e.g., <code>HS256</code> or <code>RS256</code>) and token type (<code>JWT</code>).</li>
+        <li><strong>Payload:</strong> Holds claims such as <code>sub</code> (user ID), <code>role</code>, <code>iat</code> (issued at), and <code>exp</code> (expiration time).</li>
+        <li><strong>Signature:</strong> Cryptographically proves the header and payload were not tampered with.</li>
+      </ul>
+      <p><strong>Security Best Practice:</strong> Never store passwords, API secrets, or sensitive PII inside a JWT payload — Base64URL is encoding, not encryption. Always enforce short expiration times and verify signatures server-side.</p>
+      <p><a href="index.html#jwt" class="btn btn-sm btn-primary">Try the Interactive JWT Decoder →</a></p>
+    </article>
+
+    <article id="guide-cidr" class="prose-card" style="margin-bottom:1.5rem">
+      <h2>2. IPv4 CIDR Subnetting Made Simple</h2>
+      <p>An IPv4 address is a 32-bit number written as four 8-bit octets (e.g., <code>192.168.1.10</code>). In <strong>CIDR notation</strong> (<code>192.168.1.10/24</code>), the number after the slash tells routers how many leading bits identify the network; the remaining bits identify individual hosts.</p>
+      <ul>
+        <li><code>/24</code> leaves 8 host bits → <code>2⁸ = 256</code> total addresses, <strong>254 usable</strong> (reserving the network ID and broadcast address).</li>
+        <li><code>/26</code> leaves 6 host bits → <code>64</code> total addresses, <strong>62 usable</strong>.</li>
+        <li><code>/16</code> leaves 16 host bits → <code>65,536</code> addresses, commonly used for cloud VPCs (<code>10.0.0.0/16</code>).</li>
+      </ul>
+      <p><a href="index.html#subnet" class="btn btn-sm btn-primary">Open the IPv4 / CIDR Subnet Calculator →</a></p>
+    </article>
+
+    <div class="ad-slot-wrapper" data-ad-slot="inContent" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+
+    <article id="guide-chmod" class="prose-card" style="margin-bottom:1.5rem">
+      <h2>3. Linux chmod 755 vs 644 vs 600 Explained</h2>
+      <p>Unix file permissions use three octal digits representing <strong>Owner</strong>, <strong>Group</strong>, and <strong>Others</strong>. Each digit is the sum of <code>Read (4)</code>, <code>Write (2)</code>, and <code>Execute (1)</code>:</p>
+      <ul>
+        <li><code>chmod 644</code> (<code>-rw-r--r--</code>): Owner can read/write; everyone else can read. Ideal for web files, HTML, CSS, and configs.</li>
+        <li><code>chmod 755</code> (<code>-rwxr-xr-x</code>): Owner can read/write/execute; others can read/execute. Standard for directories and CLI scripts.</li>
+        <li><code>chmod 600</code> (<code>-rw-------</code>): Only the owner can read/write. Required by OpenSSH for private keys (<code>~/.ssh/id_ed25519</code>).</li>
+      </ul>
+      <p><strong>Avoid <code>chmod 777</code></strong> in production — it lets any local user modify or execute your files.</p>
+      <p><a href="index.html#chmod" class="btn btn-sm btn-primary">Open the Interactive Chmod Calculator →</a></p>
+    </article>
+
+    <article id="guide-regex" class="prose-card" style="margin-bottom:1.5rem">
+      <h2>4. Essential Regex Patterns Every Developer Should Know</h2>
+      <p>Regular expressions shine for log parsing, input validation, and refactoring. Keep these core building blocks handy:</p>
+      <ul>
+        <li><strong>ISO Date (<code>YYYY-MM-DD</code>):</strong> <code>\b(\d{4})-(\d{2})-(\d{2})\b</code></li>
+        <li><strong>Email Address:</strong> <code>[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}</code></li>
+        <li><strong>IPv4 Address:</strong> <code>\b(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\b</code></li>
+      </ul>
+      <p><strong>Performance Tip:</strong> Avoid nested quantifiers like <code>(a+)+</code> to prevent catastrophic backtracking (ReDoS) on untrusted input.</p>
+      <p><a href="index.html#regex" class="btn btn-sm btn-primary">Test Patterns in the Live Regex Tester →</a></p>
+    </article>
+
+    <article id="guide-git" class="prose-card" style="margin-bottom:1.5rem">
+      <h2>5. Git Rebase vs. Merge: When to Use Each</h2>
+      <p>Both <code>git merge</code> and <code>git rebase</code> integrate changes from one branch into another, but they shape your commit history differently:</p>
+      <ul>
+        <li><strong>Git Merge:</strong> Preserves exact historical branching with a merge commit. Safe for shared/public branches like <code>main</code>.</li>
+        <li><strong>Git Rebase:</strong> Replays your local commits cleanly on top of the latest target branch, creating a linear, easy-to-read history. Never rebase commits already pushed to a shared branch.</li>
+      </ul>
+      <p><a href="index.html#cheatsheets" class="btn btn-sm btn-primary">Open Git Cheat Sheet →</a></p>
+    </article>
+
+    <article id="guide-rest" class="prose-card" style="margin-bottom:1.5rem">
+      <h2>6. REST vs. GraphQL: Choosing the Right API Architecture</h2>
+      <p><strong>REST</strong> exposes resource-oriented URLs (<code>GET /users/42</code>) with standard HTTP caching, making it simple and reliable for public APIs. <strong>GraphQL</strong> exposes a single typed endpoint where clients query the exact fields they need — preventing over-fetching on complex mobile or dashboard views.</p>
+      <p><a href="index.html#api-tester" class="btn btn-sm btn-primary">Test Live APIs in the Mini API Tester →</a></p>
+    </article>
+
+    <article id="guide-http" class="prose-card" style="margin-bottom:1.5rem">
+      <h2>7. HTTP Status Codes Every Engineer Should Memorize</h2>
+      <ul>
+        <li><strong>2xx Success:</strong> <code>200 OK</code>, <code>201 Created</code>, <code>204 No Content</code></li>
+        <li><strong>3xx Redirection:</strong> <code>301 Moved Permanently</code>, <code>304 Not Modified</code></li>
+        <li><strong>4xx Client Error:</strong> <code>400 Bad Request</code>, <code>401 Unauthorized</code>, <code>403 Forbidden</code>, <code>404 Not Found</code>, <code>429 Too Many Requests</code></li>
+        <li><strong>5xx Server Error:</strong> <code>500 Internal Server Error</code>, <code>502 Bad Gateway</code>, <code>503 Service Unavailable</code></li>
+      </ul>
+      <p><a href="index.html#cheatsheets" class="btn btn-sm btn-primary">Browse All HTTP Codes →</a></p>
+    </article>
+
+    <article id="guide-hash" class="prose-card" style="margin-bottom:1.5rem">
+      <h2>8. SHA-256 vs. MD5 vs. HMAC: Which Should You Use?</h2>
+      <ul>
+        <li><strong>MD5:</strong> Fast 128-bit legacy checksum — fine for non-security cache keys, but cryptographically broken against collisions.</li>
+        <li><strong>SHA-256:</strong> Cryptographically secure 256-bit hash for file integrity, digital signatures, and content addressing.</li>
+        <li><strong>HMAC-SHA256:</strong> Combines SHA-256 with a shared secret key to authenticate webhooks (Stripe, GitHub) and prevent tampering.</li>
+      </ul>
+      <p><a href="index.html#hmac-signer" class="btn btn-sm btn-primary">Try the HMAC &amp; Hash Tools →</a></p>
+    </article>
+
+    <article id="guide-flex" class="prose-card" style="margin-bottom:1.5rem">
+      <h2>9. CSS Flexbox vs. CSS Grid: A Practical Mental Model</h2>
+      <p>Use <strong>Flexbox</strong> when arranging items along a single axis (navigation bars, button groups, centering elements). Reach for <strong>CSS Grid</strong> when designing two-dimensional layouts where rows and columns align together (bento dashboards, card galleries, full page shells).</p>
+      <p><a href="index.html#flexbox-studio" class="btn btn-sm btn-primary">Open Flexbox &amp; Grid Visual Builder →</a></p>
+    </article>
+
+    <article id="guide-cron" class="prose-card" style="margin-bottom:1.5rem">
+      <h2>10. Cron Expression Mastery for DevOps &amp; Backups</h2>
+      <p>Every standard Unix cron string has 5 fields: <code>minute hour day-of-month month day-of-week</code>. Use <code>*/15 * * * *</code> for every 15 minutes, <code>0 2 * * *</code> for nightly 2 AM database backups, and <code>0 9 * * 1-5</code> for weekday morning reports.</p>
+      <p><a href="index.html#cron" class="btn btn-sm btn-primary">Test Schedules in the Cron Parser →</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong data-site-name>Syntraxel</strong> — Free forever, privacy-first tools &amp; guides.</div>
+      <div class="footer-links">
+        <a href="index.html">Tools</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
