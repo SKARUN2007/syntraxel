@@ -149,6 +149,31 @@
       grad: "linear-gradient(135deg, #0ea5e9 0%, #10b981 100%)",
       glow: "rgba(14, 165, 233, 0.42)",
       svg: `<svg ${S}><circle cx="5" cy="19" r="2.5" fill="rgba(255,255,255,0.3)"/><circle cx="19" cy="5" r="2.5" fill="rgba(255,255,255,0.3)"/><path d="M7.5 19H12a2 2 0 0 0 2-2V7a2 2 0 0 1 2-2h.5"/></svg>`
+    },
+    "resume-builder": {
+      grad: "linear-gradient(135deg, #f43f5e 0%, #f97316 100%)",
+      glow: "rgba(244, 63, 94, 0.4)",
+      svg: `<svg ${S}><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8L14 2.5z" fill="rgba(255,255,255,0.22)"/><circle cx="10" cy="10" r="2"/><path d="M8 16h8"/></svg>`
+    },
+    "invoice-gen": {
+      grad: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+      glow: "rgba(16, 185, 129, 0.4)",
+      svg: `<svg ${S}><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21V3z" fill="rgba(255,255,255,0.22)"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg>`
+    },
+    "image-compressor": {
+      grad: "linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)",
+      glow: "rgba(236, 72, 153, 0.4)",
+      svg: `<svg ${S}><rect x="3" y="4" width="18" height="16" rx="3" fill="rgba(255,255,255,0.2)"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg>`
+    },
+    "emi-calc": {
+      grad: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
+      glow: "rgba(5, 150, 105, 0.4)",
+      svg: `<svg ${S}><circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.2)"/><path d="M15 9.5a3 3 0 0 0-3-2.5c-1.7 0-3 1-3 2.5s1.3 2 3 2.5 3 1 3 2.5-1.3 2.5-3 2.5a3 3 0 0 1-3-2.5"/><line x1="12" y1="5.5" x2="12" y2="18.5"/></svg>`
+    },
+    pomodoro: {
+      grad: "linear-gradient(135deg, #ef4444 0%, #f59e0b 100%)",
+      glow: "rgba(239, 68, 68, 0.4)",
+      svg: `<svg ${S}><circle cx="12" cy="13" r="8" fill="rgba(255,255,255,0.2)"/><polyline points="12 9 12 13 15 15"/><line x1="9" y1="2.5" x2="15" y2="2.5"/></svg>`
     }
   };
 

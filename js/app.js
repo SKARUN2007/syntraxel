@@ -1111,6 +1111,9 @@ Backup: dev.team+alerts@cloud.io</textarea>
       const categories = [
         "All",
         ...(favorites.size ? ["★ Favorites"] : []),
+        "Career & PDF",
+        "Finance & Money",
+        "Daily & Student",
         "Creative & Visual",
         "Data & JSON",
         "Text & Strings",
@@ -1142,6 +1145,9 @@ Backup: dev.team+alerts@cloud.io</textarea>
         : "";
 
       const CAT_THEME = {
+        "Career & PDF":      { color: "#e11d48", soft: "rgba(225, 29, 72, 0.11)", glow: "rgba(225, 29, 72, 0.25)", grad: "linear-gradient(90deg, #f43f5e, #f97316)" },
+        "Finance & Money":   { color: "#059669", soft: "rgba(5, 150, 105, 0.11)", glow: "rgba(5, 150, 105, 0.25)", grad: "linear-gradient(90deg, #10b981, #06b6d4)" },
+        "Daily & Student":   { color: "#2563eb", soft: "rgba(37, 99, 235, 0.11)", glow: "rgba(37, 99, 235, 0.25)", grad: "linear-gradient(90deg, #3b82f6, #8b5cf6)" },
         "Creative & Visual": { color: "#db2777", soft: "rgba(219, 39, 119, 0.11)", glow: "rgba(219, 39, 119, 0.25)", grad: "linear-gradient(90deg, #ec4899, #8b5cf6)" },
         "Data & JSON":       { color: "#0284c7", soft: "rgba(2, 132, 199, 0.11)", glow: "rgba(2, 132, 199, 0.25)", grad: "linear-gradient(90deg, #38bdf8, #2563eb)" },
         "Text & Strings":    { color: "#059669", soft: "rgba(5, 150, 105, 0.11)", glow: "rgba(5, 150, 105, 0.25)", grad: "linear-gradient(90deg, #34d399, #0d9488)" },
