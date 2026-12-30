@@ -194,6 +194,26 @@
       grad: "linear-gradient(135deg, #f59e0b 0%, #ec4899 100%)",
       glow: "rgba(245, 158, 11, 0.42)",
       svg: `<svg ${S}><path d="M12 19l7-7 3 3-7 7-3-3z" fill="rgba(255,255,255,0.22)"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" fill="rgba(255,255,255,0.18)"/><circle cx="11" cy="11" r="1.5" fill="currentColor" stroke="none"/></svg>`
+    },
+    "typing-test": {
+      grad: "linear-gradient(135deg, #6366f1 0%, #ec4899 100%)",
+      glow: "rgba(99, 102, 241, 0.42)",
+      svg: `<svg ${S}><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="rgba(255,255,255,0.2)"/><line x1="6" y1="9.5" x2="8" y2="9.5"/><line x1="11" y1="9.5" x2="13" y2="9.5"/><line x1="16" y1="9.5" x2="18" y2="9.5"/><line x1="7" y1="14.5" x2="17" y2="14.5"/></svg>`
+    },
+    "chart-maker": {
+      grad: "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
+      glow: "rgba(14, 165, 233, 0.42)",
+      svg: `<svg ${S}><line x1="4" y1="20" x2="20" y2="20"/><rect x="5.5" y="11" width="3.5" height="9" rx="1" fill="rgba(255,255,255,0.28)"/><rect x="10.5" y="6" width="3.5" height="14" rx="1" fill="rgba(255,255,255,0.28)"/><rect x="15.5" y="9" width="3.5" height="11" rx="1" fill="rgba(255,255,255,0.28)"/></svg>`
+    },
+    "git-visualizer": {
+      grad: "linear-gradient(135deg, #f97316 0%, #e11d48 100%)",
+      glow: "rgba(249, 115, 22, 0.42)",
+      svg: `<svg ${S}><circle cx="6" cy="6" r="2.5" fill="rgba(255,255,255,0.28)"/><circle cx="18" cy="6" r="2.5" fill="rgba(255,255,255,0.28)"/><circle cx="6" cy="18" r="2.5" fill="rgba(255,255,255,0.28)"/><path d="M6 8.5v7M18 8.5c0 4-4 5.5-9.5 6.5"/></svg>`
+    },
+    "voice-recorder": {
+      grad: "linear-gradient(135deg, #e11d48 0%, #9333ea 100%)",
+      glow: "rgba(225, 29, 72, 0.42)",
+      svg: `<svg ${S}><rect x="9" y="2.5" width="6" height="11" rx="3" fill="rgba(255,255,255,0.24)"/><path d="M5 10.5a7 7 0 0 0 14 0"/><line x1="12" y1="17.5" x2="12" y2="21.5"/></svg>`
     }
   };
 

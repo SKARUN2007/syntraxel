@@ -144,6 +144,18 @@
       });
     }
 
+    // Cookie consent banner (AdSense / GDPR friendly)
+    if (!localStorage.getItem("syntraxel_cookie_ok")) {
+      const bar = document.createElement("div");
+      bar.className = "cookie-banner";
+      bar.innerHTML = `<span>We use local storage for your preferences and may use cookies for Google AdSense. <a href="privacy.html">Privacy Policy</a></span><button id="cookieAcceptBtn" class="btn btn-primary btn-sm" type="button">Got it</button>`;
+      document.body.appendChild(bar);
+      bar.querySelector("#cookieAcceptBtn").addEventListener("click", () => {
+        localStorage.setItem("syntraxel_cookie_ok", "1");
+        bar.remove();
+      });
+    }
+
     // Register Offline PWA Service Worker
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
