@@ -26,8 +26,8 @@
 
     const supportUrl =
       cfg.supportPlatform === "kofi"
-        ? `https://ko-fi.com/${encodeURIComponent(cfg.kofiUsername || "yourname")}`
-        : `https://buymeacoffee.com/${encodeURIComponent(cfg.buyMeACoffeeUsername || "yourname")}`;
+        ? `https://ko-fi.com/${encodeURIComponent(cfg.kofiUsername || "syntraxel")}`
+        : `https://buymeacoffee.com/${encodeURIComponent(cfg.buyMeACoffeeUsername || "syntraxel")}`;
 
     const coffeeSvg = `<span class="coffee-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1.5a3.5 3.5 0 0 1 0 7H17"/><path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z" fill="rgba(28,25,23,0.14)"/><path class="coffee-steam" d="M8 3.5v2M12 2.5v3M15 3.5v2"/></svg></span>`;
 

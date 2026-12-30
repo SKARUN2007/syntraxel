@@ -7,15 +7,14 @@ window.SITE_CONFIG = {
   // Brand & Site Info
   siteName: "Syntraxel",
   tagline: "Free, Privacy-First Developer Toolkit",
-  siteUrl: "https://example.com", // Replace with your deployed domain (e.g. https://syntraxel.com)
-  contactEmail: "hello@example.com", // Replace with your email
-  githubUrl: "https://github.com/your-username/syntraxel", // Optional: your repo URL
+  siteUrl: "https://syntraxel.vercel.app",
+  contactEmail: "arun.amuthan2007@gmail.com",
+  githubUrl: "https://github.com/SKARUN2007/syntraxel",
 
   // Buy Me a Coffee (or Ko-fi)
-  // Sign up free at https://buymeacoffee.com and put your username below.
   supportPlatform: "buymeacoffee", // "buymeacoffee" or "kofi"
-  buyMeACoffeeUsername: "yourname", // e.g. "alexdev" -> links to https://buymeacoffee.com/alexdev
-  kofiUsername: "yourname", // used if supportPlatform === "kofi"
+  buyMeACoffeeUsername: "syntraxel", // -> https://buymeacoffee.com/syntraxel
+  kofiUsername: "syntraxel", // used if supportPlatform === "kofi"
   supportLabel: "Buy me a coffee",
 
   // Google AdSense
