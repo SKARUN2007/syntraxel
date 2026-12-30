@@ -2,7 +2,7 @@
  * Syntraxel Offline PWA Service Worker
  * Network-first with automatic cache fallback so all 22 tools work offline without Wi-Fi.
  */
-const CACHE_NAME = "syntraxel-v5";
+const CACHE_NAME = "syntraxel-v6";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

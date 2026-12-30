@@ -1370,11 +1370,23 @@ Backup: dev.team+alerts@cloud.io</textarea>
       document.title = `${siteName} — Developer Toolkit (${TOOLS.length} Free Tools)`;
     }
 
+    function syncTopNav(id) {
+      document.querySelectorAll(".top-nav a").forEach((link) => {
+        const href = link.getAttribute("href") || "";
+        const target = href.includes("#") ? href.split("#")[1] : "";
+        if (!target) return;
+        const isSpecial = ["playground", "quiz", "cheatsheets"].includes(id);
+        const shouldBeActive = isSpecial ? target === id : target === "home";
+        link.classList.toggle("active", shouldBeActive);
+      });
+    }
+
     function selectTool(id, pushHash = true) {
       currentToolId = id === "home" ? "home" : (TOOLS.find((t) => t.id === id) ? id : "home");
       if (appShell) {
         appShell.classList.toggle("home-mode", currentToolId === "home");
       }
+      syncTopNav(currentToolId);
       renderSidebar(sidebarSearch ? sidebarSearch.value : "");
 
       if (currentToolId === "home") {
