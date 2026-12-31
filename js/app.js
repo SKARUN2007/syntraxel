@@ -159,6 +159,8 @@
           </select>
           <button id="jsonFormatBtn" class="btn btn-primary" type="button">Format</button>
           <button id="jsonMinifyBtn" class="btn" type="button">Minify</button>
+          <button id="jsonFixBtn" class="btn" type="button" title="Fix trailing commas, single quotes &amp; unquoted keys">Auto-Fix</button>
+          <button id="jsonTreeBtn" class="btn" type="button">Tree View</button>
           <button id="jsonSampleBtn" class="btn" type="button">Sample</button>
           <button id="jsonCopyBtn" class="btn" type="button">Copy</button>
           <button id="jsonDownloadBtn" class="btn" type="button">Download</button>
@@ -171,8 +173,9 @@
           <textarea id="jsonInput" class="textarea" spellcheck="false" placeholder='Paste raw JSON here, e.g. {"hello": "world"}'></textarea>
         </div>
         <div>
-          <div class="field-label"><span>Formatted Output</span><span id="jsonOutputSize">0 bytes</span></div>
+          <div class="field-label"><span id="jsonOutLabel">Formatted Output</span><span id="jsonOutputSize">0 bytes</span></div>
           <textarea id="jsonOutput" class="textarea" spellcheck="false" readonly placeholder="Formatted JSON will appear here..."></textarea>
+          <div id="jsonTreeBox" class="code-output" style="display:none;min-height:265px;max-height:360px;overflow:auto"></div>
         </div>
       </div>
       <div class="status-bar">
@@ -187,6 +190,24 @@
     const stats = container.querySelector("#jsonStats");
     const inSize = container.querySelector("#jsonInputSize");
     const outSize = container.querySelector("#jsonOutputSize");
+    const treeBox = container.querySelector("#jsonTreeBox");
+    const treeBtn = container.querySelector("#jsonTreeBtn");
+    const outLabel = container.querySelector("#jsonOutLabel");
+    let showTree = false;
+
+    function buildTreeHtml(val, path = "$") {
+      if (val === null) return `<span style="color:#94a3b8" data-jpath="${escapeHtml(path)}">null</span>`;
+      if (typeof val === "boolean") return `<span style="color:#ec4899" data-jpath="${escapeHtml(path)}">${val}</span>`;
+      if (typeof val === "number") return `<span style="color:#0ea5e9" data-jpath="${escapeHtml(path)}">${val}</span>`;
+      if (typeof val === "string") return `<span style="color:#059669" data-jpath="${escapeHtml(path)}">"${escapeHtml(val)}"</span>`;
+      const isArr = Array.isArray(val);
+      const entries = isArr ? val.map((v, i) => [i, v]) : Object.entries(val);
+      if (!entries.length) return `<span>${isArr ? "[]" : "{}"}</span>`;
+      return `<details open style="margin-left:0.85rem"><summary style="cursor:pointer;font-weight:600;color:var(--accent)" data-jpath="${escapeHtml(path)}">${isArr ? `Array [${entries.length}]` : `Object {${entries.length}}`}</summary>${entries.map(([k, v]) => {
+        const childPath = isArr ? `${path}[${k}]` : `${path}.${k}`;
+        return `<div style="margin:0.15rem 0 0.15rem 0.75rem"><span style="color:var(--text-muted);cursor:pointer" data-jpath="${escapeHtml(childPath)}" title="Click to copy path ${escapeHtml(childPath)}">${isArr ? `[${k}]` : `"${escapeHtml(k)}"`}</span>: ${buildTreeHtml(v, childPath)}</div>`;
+      }).join("")}</details>`;
+    }
 
     function countKeys(obj) {
       if (obj === null || typeof obj !== "object") return 0;
@@ -215,17 +236,45 @@
         status.textContent = "✓ Valid JSON";
         const type = Array.isArray(parsed) ? `Array (${parsed.length} items)` : typeof parsed;
         stats.textContent = `Type: ${type} · Keys: ${countKeys(parsed)}`;
+        if (treeBox) {
+          treeBox.innerHTML = buildTreeHtml(parsed, "$");
+          treeBox.querySelectorAll("[data-jpath]").forEach((el) => {
+            el.addEventListener("click", (e) => {
+              e.stopPropagation();
+              window.copyText(el.dataset.jpath, `Copied path: ${el.dataset.jpath}`);
+            });
+          });
+        }
       } catch (err) {
         output.value = "";
         outSize.textContent = "0 bytes";
         status.className = "status-err";
         status.textContent = `✕ Invalid JSON: ${err.message}`;
         stats.textContent = "";
+        if (treeBox) treeBox.innerHTML = `<span class="status-err">Fix JSON syntax (or click Auto-Fix) to inspect Tree View.</span>`;
       }
     }
 
     container.querySelector("#jsonFormatBtn").addEventListener("click", () => run(false));
     container.querySelector("#jsonMinifyBtn").addEventListener("click", () => run(true));
+    container.querySelector("#jsonFixBtn").addEventListener("click", () => {
+      let s = input.value.trim();
+      if (!s) return;
+      s = s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      s = s.replace(/,\s*([}\]])/g, "$1");
+      s = s.replace(/([{,]\s*)([a-zA-Z_$][\w$-]*)(\s*:)/g, '$1"$2"$3');
+      s = s.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, (_, inner) => `"${inner.replace(/"/g, '\\"')}"`);
+      input.value = s;
+      run(false);
+      window.showToast("Auto-Fix applied!");
+    });
+    treeBtn.addEventListener("click", () => {
+      showTree = !showTree;
+      treeBtn.classList.toggle("active", showTree);
+      output.style.display = showTree ? "none" : "block";
+      treeBox.style.display = showTree ? "block" : "none";
+      outLabel.textContent = showTree ? "Interactive Tree View (click any key to copy JSONPath)" : "Formatted Output";
+    });
     container.querySelector("#jsonSampleBtn").addEventListener("click", () => {
       input.value = sample;
       run(false);
@@ -1573,6 +1622,7 @@ Backup: dev.team+alerts@cloud.io</textarea>
           <button class="btn btn-sm" type="button" aria-haspopup="true">🔗 Share ▾</button>
           <div class="share-menu">
             <button class="share-item" data-sh-copy type="button">📋 Copy Direct Link</button>
+            <button class="share-item" data-sh-state type="button">✨ Copy Link With Input</button>
             <a class="share-item" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(shareText + " " + toolUrl)}">💬 Share on WhatsApp</a>
             <a class="share-item" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(toolUrl)}">𝕏 Share on X</a>
             <a class="share-item" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(toolUrl)}">in Share on LinkedIn</a>
@@ -1585,6 +1635,20 @@ Backup: dev.team+alerts@cloud.io</textarea>
         });
         shareWrap.querySelector("[data-sh-copy]").addEventListener("click", () => {
           window.copyText(toolUrl, "Direct tool link copied!");
+          shareMenu.classList.remove("open");
+        });
+        shareWrap.querySelector("[data-sh-state]").addEventListener("click", () => {
+          const snap = {};
+          workspaceEl.querySelectorAll("input[id]:not([type='file']):not([readonly]), textarea[id]:not([readonly]), select[id]").forEach((el) => {
+            snap[el.id] = el.type === "checkbox" ? el.checked : el.value;
+          });
+          try {
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(snap))));
+            const stateUrl = `${toolUrl}?state=${encodeURIComponent(encoded)}`;
+            window.copyText(stateUrl, "Shareable link with your current input copied!");
+          } catch (_) {
+            window.copyText(toolUrl, "Direct tool link copied!");
+          }
           shareMenu.classList.remove("open");
         });
         document.addEventListener("click", () => shareMenu.classList.remove("open"), { once: false });
@@ -1626,11 +1690,62 @@ Backup: dev.team+alerts@cloud.io</textarea>
           modal.classList.add("open");
         });
 
+        const resetDraftBtn = document.createElement("button");
+        resetDraftBtn.type = "button";
+        resetDraftBtn.className = "btn btn-sm";
+        resetDraftBtn.textContent = "↺ Reset";
+        resetDraftBtn.title = "Clear saved local draft and restore default values";
+        resetDraftBtn.addEventListener("click", () => {
+          try { localStorage.removeItem(`syntraxel_draft_${tool.id}`); } catch (_) {}
+          if (location.search.includes("state=")) history.replaceState(null, "", location.pathname + location.hash);
+          selectTool(tool.id, false);
+          window.showToast("Restored default values");
+        });
+
         actionBar.appendChild(focusBtn);
         actionBar.appendChild(favBtn);
+        actionBar.appendChild(resetDraftBtn);
         actionBar.appendChild(embedBtn);
         actionBar.appendChild(shareWrap);
       }
+
+      // 2a. Universal Auto-Save Drafts + ?state= URL hydration across all 150 tools
+      (function wireDraftState() {
+        const draftKey = `syntraxel_draft_${tool.id}`;
+        const fields = [...workspaceEl.querySelectorAll("input[id]:not([type='file']):not([readonly]), textarea[id]:not([readonly]), select[id]")];
+        if (!fields.length) return;
+        let restored = null;
+        try {
+          const urlState = new URLSearchParams(location.search).get("state");
+          if (urlState) restored = JSON.parse(decodeURIComponent(escape(atob(urlState))));
+          else {
+            const raw = localStorage.getItem(draftKey);
+            if (raw) restored = JSON.parse(raw);
+          }
+        } catch (_) {}
+        if (restored && typeof restored === "object") {
+          fields.forEach((el) => {
+            if (!(el.id in restored)) return;
+            if (el.type === "checkbox") el.checked = Boolean(restored[el.id]);
+            else el.value = restored[el.id];
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+          });
+        }
+        let saveTimer = null;
+        const persist = () => {
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            const snap = {};
+            fields.forEach((el) => { snap[el.id] = el.type === "checkbox" ? el.checked : el.value; });
+            try { localStorage.setItem(draftKey, JSON.stringify(snap)); } catch (_) {}
+          }, 300);
+        };
+        fields.forEach((el) => {
+          el.addEventListener("input", persist);
+          el.addEventListener("change", persist);
+        });
+      })();
 
       // 2b. If loaded in ?embed=1 widget mode, apply clean embed chrome + Powered by Syntraxel backlink
       if (new URLSearchParams(location.search).get("embed") === "1") {

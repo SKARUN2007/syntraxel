@@ -338,7 +338,7 @@
       <div class="tool-header">
         <div>
           <h1 class="tool-title">QR Code Generator</h1>
-          <p class="tool-desc">Generate scannable QR codes for URLs, plain text, or Wi-Fi credentials with custom colors and SVG/PNG export.</p>
+          <p class="tool-desc">Generate scannable QR codes for URLs, UPI Payments, Wi-Fi, or vCard contacts with custom colors, frame caption, logo overlay &amp; SVG/PNG export.</p>
         </div>
         <div class="toolbar" style="margin:0">
           <button id="qrSvgBtn" class="btn btn-primary" type="button">Download SVG</button>
@@ -351,7 +351,9 @@
           <div class="toolbar" style="margin:0">
             <select id="qrType" class="select">
               <option value="text">URL / Plain Text</option>
+              <option value="upi">UPI Payment QR</option>
               <option value="wifi">Wi-Fi Network</option>
+              <option value="vcard">vCard Contact</option>
             </select>
             <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.82rem;font-weight:600">
               Color <input id="qrFg" type="color" value="#0f172a" style="width:32px;height:28px;border:none;background:none;cursor:pointer" />
@@ -363,10 +365,16 @@
 
           <div id="qrTextBox">
             <div class="field-label"><span>URL or Text (up to 130 chars)</span></div>
-            <textarea id="qrText" class="textarea" style="min-height:130px" spellcheck="false">https://syntraxel.dev</textarea>
+            <textarea id="qrText" class="textarea" style="min-height:110px" spellcheck="false">https://syntraxel.vercel.app</textarea>
           </div>
 
-          <div id="qrWifiBox" style="display:none;flex-direction:column;gap:0.65rem">
+          <div id="qrUpiBox" style="display:none;flex-direction:column;gap:0.6rem">
+            <input id="qrUpiId" class="input" placeholder="UPI ID (e.g. name@upi)" value="syntraxel@upi" />
+            <input id="qrUpiName" class="input" placeholder="Payee Name" value="Syntraxel" />
+            <input id="qrUpiAmt" class="input" type="number" min="0" placeholder="Amount ₹ (optional)" value="" />
+          </div>
+
+          <div id="qrWifiBox" style="display:none;flex-direction:column;gap:0.6rem">
             <input id="qrSsid" class="input" placeholder="Wi-Fi Network Name (SSID)" value="MyOfficeWiFi" />
             <input id="qrPass" class="input" placeholder="Wi-Fi Password" value="SuperSecret2026" />
             <select id="qrEnc" class="select">
@@ -376,27 +384,37 @@
             </select>
           </div>
 
+          <div id="qrVcardBox" style="display:none;flex-direction:column;gap:0.6rem">
+            <input id="qrVcName" class="input" placeholder="Full Name" value="Alex Sharma" />
+            <input id="qrVcPhone" class="input" placeholder="Phone Number" value="+919876543210" />
+            <input id="qrVcEmail" class="input" placeholder="Email" value="alex@example.com" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr auto;gap:0.6rem;align-items:center">
+            <input id="qrCaption" class="input" placeholder="Frame caption (e.g. SCAN ME — optional)" value="" />
+            <label class="btn btn-sm" style="cursor:pointer">Logo <input id="qrLogo" type="file" accept="image/*" style="display:none" /></label>
+          </div>
+
           <div id="qrStatus" class="status-bar" style="margin-top:0">Ready.</div>
         </div>
 
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;background:var(--bg-input);border:1px solid var(--border);border-radius:16px">
-          <div id="qrPreview" style="width:240px;height:240px;display:flex;align-items:center;justify-content:center;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)"></div>
+          <div id="qrFrame" style="padding:12px;border-radius:16px;background:#ffffff;box-shadow:var(--shadow);text-align:center">
+            <div id="qrPreview" style="position:relative;width:240px;height:240px;display:flex;align-items:center;justify-content:center;border-radius:10px;overflow:hidden"></div>
+            <div id="qrCapPrev" style="display:none;margin-top:8px;font-weight:800;font-size:0.86rem;letter-spacing:0.08em;color:#0f172a"></div>
+          </div>
         </div>
       </div>`;
 
     const typeEl = container.querySelector("#qrType");
-    const textBox = container.querySelector("#qrTextBox");
-    const wifiBox = container.querySelector("#qrWifiBox");
-    const textEl = container.querySelector("#qrText");
-    const ssidEl = container.querySelector("#qrSsid");
-    const passEl = container.querySelector("#qrPass");
-    const encEl = container.querySelector("#qrEnc");
-    const fgEl = container.querySelector("#qrFg");
-    const bgEl = container.querySelector("#qrBg");
-    const preview = container.querySelector("#qrPreview");
-    const status = container.querySelector("#qrStatus");
+    const textBox = container.querySelector("#qrTextBox"), upiBox = container.querySelector("#qrUpiBox"), wifiBox = container.querySelector("#qrWifiBox"), vcardBox = container.querySelector("#qrVcardBox");
+    const textEl = container.querySelector("#qrText"), upiIdEl = container.querySelector("#qrUpiId"), upiNameEl = container.querySelector("#qrUpiName"), upiAmtEl = container.querySelector("#qrUpiAmt");
+    const ssidEl = container.querySelector("#qrSsid"), passEl = container.querySelector("#qrPass"), encEl = container.querySelector("#qrEnc");
+    const vcNameEl = container.querySelector("#qrVcName"), vcPhoneEl = container.querySelector("#qrVcPhone"), vcEmailEl = container.querySelector("#qrVcEmail");
+    const fgEl = container.querySelector("#qrFg"), bgEl = container.querySelector("#qrBg"), capEl = container.querySelector("#qrCaption"), logoEl = container.querySelector("#qrLogo");
+    const preview = container.querySelector("#qrPreview"), capPrev = container.querySelector("#qrCapPrev"), frameEl = container.querySelector("#qrFrame"), status = container.querySelector("#qrStatus");
 
-    let latestSvg = "";
+    let latestSvg = "", logoImg = null, logoDataUrl = "";
 
     function getPayload() {
       if (typeEl.value === "wifi") {
@@ -404,13 +422,27 @@
         const pass = passEl.value.replace(/([\\;,:"])/g, "\\$1");
         return `WIFI:T:${encEl.value};S:${ssid};P:${pass};;`;
       }
+      if (typeEl.value === "upi") {
+        const pa = encodeURIComponent(upiIdEl.value.trim()), pn = encodeURIComponent(upiNameEl.value.trim());
+        const am = upiAmtEl.value.trim() ? `&am=${encodeURIComponent(upiAmtEl.value.trim())}` : "";
+        return `upi://pay?pa=${pa}&pn=${pn}${am}&cu=INR`;
+      }
+      if (typeEl.value === "vcard") {
+        return `BEGIN:VCARD\nVERSION:3.0\nFN:${vcNameEl.value.trim()}\nTEL:${vcPhoneEl.value.trim()}\nEMAIL:${vcEmailEl.value.trim()}\nEND:VCARD`;
+      }
       return textEl.value.trim();
     }
 
     function update() {
-      const isWifi = typeEl.value === "wifi";
-      textBox.style.display = isWifi ? "none" : "block";
-      wifiBox.style.display = isWifi ? "flex" : "none";
+      textBox.style.display = typeEl.value === "text" ? "block" : "none";
+      upiBox.style.display = typeEl.value === "upi" ? "flex" : "none";
+      wifiBox.style.display = typeEl.value === "wifi" ? "flex" : "none";
+      vcardBox.style.display = typeEl.value === "vcard" ? "flex" : "none";
+      frameEl.style.background = bgEl.value;
+      const cap = capEl.value.trim();
+      capPrev.style.display = cap ? "block" : "none";
+      capPrev.style.color = fgEl.value;
+      capPrev.textContent = cap;
 
       const payload = getPayload();
       if (!payload) {
@@ -430,7 +462,7 @@
           }
         }
         latestSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" width="240" height="240" shape-rendering="crispEdges"><rect width="${dim}" height="${dim}" fill="${bgEl.value}"/>${rects}</svg>`;
-        preview.innerHTML = latestSvg;
+        preview.innerHTML = latestSvg + (logoDataUrl ? `<img src="${logoDataUrl}" alt="Logo" style="position:absolute;width:44px;height:44px;border-radius:10px;background:#fff;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,0.18);object-fit:contain" />` : "");
         status.className = "status-bar status-ok";
         status.textContent = `✓ Scannable QR v${version} (${size}×${size} modules)`;
       } catch (err) {
@@ -441,7 +473,20 @@
       }
     }
 
-    [typeEl, textEl, ssidEl, passEl, encEl, fgEl, bgEl].forEach((el) => el.addEventListener("input", update));
+    logoEl.addEventListener("change", () => {
+      const f = logoEl.files && logoEl.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        logoDataUrl = String(reader.result || "");
+        const img = new Image();
+        img.onload = () => { logoImg = img; update(); };
+        img.src = logoDataUrl;
+      };
+      reader.readAsDataURL(f);
+    });
+
+    [typeEl, textEl, upiIdEl, upiNameEl, upiAmtEl, ssidEl, passEl, encEl, vcNameEl, vcPhoneEl, vcEmailEl, fgEl, bgEl, capEl].forEach((el) => el.addEventListener("input", update));
     typeEl.addEventListener("change", update);
 
     container.querySelector("#qrSvgBtn").addEventListener("click", () => {
@@ -459,16 +504,31 @@
       if (!latestSvg) return;
       const img = new Image();
       img.onload = () => {
+        const cap = capEl.value.trim();
         const c = document.createElement("canvas");
-        c.width = 512; c.height = 512;
+        c.width = 512; c.height = cap ? 576 : 512;
         const ctx = c.getContext("2d");
+        ctx.fillStyle = bgEl.value;
+        ctx.fillRect(0, 0, c.width, c.height);
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(img, 0, 0, 512, 512);
+        if (logoImg) {
+          ctx.imageSmoothingEnabled = true;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.roundRect(210, 210, 92, 92, 16); ctx.fill();
+          ctx.drawImage(logoImg, 218, 218, 76, 76);
+        }
+        if (cap) {
+          ctx.fillStyle = fgEl.value;
+          ctx.font = "800 28px Inter, system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(cap, 256, 550);
+        }
         const a = document.createElement("a");
         a.download = "syntraxel-qr.png";
         a.href = c.toDataURL("image/png");
         a.click();
-        window.showToast("Downloaded 512×512 PNG!");
+        window.showToast("Downloaded high-res QR PNG!");
       };
       img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(latestSvg);
     });

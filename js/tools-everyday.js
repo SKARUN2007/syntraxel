@@ -21,15 +21,23 @@
     setTimeout(() => { win.focus(); win.print(); }, 250);
   }
 
-  // ==================== 1. FREE ATS RESUME BUILDER (PDF) ====================
+  // ==================== 1. FREE ATS RESUME BUILDER (PDF + 3 TEMPLATES + JD MATCHER) ====================
   function renderResumeBuilder(c) {
     c.innerHTML = `
       <div class="tool-header">
         <div>
           <h1 class="tool-title">Free ATS Resume Builder (PDF)</h1>
-          <p class="tool-desc">Build a clean, recruiter-approved ATS resume with zero watermarks and 1-click Print / Save as PDF.</p>
+          <p class="tool-desc">3 ATS-safe templates, live Job Description keyword matcher, JSON backup, and 1-click watermark-free PDF export.</p>
         </div>
-        <button id="rbPdf" class="btn btn-primary" type="button">Export / Save PDF</button>
+        <div class="toolbar" style="margin:0">
+          <select id="rbTpl" class="select" aria-label="Resume template">
+            <option value="modern">Modern Tech</option>
+            <option value="harvard">Classic Harvard</option>
+            <option value="minimal">Minimal Executive</option>
+          </select>
+          <button id="rbExportJson" class="btn btn-sm" type="button">Backup JSON</button>
+          <button id="rbPdf" class="btn btn-primary" type="button">Export / Save PDF</button>
+        </div>
       </div>
       <div class="split-grid" style="align-items:start">
         <div style="display:grid;gap:0.65rem">
@@ -45,35 +53,69 @@ Frontend Intern — PixelLabs (2023–2024)
 • Shipped accessible React & TypeScript components across 12 product pages</textarea>
           <textarea id="rbEdu" class="textarea" style="min-height:65px" placeholder="Education">B.Tech in Computer Science — National Institute of Technology (2020–2024) · CGPA: 8.9/10</textarea>
           <input id="rbSkills" class="input" value="JavaScript, TypeScript, Python, React, Node.js, PostgreSQL, Docker, Linux, Git" placeholder="Comma-separated Skills" />
+          <details style="background:var(--bg-input);border:1px solid var(--border);border-radius:12px;padding:0.75rem 0.9rem">
+            <summary style="cursor:pointer;font-weight:700;font-size:0.86rem">🎯 Live ATS Job Description Keyword Matcher</summary>
+            <textarea id="rbJd" class="textarea" style="min-height:80px;margin-top:0.6rem" placeholder="Paste a Job Description here to check your ATS keyword match % and missing skills..."></textarea>
+            <div id="rbJdOut" style="margin-top:0.55rem;font-size:0.82rem;line-height:1.55"></div>
+          </details>
         </div>
         <div style="background:#ffffff;color:#0f172a;border:1px solid var(--border);border-radius:14px;padding:1.5rem;box-shadow:var(--shadow)" id="rbPreview"></div>
       </div>`;
 
     const ids = ["rbName", "rbRole", "rbContact", "rbSummary", "rbExp", "rbEdu", "rbSkills"].map((i) => c.querySelector(`#${i}`));
+    const tplEl = c.querySelector("#rbTpl"), jdEl = c.querySelector("#rbJd"), jdOut = c.querySelector("#rbJdOut");
     const prev = c.querySelector("#rbPreview");
 
     function buildHtml() {
       const [name, role, contact, sum, exp, edu, skills] = ids.map((e) => e.value);
+      const tpl = tplEl.value;
+      const accent = tpl === "harvard" ? "#0f172a" : tpl === "minimal" ? "#059669" : "#4f46e5";
+      const align = tpl === "harvard" ? "text-align:center;" : "";
+      const font = tpl === "harvard" ? "font-family:Georgia,serif;" : "";
       const expHtml = exp.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) =>
         l.startsWith("•") || l.startsWith("-")
           ? `<div style="margin-left:14px;font-size:13px;color:#334155">• ${esc(l.replace(/^[•\-]\s*/, ""))}</div>`
           : `<div style="font-weight:700;font-size:13.5px;margin-top:8px;color:#0f172a">${esc(l)}</div>`
       ).join("");
-      return `
-        <div style="border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:12px">
+      const secHead = (t) => `<div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:${accent};border-bottom:1px solid #cbd5e1;padding-bottom:3px;margin-bottom:6px">${t}</div>`;
+      return `<div style="${font}">
+        <div style="${align}border-bottom:2px solid ${accent};padding-bottom:10px;margin-bottom:12px">
           <div style="font-size:24px;font-weight:800;letter-spacing:-0.02em;color:#0f172a">${esc(name)}</div>
-          <div style="font-size:14px;font-weight:600;color:#4f46e5;margin-top:2px">${esc(role)}</div>
+          <div style="font-size:14px;font-weight:600;color:${accent};margin-top:2px">${esc(role)}</div>
           <div style="font-size:12px;color:#475569;margin-top:4px">${esc(contact)}</div>
         </div>
-        <div style="margin-bottom:12px"><div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0f172a;border-bottom:1px solid #e2e8f0;padding-bottom:3px;margin-bottom:6px">Summary</div><div style="font-size:13px;color:#334155">${esc(sum)}</div></div>
-        <div style="margin-bottom:12px"><div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0f172a;border-bottom:1px solid #e2e8f0;padding-bottom:3px;margin-bottom:4px">Experience</div>${expHtml}</div>
-        <div style="margin-bottom:12px"><div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0f172a;border-bottom:1px solid #e2e8f0;padding-bottom:3px;margin-bottom:6px">Education</div><div style="font-size:13px;color:#334155;white-space:pre-line">${esc(edu)}</div></div>
-        <div><div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0f172a;border-bottom:1px solid #e2e8f0;padding-bottom:3px;margin-bottom:6px">Skills</div><div style="font-size:13px;color:#334155">${esc(skills)}</div></div>`;
+        <div style="margin-bottom:12px">${secHead("Summary")}<div style="font-size:13px;color:#334155">${esc(sum)}</div></div>
+        <div style="margin-bottom:12px">${secHead("Experience")}${expHtml}</div>
+        <div style="margin-bottom:12px">${secHead("Education")}<div style="font-size:13px;color:#334155;white-space:pre-line">${esc(edu)}</div></div>
+        <div>${secHead("Skills")}<div style="font-size:13px;color:#334155">${esc(skills)}</div></div>
+      </div>`;
     }
 
-    const run = () => { prev.innerHTML = buildHtml(); };
-    ids.forEach((e) => e.addEventListener("input", run));
+    const STOP = new Set(["and","the","for","with","that","this","from","have","will","your","our","you","are","work","team","using","years","experience","strong","ability","skills","role","building","build","developing","good","knowledge"]);
+    function scoreJd() {
+      const jd = (jdEl.value || "").trim().toLowerCase();
+      if (!jd) { jdOut.innerHTML = ""; return; }
+      const resumeText = ids.map((e) => e.value).join(" ").toLowerCase();
+      const words = [...new Set((jd.match(/[a-z][a-z0-9+#.-]{2,}/g) || []).filter((w) => !STOP.has(w)))].slice(0, 30);
+      if (!words.length) return;
+      const matched = words.filter((w) => resumeText.includes(w));
+      const missing = words.filter((w) => !resumeText.includes(w));
+      const pct = Math.round((matched.length / words.length) * 100);
+      jdOut.innerHTML = `
+        <div style="font-weight:700;margin-bottom:0.35rem;color:${pct >= 65 ? "var(--success)" : "var(--warning)"}">ATS Keyword Match: ${pct}% (${matched.length}/${words.length} keywords)</div>
+        ${matched.length ? `<div style="margin-bottom:0.3rem"><strong>✓ Matched:</strong> ${matched.slice(0, 12).map((w) => `<span class="pill pill-success" style="margin:2px">${esc(w)}</span>`).join("")}</div>` : ""}
+        ${missing.length ? `<div><strong>+ Consider Adding:</strong> ${missing.slice(0, 12).map((w) => `<span class="pill pill-warning" style="margin:2px">${esc(w)}</span>`).join("")}</div>` : ""}`;
+    }
+
+    const run = () => { prev.innerHTML = buildHtml(); scoreJd(); };
+    [...ids, tplEl, jdEl].forEach((e) => { e.addEventListener("input", run); e.addEventListener("change", run); });
     c.querySelector("#rbPdf").addEventListener("click", () => openPrintPdf(`${ids[0].value || "Resume"} - Resume`, buildHtml()));
+    c.querySelector("#rbExportJson").addEventListener("click", () => {
+      const data = Object.fromEntries(ids.map((e) => [e.id, e.value]));
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "syntraxel-resume-backup.json"; a.click();
+      window.showToast("Exported resume JSON backup!");
+    });
     run();
   }
 
@@ -159,67 +201,116 @@ Frontend Intern — PixelLabs (2023–2024)
     renderRows(); renderPreview();
   }
 
-  // ==================== 3. PRIVATE IMAGE COMPRESSOR & CONVERTER ====================
+  // ==================== 3. PRIVATE BATCH IMAGE COMPRESSOR & BEFORE/AFTER SLIDER ====================
   function renderImageCompressor(c) {
     c.innerHTML = `
       <div class="tool-header">
         <div>
           <h1 class="tool-title">Image Compressor, Resizer &amp; Converter</h1>
-          <p class="tool-desc">Compress PNG/JPG/WebP images to smaller KB sizes locally in your browser — zero uploads, zero watermarks.</p>
+          <p class="tool-desc">Batch-compress multiple PNG/JPG/WebP images locally with a live Before/After split comparison slider — zero uploads.</p>
         </div>
-        <button id="icDl" class="btn btn-primary" type="button" disabled>Download Image</button>
+        <button id="icDl" class="btn btn-primary" type="button" disabled>Download All</button>
       </div>
       <div class="toolbar" style="padding:0.85rem;background:var(--bg-input);border:1px solid var(--border);border-radius:12px">
-        <input id="icFile" type="file" accept="image/*" />
-        <select id="icFmt" class="select"><option value="image/jpeg">JPEG (.jpg)</option><option value="image/webp">WebP (.webp)</option><option value="image/png">PNG (.png)</option></select>
-        <label style="font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:0.4rem">Quality <span id="icQV">75%</span> <input id="icQ" type="range" min="10" max="100" value="75" style="width:90px" /></label>
+        <input id="icFile" type="file" accept="image/*" multiple />
+        <select id="icFmt" class="select"><option value="image/webp">WebP (.webp)</option><option value="image/jpeg">JPEG (.jpg)</option><option value="image/png">PNG (.png)</option></select>
+        <label style="font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:0.4rem">Quality <span id="icQV">78%</span> <input id="icQ" type="range" min="10" max="100" value="78" style="width:90px" /></label>
         <input id="icMaxW" class="input" type="number" style="width:125px" placeholder="Max Width px" value="1600" />
       </div>
-      <div id="icStatus" class="status-bar" style="margin-top:0;margin-bottom:1rem">Select an image file above to compress or convert it locally.</div>
-      <div id="icPrev" style="display:flex;justify-content:center;padding:1rem;background:var(--bg-input);border:1px solid var(--border);border-radius:14px;min-height:160px;align-items:center;color:var(--text-dim)">Preview will appear here</div>`;
+      <div id="icStatus" class="status-bar" style="margin-top:0;margin-bottom:1rem">Select one or multiple image files above to compress or convert locally.</div>
+      <div id="icBatchList" style="display:grid;gap:0.55rem;margin-bottom:1rem"></div>
+      <div id="icPrev" style="display:flex;flex-direction:column;align-items:center;gap:0.65rem;padding:1rem;background:var(--bg-input);border:1px solid var(--border);border-radius:14px;min-height:160px;justify-content:center;color:var(--text-dim)">Before / After split preview will appear here</div>`;
 
     const fileEl = c.querySelector("#icFile"), fmtEl = c.querySelector("#icFmt"), qEl = c.querySelector("#icQ"), maxWEl = c.querySelector("#icMaxW");
-    const status = c.querySelector("#icStatus"), prev = c.querySelector("#icPrev"), dlBtn = c.querySelector("#icDl");
-    let loadedImg = null, origSize = 0, origName = "image", latestUrl = "";
+    const status = c.querySelector("#icStatus"), prev = c.querySelector("#icPrev"), batchEl = c.querySelector("#icBatchList"), dlBtn = c.querySelector("#icDl");
+    let loadedItems = []; // { name, origSize, origUrl, img, outUrl, outSize, w, h }
 
-    function process() {
+    function compressOne(item) {
+      return new Promise((resolve) => {
+        const maxW = Math.max(50, Number(maxWEl.value) || item.img.width);
+        const scale = Math.min(1, maxW / item.img.width);
+        const w = Math.round(item.img.width * scale), h = Math.round(item.img.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (fmtEl.value === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
+        ctx.drawImage(item.img, 0, 0, w, h);
+        canvas.toBlob((blob) => {
+          if (!blob) { resolve(); return; }
+          if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+          item.outUrl = URL.createObjectURL(blob);
+          item.outSize = blob.size; item.w = w; item.h = h;
+          resolve();
+        }, fmtEl.value, Number(qEl.value) / 100);
+      });
+    }
+
+    function renderSplitPreview(item) {
+      if (!item || !item.outUrl) return;
+      prev.innerHTML = `
+        <div style="font-size:0.8rem;font-weight:600;color:var(--text-muted)">Drag slider to compare Original (${(item.origSize/1024).toFixed(1)} KB) vs Compressed (${(item.outSize/1024).toFixed(1)} KB)</div>
+        <div style="position:relative;max-width:100%;width:min(520px,100%);overflow:hidden;border-radius:12px;box-shadow:var(--shadow);user-select:none">
+          <img src="${item.outUrl}" alt="Compressed" style="display:block;width:100%;height:auto" />
+          <div id="icClip" style="position:absolute;inset:0;width:50%;overflow:hidden;border-right:2px solid #4f46e5">
+            <img src="${item.origUrl}" alt="Original" style="display:block;width:min(520px,100%);max-width:none;height:100%;object-fit:cover" />
+          </div>
+        </div>
+        <input id="icSplit" type="range" min="0" max="100" value="50" style="width:min(520px,100%);accent-color:var(--accent)" />`;
+      const clip = prev.querySelector("#icClip");
+      prev.querySelector("#icSplit").addEventListener("input", (e) => { clip.style.width = `${e.target.value}%`; });
+    }
+
+    async function processAll() {
       c.querySelector("#icQV").textContent = `${qEl.value}%`;
-      if (!loadedImg) return;
-      const maxW = Math.max(50, Number(maxWEl.value) || loadedImg.width);
-      const scale = Math.min(1, maxW / loadedImg.width);
-      const w = Math.round(loadedImg.width * scale), h = Math.round(loadedImg.height * scale);
-      const canvas = document.createElement("canvas");
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      if (fmtEl.value === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
-      ctx.drawImage(loadedImg, 0, 0, w, h);
-      canvas.toBlob((blob) => {
-        if (!blob) return;
-        if (latestUrl) URL.revokeObjectURL(latestUrl);
-        latestUrl = URL.createObjectURL(blob);
-        const saved = origSize ? Math.round((1 - blob.size / origSize) * 100) : 0;
-        status.className = "status-bar status-ok";
-        status.textContent = `✓ ${(origSize / 1024).toFixed(1)} KB → ${(blob.size / 1024).toFixed(1)} KB (${saved >= 0 ? saved + "% smaller" : Math.abs(saved) + "% larger"}) · ${w}×${h} px`;
-        prev.innerHTML = `<img src="${latestUrl}" alt="Compressed preview" style="max-width:100%;max-height:300px;border-radius:10px;box-shadow:var(--shadow)" />`;
-        dlBtn.disabled = false;
-      }, fmtEl.value, Number(qEl.value) / 100);
+      if (!loadedItems.length) return;
+      await Promise.all(loadedItems.map(compressOne));
+      const totOrig = loadedItems.reduce((s, x) => s + x.origSize, 0);
+      const totOut = loadedItems.reduce((s, x) => s + x.outSize, 0);
+      const saved = totOrig ? Math.round((1 - totOut / totOrig) * 100) : 0;
+      status.className = "status-bar status-ok";
+      status.textContent = `✓ ${loadedItems.length} image${loadedItems.length > 1 ? "s" : ""}: ${(totOrig/1024).toFixed(1)} KB → ${(totOut/1024).toFixed(1)} KB (${saved >= 0 ? saved + "% smaller" : Math.abs(saved) + "% larger"})`;
+      dlBtn.disabled = false;
+      dlBtn.textContent = loadedItems.length > 1 ? `Download All (${loadedItems.length})` : "Download Image";
+
+      const ext = fmtEl.value.split("/")[1].replace("jpeg", "jpg");
+      batchEl.innerHTML = loadedItems.map((it, i) => {
+        const pct = it.origSize ? Math.round((1 - it.outSize / it.origSize) * 100) : 0;
+        return `<div class="kv-row" style="grid-template-columns:1fr auto auto">
+          <span style="font-size:0.84rem;font-weight:600">${esc(it.name)}.${ext} <span style="color:var(--text-muted);font-weight:400">(${(it.origSize/1024).toFixed(1)} KB → ${(it.outSize/1024).toFixed(1)} KB · ${pct >= 0 ? "-" + pct + "%" : "+" + Math.abs(pct) + "%"})</span></span>
+          <button class="btn btn-sm" data-prev="${i}" type="button">Compare</button>
+          <a class="btn btn-sm" href="${it.outUrl}" download="${esc(it.name)}-compressed.${ext}">Save</a>
+        </div>`;
+      }).join("");
+      batchEl.querySelectorAll("[data-prev]").forEach((b) => b.addEventListener("click", () => renderSplitPreview(loadedItems[Number(b.dataset.prev)])));
+      renderSplitPreview(loadedItems[0]);
     }
 
     fileEl.addEventListener("change", () => {
-      const f = fileEl.files[0];
-      if (!f) return;
-      origSize = f.size; origName = f.name.replace(/\.[^.]+$/, "");
-      const img = new Image();
-      img.onload = () => { loadedImg = img; process(); };
-      img.src = URL.createObjectURL(f);
+      const files = Array.from(fileEl.files || []);
+      if (!files.length) return;
+      loadedItems = [];
+      let loaded = 0;
+      files.forEach((f) => {
+        const url = URL.createObjectURL(f);
+        const img = new Image();
+        img.onload = () => {
+          loadedItems.push({ name: f.name.replace(/\.[^.]+$/, ""), origSize: f.size, origUrl: url, img, outUrl: "", outSize: 0, w: img.width, h: img.height });
+          loaded++;
+          if (loaded === files.length) processAll();
+        };
+        img.src = url;
+      });
     });
-    [fmtEl, qEl, maxWEl].forEach((e) => { e.addEventListener("input", process); e.addEventListener("change", process); });
+    [fmtEl, qEl, maxWEl].forEach((e) => { e.addEventListener("input", processAll); e.addEventListener("change", processAll); });
     dlBtn.addEventListener("click", () => {
-      if (!latestUrl) return;
       const ext = fmtEl.value.split("/")[1].replace("jpeg", "jpg");
-      const a = document.createElement("a");
-      a.href = latestUrl; a.download = `${origName}-compressed.${ext}`; a.click();
-      window.showToast("Downloaded compressed image!");
+      loadedItems.forEach((it, idx) => {
+        setTimeout(() => {
+          const a = document.createElement("a");
+          a.href = it.outUrl; a.download = `${it.name}-compressed.${ext}`; a.click();
+        }, idx * 140);
+      });
+      window.showToast(`Downloaded ${loadedItems.length} compressed image${loadedItems.length > 1 ? "s" : ""}!`);
     });
   }
 
@@ -269,58 +360,185 @@ Frontend Intern — PixelLabs (2023–2024)
     });
   }
 
-  // ==================== 5. LOAN & EMI CALCULATOR ====================
+  // ==================== 5. LOAN & EMI CALCULATOR (DONUT + PREPAYMENT + AMORTIZATION CSV) ====================
   function renderEmiCalc(c) {
     c.innerHTML = `
-      <div class="tool-header"><div><h1 class="tool-title">Loan &amp; EMI Calculator</h1><p class="tool-desc">Calculate monthly EMI, total interest payable, and principal-to-interest breakdown for home, car, or personal loans.</p></div>
-      <select id="emCur" class="select"><option value="₹">₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option></select></div>
+      <div class="tool-header">
+        <div>
+          <h1 class="tool-title">Loan &amp; EMI Calculator</h1>
+          <p class="tool-desc">Calculate monthly EMI, Principal vs Interest donut chart, annual prepayment savings, and downloadable year-by-year amortization schedule.</p>
+        </div>
+        <div class="toolbar" style="margin:0">
+          <select id="emCur" class="select"><option value="₹">₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option></select>
+          <button id="emCsv" class="btn btn-sm" type="button">Export CSV</button>
+        </div>
+      </div>
       <div class="split-grid" style="align-items:start">
         <div style="display:grid;gap:0.85rem;padding:1rem;background:var(--bg-input);border:1px solid var(--border);border-radius:14px">
           <label class="field-label" style="margin:0"><span>Loan Amount</span><input id="emP" class="input" type="number" value="1000000" style="width:150px" /></label>
           <label class="field-label" style="margin:0"><span>Interest Rate (% / yr)</span><input id="emR" class="input" type="number" step="0.1" value="8.5" style="width:150px" /></label>
           <label class="field-label" style="margin:0"><span>Tenure (Years)</span><input id="emY" class="input" type="number" min="1" max="40" value="10" style="width:150px" /></label>
+          <label class="field-label" style="margin:0"><span>Extra Yearly Prepayment (Optional)</span><input id="emPrep" class="input" type="number" min="0" value="0" style="width:150px" /></label>
+          <div id="emDonutWrap" style="display:flex;align-items:center;gap:1.1rem;padding-top:0.4rem"></div>
         </div>
-        <div id="emOut" class="kv-list"></div>
-      </div>`;
-    const pEl = c.querySelector("#emP"), rEl = c.querySelector("#emR"), yEl = c.querySelector("#emY"), curEl = c.querySelector("#emCur"), out = c.querySelector("#emOut");
+        <div>
+          <div id="emOut" class="kv-list"></div>
+          <div id="emPrepBox" class="status-bar status-ok" style="display:none;margin-top:0.75rem"></div>
+        </div>
+      </div>
+      <details style="margin-top:1.1rem;background:var(--bg-input);border:1px solid var(--border);border-radius:14px;padding:0.85rem 1rem" open>
+        <summary style="cursor:pointer;font-weight:700;font-size:0.9rem">Year-by-Year Amortization Schedule</summary>
+        <div id="emSched" style="overflow-x:auto;margin-top:0.75rem"></div>
+      </details>`;
+
+    const pEl = c.querySelector("#emP"), rEl = c.querySelector("#emR"), yEl = c.querySelector("#emY"), prepEl = c.querySelector("#emPrep"), curEl = c.querySelector("#emCur");
+    const out = c.querySelector("#emOut"), donutWrap = c.querySelector("#emDonutWrap"), prepBox = c.querySelector("#emPrepBox"), schedEl = c.querySelector("#emSched");
+    let latestRows = [];
+
     function run() {
       const P = Math.max(0, Number(pEl.value) || 0), r = (Number(rEl.value) || 0) / 1200, n = Math.max(1, (Number(yEl.value) || 1) * 12), cur = curEl.value;
+      const extraYr = Math.max(0, Number(prepEl.value) || 0);
       const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-      const total = emi * n, interest = total - P;
+      const baseTotal = emi * n, baseInt = baseTotal - P;
       const fmt = (x) => `${cur}${Math.round(x).toLocaleString()}`;
-      out.innerHTML = [["Monthly EMI", fmt(emi)], ["Principal", fmt(P)], ["Total Interest", fmt(interest)], ["Total Payment", fmt(total)], ["Interest Share", `${total ? ((interest / total) * 100).toFixed(1) : 0}%`]]
+
+      // Build year-by-year schedule (incorporating optional extra annual prepayment)
+      let bal = P, actInt = 0, months = 0;
+      const yrRows = [];
+      let yrP = 0, yrI = 0;
+      while (bal > 0.5 && months < n * 2) {
+        months++;
+        const mInt = bal * r;
+        let mPrin = Math.min(bal, emi - mInt);
+        if (mPrin < 0) break;
+        bal -= mPrin; actInt += mInt; yrP += mPrin; yrI += mInt;
+        if (extraYr > 0 && months % 12 === 0 && bal > 0) {
+          const pp = Math.min(bal, extraYr);
+          bal -= pp; yrP += pp;
+        }
+        if (months % 12 === 0 || bal <= 0.5) {
+          yrRows.push({ year: Math.ceil(months / 12), principal: Math.round(yrP), interest: Math.round(yrI), balance: Math.max(0, Math.round(bal)) });
+          yrP = 0; yrI = 0;
+        }
+      }
+      latestRows = yrRows;
+
+      const total = P + actInt;
+      const intPct = total ? (actInt / total) * 100 : 0;
+      const prinPct = 100 - intPct;
+      donutWrap.innerHTML = `
+        <div style="width:92px;height:92px;border-radius:50%;background:conic-gradient(#4f46e5 0% ${prinPct.toFixed(1)}%, #f59e0b ${prinPct.toFixed(1)}% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <div style="width:60px;height:60px;border-radius:50%;background:var(--bg-input);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800">${prinPct.toFixed(0)}%</div>
+        </div>
+        <div style="font-size:0.82rem;line-height:1.6">
+          <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#4f46e5;margin-right:6px"></span><strong>Principal:</strong> ${prinPct.toFixed(1)}%</div>
+          <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f59e0b;margin-right:6px"></span><strong>Interest:</strong> ${intPct.toFixed(1)}%</div>
+        </div>`;
+
+      out.innerHTML = [["Monthly EMI", fmt(emi)], ["Principal", fmt(P)], ["Total Interest", fmt(actInt)], ["Total Payment", fmt(total)], ["Actual Tenure", `${Math.floor(months / 12)}y ${months % 12}m`]]
         .map(([k, v]) => `<div class="kv-row"><span class="kv-key">${k}</span><span class="kv-val" style="font-weight:700">${v}</span><button class="btn btn-sm" data-copy="${v}" type="button">Copy</button></div>`).join("");
       out.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => window.copyText(b.dataset.copy, "Copied!")));
+
+      if (extraYr > 0 && baseInt > actInt + 10) {
+        prepBox.style.display = "flex";
+        prepBox.textContent = `🎉 Prepaying ${fmt(extraYr)}/yr saves ${fmt(baseInt - actInt)} in interest and finishes ${Math.max(0, n - months)} months early!`;
+      } else {
+        prepBox.style.display = "none";
+      }
+
+      schedEl.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:0.83rem">
+        <thead><tr style="background:var(--bg-elevated)"><th style="padding:6px 8px;border:1px solid var(--border);text-align:left">Year</th><th style="padding:6px 8px;border:1px solid var(--border);text-align:right">Principal Paid</th><th style="padding:6px 8px;border:1px solid var(--border);text-align:right">Interest Paid</th><th style="padding:6px 8px;border:1px solid var(--border);text-align:right">Remaining Balance</th></tr></thead>
+        <tbody>${yrRows.map((row) => `<tr><td style="padding:5px 8px;border:1px solid var(--border)">Year ${row.year}</td><td style="padding:5px 8px;border:1px solid var(--border);text-align:right">${fmt(row.principal)}</td><td style="padding:5px 8px;border:1px solid var(--border);text-align:right">${fmt(row.interest)}</td><td style="padding:5px 8px;border:1px solid var(--border);text-align:right;font-weight:600">${fmt(row.balance)}</td></tr>`).join("")}</tbody>
+      </table>`;
     }
-    [pEl, rEl, yEl, curEl].forEach((e) => { e.addEventListener("input", run); e.addEventListener("change", run); });
+
+    c.querySelector("#emCsv").addEventListener("click", () => {
+      const csv = ["Year,PrincipalPaid,InterestPaid,RemainingBalance", ...latestRows.map((r) => `${r.year},${r.principal},${r.interest},${r.balance}`)].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "syntraxel-emi-schedule.csv"; a.click();
+      window.showToast("Downloaded EMI schedule CSV!");
+    });
+    [pEl, rEl, yEl, prepEl, curEl].forEach((e) => { e.addEventListener("input", run); e.addEventListener("change", run); });
     run();
   }
 
-  // ==================== 6. SIP & COMPOUND INTEREST CALCULATOR ====================
+  // ==================== 6. SIP & STEP-UP COMPOUNDING CALCULATOR ====================
   function renderSipCalc(c) {
     c.innerHTML = `
-      <div class="tool-header"><div><h1 class="tool-title">SIP &amp; Compound Interest Calculator</h1><p class="tool-desc">Project long-term wealth growth from monthly SIP investments and annual compounding.</p></div>
-      <select id="spCur" class="select"><option value="₹">₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option></select></div>
+      <div class="tool-header">
+        <div>
+          <h1 class="tool-title">SIP &amp; Step-Up Compounding Calculator</h1>
+          <p class="tool-desc">Project long-term wealth with optional annual Step-Up %, inflation adjustment, and a visual year-by-year growth chart.</p>
+        </div>
+        <select id="spCur" class="select"><option value="₹">₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option></select>
+      </div>
       <div class="split-grid" style="align-items:start">
         <div style="display:grid;gap:0.85rem;padding:1rem;background:var(--bg-input);border:1px solid var(--border);border-radius:14px">
-          <label class="field-label" style="margin:0"><span>Monthly SIP</span><input id="spM" class="input" type="number" value="10000" style="width:150px" /></label>
-          <label class="field-label" style="margin:0"><span>Expected Return (% / yr)</span><input id="spR" class="input" type="number" step="0.5" value="12" style="width:150px" /></label>
-          <label class="field-label" style="margin:0"><span>Time Period (Years)</span><input id="spY" class="input" type="number" min="1" max="50" value="15" style="width:150px" /></label>
+          <label class="field-label" style="margin:0"><span>Starting Monthly SIP</span><input id="spM" class="input" type="number" value="10000" style="width:140px" /></label>
+          <label class="field-label" style="margin:0"><span>Expected Return (% / yr)</span><input id="spR" class="input" type="number" step="0.5" value="12" style="width:140px" /></label>
+          <label class="field-label" style="margin:0"><span>Time Period (Years)</span><input id="spY" class="input" type="number" min="1" max="45" value="15" style="width:140px" /></label>
+          <label class="field-label" style="margin:0"><span>Annual Step-Up (% / yr)</span><input id="spStep" class="input" type="number" min="0" max="50" value="10" style="width:140px" /></label>
+          <label class="field-label" style="margin:0"><span>Inflation Rate (% / yr)</span><input id="spInf" class="input" type="number" min="0" max="15" step="0.5" value="6" style="width:140px" /></label>
         </div>
         <div id="spOut" class="kv-list"></div>
+      </div>
+      <div style="margin-top:1.1rem;padding:1rem;background:var(--bg-input);border:1px solid var(--border);border-radius:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;font-size:0.84rem">
+          <strong>Year-by-Year Wealth Growth</strong>
+          <span><span style="color:#4f46e5">■</span> Invested &nbsp; <span style="color:#10b981">■</span> Compounding Gains</span>
+        </div>
+        <div id="spChart" style="display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:10px"></div>
       </div>`;
-    const mEl = c.querySelector("#spM"), rEl = c.querySelector("#spR"), yEl = c.querySelector("#spY"), curEl = c.querySelector("#spCur"), out = c.querySelector("#spOut");
+
+    const mEl = c.querySelector("#spM"), rEl = c.querySelector("#spR"), yEl = c.querySelector("#spY"), stepEl = c.querySelector("#spStep"), infEl = c.querySelector("#spInf"), curEl = c.querySelector("#spCur");
+    const out = c.querySelector("#spOut"), chart = c.querySelector("#spChart");
+
     function run() {
-      const m = Number(mEl.value) || 0, i = (Number(rEl.value) || 0) / 1200, n = Math.max(1, (Number(yEl.value) || 1) * 12), cur = curEl.value;
-      const invested = m * n;
-      const fv = i === 0 ? invested : m * (((Math.pow(1 + i, n) - 1) / i) * (1 + i));
-      const gain = fv - invested;
+      const m0 = Math.max(0, Number(mEl.value) || 0), r = (Number(rEl.value) || 0) / 1200;
+      const yrs = Math.min(45, Math.max(1, Number(yEl.value) || 1));
+      const step = Math.max(0, Number(stepEl.value) || 0) / 100;
+      const inf = Math.max(0, Number(infEl.value) || 0) / 100;
+      const cur = curEl.value;
+
+      let bal = 0, invested = 0, curM = m0;
+      const points = [];
+      for (let y = 1; y <= yrs; y++) {
+        for (let mo = 0; mo < 12; mo++) {
+          bal = (bal + curM) * (1 + r);
+          invested += curM;
+        }
+        points.push({ y, invested, bal });
+        curM *= (1 + step);
+      }
+      const gain = bal - invested;
+      const realVal = bal / Math.pow(1 + inf, yrs);
       const fmt = (x) => `${cur}${Math.round(x).toLocaleString()}`;
-      out.innerHTML = [["Future Value", fmt(fv)], ["Total Invested", fmt(invested)], ["Est. Returns", fmt(gain)], ["Wealth Multiplier", `${invested ? (fv / invested).toFixed(2) : 0}×`]]
-        .map(([k, v]) => `<div class="kv-row"><span class="kv-key">${k}</span><span class="kv-val" style="font-weight:700">${v}</span><button class="btn btn-sm" data-copy="${v}" type="button">Copy</button></div>`).join("");
+
+      out.innerHTML = [
+        ["Future Value", fmt(bal)],
+        ["Total Invested", fmt(invested)],
+        ["Est. Compounding Gains", fmt(gain)],
+        ["Inflation-Adjusted Value", fmt(realVal)],
+        ["Wealth Multiplier", `${invested ? (bal / invested).toFixed(2) : 0}×`]
+      ].map(([k, v]) => `<div class="kv-row"><span class="kv-key">${k}</span><span class="kv-val" style="font-weight:700">${v}</span><button class="btn btn-sm" data-copy="${v}" type="button">Copy</button></div>`).join("");
       out.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => window.copyText(b.dataset.copy, "Copied!")));
+
+      const maxBal = Math.max(1, bal);
+      chart.innerHTML = points.map((pt) => {
+        const totH = Math.max(4, Math.round((pt.bal / maxBal) * 135));
+        const invH = Math.round((pt.invested / pt.bal) * totH);
+        const gainH = Math.max(0, totH - invH);
+        return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%" title="Year ${pt.y}: Total ${fmt(pt.bal)} (Invested ${fmt(pt.invested)})">
+          <div style="width:100%;max-width:26px;border-radius:5px 5px 0 0;overflow:hidden;display:flex;flex-direction:column">
+            <div style="height:${gainH}px;background:#10b981"></div>
+            <div style="height:${invH}px;background:#4f46e5"></div>
+          </div>
+          <span style="font-size:0.65rem;color:var(--text-muted);margin-top:3px">${pt.y}y</span>
+        </div>`;
+      }).join("");
     }
-    [mEl, rEl, yEl, curEl].forEach((e) => { e.addEventListener("input", run); e.addEventListener("change", run); });
+    [mEl, rEl, yEl, stepEl, infEl, curEl].forEach((e) => { e.addEventListener("input", run); e.addEventListener("change", run); });
     run();
   }
 

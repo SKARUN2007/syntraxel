@@ -73,7 +73,7 @@
     return pyodidePromise;
   }
 
-  function runJsSandboxed(code) {
+  function runJsSandboxed(code, stdinText = "") {
     return new Promise((resolve) => {
       const iframe = document.createElement("iframe");
       iframe.setAttribute("sandbox", "allow-scripts");
@@ -102,16 +102,21 @@
       const timer = setTimeout(() => finish("Execution timed out (3s limit)."), 3000);
 
       const safeCode = JSON.stringify(code);
+      const safeStdin = JSON.stringify(stdinText || "");
       iframe.srcdoc = `<script>
         const id = ${JSON.stringify(runId)};
+        const stdin = ${safeStdin};
+        const __lines = stdin.split(/\\r?\\n/);
+        let __li = 0;
+        const readline = () => (__li < __lines.length ? __lines[__li++] : "");
         const fmt = (a) => a.map(x => typeof x === 'object' ? JSON.stringify(x, null, 2) : String(x)).join(' ');
         console.log = (...a) => parent.postMessage({ runId: id, type: 'log', text: fmt(a) }, '*');
         console.warn = (...a) => parent.postMessage({ runId: id, type: 'log', text: '[warn] ' + fmt(a) }, '*');
         console.error = (...a) => parent.postMessage({ runId: id, type: 'log', text: '[err] ' + fmt(a) }, '*');
         (async () => {
           try {
-            const fn = new Function(${safeCode});
-            const res = await fn();
+            const fn = new Function('stdin', 'readline', ${safeCode});
+            const res = await fn(stdin, readline);
             if (res !== undefined) console.log(res);
             parent.postMessage({ runId: id, type: 'done' }, '*');
           } catch (e) {
@@ -122,6 +127,25 @@
       document.body.appendChild(iframe);
     });
   }
+
+  const DSA_TEMPLATES = {
+    bsearch: {
+      javascript: `// Binary Search — O(log n)\nfunction binarySearch(arr, target) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    const mid = (lo + hi) >> 1;\n    if (arr[mid] === target) return mid;\n    arr[mid] < target ? (lo = mid + 1) : (hi = mid - 1);\n  }\n  return -1;\n}\nconsole.log("Index of 19:", binarySearch([2, 5, 8, 12, 19, 24, 31], 19));`,
+      python: `# Binary Search — O(log n)\ndef binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target: return mid\n        if arr[mid] < target: lo = mid + 1\n        else: hi = mid - 1\n    return -1\nprint("Index of 19:", binary_search([2, 5, 8, 12, 19, 24, 31], 19))`
+    },
+    twosum: {
+      javascript: `// Two Sum (HashMap) — O(n)\nfunction twoSum(nums, target) {\n  const map = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    if (map.has(target - nums[i])) return [map.get(target - nums[i]), i];\n    map.set(nums[i], i);\n  }\n}\nconsole.log("Indices:", twoSum([2, 7, 11, 15], 9));`,
+      python: `# Two Sum (HashMap) — O(n)\ndef two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen: return [seen[target - x], i]\n        seen[x] = i\nprint("Indices:", two_sum([2, 7, 11, 15], 9))`
+    },
+    bfs: {
+      javascript: `// Graph BFS Shortest Path — O(V + E)\nconst g = { A: ["B", "C"], B: ["D"], C: ["E"], D: ["F"], E: ["F"], F: [] };\nconst q = [["A", 0]], seen = new Set(["A"]);\nwhile (q.length) {\n  const [u, d] = q.shift();\n  if (u === "F") { console.log("Shortest distance A -> F:", d); break; }\n  for (const v of g[u]) if (!seen.has(v)) { seen.add(v); q.push([v, d + 1]); }\n}`,
+      python: `# Graph BFS Shortest Path — O(V + E)\nfrom collections import deque\ng = {"A": ["B", "C"], "B": ["D"], "C": ["E"], "D": ["F"], "E": ["F"], "F": []}\nq, seen = deque([("A", 0)]), {"A"}\nwhile q:\n    u, d = q.popleft()\n    if u == "F":\n        print("Shortest distance A -> F:", d); break\n    for v in g[u]:\n        if v not in seen: seen.add(v); q.append((v, d + 1))`
+    },
+    dp: {
+      javascript: `// 0/1 Knapsack DP — O(n * W)\nconst wt = [1, 3, 4, 5], val = [1, 4, 5, 7], W = 7;\nconst dp = Array(W + 1).fill(0);\nfor (let i = 0; i < wt.length; i++)\n  for (let w = W; w >= wt[i]; w--) dp[w] = Math.max(dp[w], dp[w - wt[i]] + val[i]);\nconsole.log("Max Knapsack Value:", dp[W]);`,
+      python: `# 0/1 Knapsack DP — O(n * W)\nwt, val, W = [1, 3, 4, 5], [1, 4, 5, 7], 7\ndp = [0] * (W + 1)\nfor i in range(len(wt)):\n    for w in range(W, wt[i] - 1, -1):\n        dp[w] = max(dp[w], dp[w - wt[i]] + val[i])\nprint("Max Knapsack Value:", dp[W])`
+    }
+  };
 
   function renderCompilerTool(container) {
     let lang = "javascript";
@@ -137,6 +161,13 @@
           <select id="cmpLang" class="select" aria-label="Programming language">
             ${Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("")}
           </select>
+          <select id="cmpDsa" class="select" aria-label="DSA Starter Template">
+            <option value="">DSA Templates...</option>
+            <option value="bsearch">Binary Search</option>
+            <option value="twosum">Two Sum (HashMap)</option>
+            <option value="bfs">Graph BFS Shortest Path</option>
+            <option value="dp">0/1 Knapsack DP</option>
+          </select>
           <button id="cmpRun" class="btn btn-primary" type="button">▶ Run (⌘↵)</button>
           <button id="cmpDownload" class="btn" type="button">Download</button>
           <button id="cmpReset" class="btn" type="button">Reset</button>
@@ -150,9 +181,9 @@
             <span id="cmpBadge" class="pill pill-info">${LANGS.javascript.badge}</span>
           </div>
           <textarea id="cmpCode" class="textarea" style="min-height:310px;flex:1;font-size:0.88rem" spellcheck="false"></textarea>
-          <div id="cmpStdinWrap" style="display:none">
-            <div class="field-label"><span>Standard Input (stdin — optional)</span></div>
-            <textarea id="cmpStdin" class="textarea" style="min-height:68px" spellcheck="false" placeholder="Input passed to scanf / cin / Scanner..."></textarea>
+          <div id="cmpStdinWrap">
+            <div class="field-label"><span>Standard Input (stdin — works in Python input(), JS readline(), C/C++/Java/Go)</span></div>
+            <textarea id="cmpStdin" class="textarea" style="min-height:64px" spellcheck="false" placeholder="Optional input lines for your program..."></textarea>
           </div>
         </div>
 
@@ -183,10 +214,21 @@
       lang = next;
       codeEl.value = savedCode[lang];
       badgeEl.textContent = LANGS[lang].badge;
-      stdinWrap.style.display = ["c", "cpp", "java", "go"].includes(lang) ? "block" : "none";
       statusEl.className = "status-bar";
       statusEl.textContent = `Switched to ${LANGS[lang].label}.`;
     }
+
+    const dsaEl = container.querySelector("#cmpDsa");
+    dsaEl.addEventListener("change", () => {
+      const key = dsaEl.value;
+      if (!key || !DSA_TEMPLATES[key]) return;
+      const targetLang = lang === "python" ? "python" : "javascript";
+      if (lang !== targetLang) { langEl.value = targetLang; setLanguage(targetLang); }
+      codeEl.value = DSA_TEMPLATES[key][targetLang];
+      savedCode[lang] = codeEl.value;
+      dsaEl.value = "";
+      window.showToast(`Loaded ${key.toUpperCase()} starter template!`);
+    });
 
     async function execute() {
       const code = codeEl.value;
@@ -198,7 +240,7 @@
 
       try {
         if (lang === "javascript") {
-          const { stdout, stderr } = await runJsSandboxed(code);
+          const { stdout, stderr } = await runJsSandboxed(code, stdinEl.value || "");
           const ms = Math.round(performance.now() - t0);
           let html = "";
           if (stdout) html += `<span style="color:#86efac">${esc(stdout)}</span>`;
@@ -215,7 +257,8 @@
           py.setStderr({ batched: (s) => { stderr += s + "\n"; } });
           const t1 = performance.now();
           try {
-            await py.runPythonAsync(code);
+            py.globals.set("__syntraxel_stdin", stdinEl.value || "");
+            await py.runPythonAsync(`import sys, io\nsys.stdin = io.StringIO(__syntraxel_stdin)\n` + code);
           } catch (e) {
             stderr += (e.message || String(e)) + "\n";
           }
