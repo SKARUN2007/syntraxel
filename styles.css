@@ -1836,6 +1836,7 @@ a:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
   box-shadow: var(--shadow-md);
+  text-decoration: none;
 }
 
 .hub-card-top {
@@ -2194,6 +2195,7 @@ a:hover {
   transform: translateY(-4px);
   border-color: var(--hub-color, var(--accent));
   box-shadow: 0 14px 28px -10px var(--hub-glow, rgba(79, 70, 229, 0.28)), 0 4px 10px rgba(15, 23, 42, 0.04);
+  text-decoration: none;
 }
 
 .hub-mini-top {
