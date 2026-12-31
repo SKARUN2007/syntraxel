@@ -1348,33 +1348,74 @@ Backup: dev.team+alerts@cloud.io</textarea>
           </div>
         </div>
         <div class="hubs-bento">
-          <a class="hub-mini-card" href="${basePfx}blog/index.html">
-            <strong>📝 Blog &amp; Tutorials</strong>
-            <span>12 deep guides on EMI, SIP, ATS resumes, JWT, SQL &amp; CIDR.</span>
+          <a class="hub-mini-card hub-wide" href="${basePfx}blog/index.html" style="--hub-color:#4f46e5;--hub-glow:rgba(79,70,229,0.34);--hub-grad:linear-gradient(135deg,#6366f1,#3b82f6);--hub-tint:rgba(99,102,241,0.045);--hub-badge-bg:rgba(79,70,229,0.1)">
+            <div class="hub-mini-top">
+              <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="rgba(255,255,255,0.18)"/><path d="M8 7h8M8 11h6"/></svg></span>
+              <span class="hub-mini-badge">12 Guides</span>
+            </div>
+            <strong>Blog &amp; Tutorials</strong>
+            <p>Formula-backed guides on EMI, SIP vs FD, ATS resumes, GST, JWT, SQL &amp; CIDR.</p>
+            <div class="hub-mini-cta">Read guides <span>→</span></div>
           </a>
-          <a class="hub-mini-card" href="${basePfx}templates/index.html">
-            <strong>📄 Free Templates</strong>
-            <span>Copy-paste Dockerfile, .gitignore, README, cold emails &amp; ATS bullets.</span>
+
+          <a class="hub-mini-card hub-wide" href="${basePfx}templates/index.html" style="--hub-color:#059669;--hub-glow:rgba(16,185,129,0.34);--hub-grad:linear-gradient(135deg,#10b981,#0d9488);--hub-tint:rgba(16,185,129,0.045);--hub-badge-bg:rgba(16,185,129,0.1)">
+            <div class="hub-mini-top">
+              <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" fill="rgba(255,255,255,0.18)"/><path d="M9 12h6M9 16h4"/></svg></span>
+              <span class="hub-mini-badge">16 Templates</span>
+            </div>
+            <strong>Free Templates Library</strong>
+            <p>Copy-paste Dockerfile, .gitignore, README, cold emails, cover letters &amp; ATS bullets.</p>
+            <div class="hub-mini-cta">Browse templates <span>→</span></div>
           </a>
-          <a class="hub-mini-card" href="${basePfx}interview/index.html">
-            <strong>🎯 Interview &amp; Roadmaps</strong>
-            <span>Top CS questions + 5 interactive career roadmaps with progress tracking.</span>
+
+          <a class="hub-mini-card hub-wide" href="${basePfx}interview/index.html" style="--hub-color:#7c3aed;--hub-glow:rgba(124,58,237,0.34);--hub-grad:linear-gradient(135deg,#8b5cf6,#ec4899);--hub-tint:rgba(139,92,246,0.045);--hub-badge-bg:rgba(124,58,237,0.1)">
+            <div class="hub-mini-top">
+              <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.16)"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+              <span class="hub-mini-badge">28 Q&amp;A · 5 Paths</span>
+            </div>
+            <strong>Interview &amp; Roadmaps</strong>
+            <p>High-frequency CS questions plus 5 interactive career roadmaps with saved progress.</p>
+            <div class="hub-mini-cta">Start prep <span>→</span></div>
           </a>
-          <a class="hub-mini-card" href="${basePfx}shortcuts/index.html">
-            <strong>⌨️ Keyboard Shortcuts</strong>
-            <span>VS Code, Chrome, Mac, Win, Excel, Figma &amp; Git shortcuts.</span>
+
+          <a class="hub-mini-card" href="${basePfx}shortcuts/index.html" style="--hub-color:#0284c7;--hub-glow:rgba(2,132,199,0.32);--hub-grad:linear-gradient(135deg,#0ea5e9,#2563eb);--hub-tint:rgba(14,165,233,0.045);--hub-badge-bg:rgba(2,132,199,0.1)">
+            <div class="hub-mini-top">
+              <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="rgba(255,255,255,0.18)"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"/></svg></span>
+              <span class="hub-mini-badge">6 Apps</span>
+            </div>
+            <strong>Shortcuts</strong>
+            <p>VS Code, Chrome, Mac, Win, Excel, Figma &amp; Git keys.</p>
+            <div class="hub-mini-cta">View keys <span>→</span></div>
           </a>
-          <a class="hub-mini-card" href="${basePfx}glossary/index.html">
-            <strong>📚 A–Z Glossary</strong>
-            <span>1-minute explanations of API, CORS, Docker, CAGR, GST &amp; Big-O.</span>
+
+          <a class="hub-mini-card" href="${basePfx}glossary/index.html" style="--hub-color:#d97706;--hub-glow:rgba(217,119,6,0.32);--hub-grad:linear-gradient(135deg,#f59e0b,#ea580c);--hub-tint:rgba(245,158,11,0.045);--hub-badge-bg:rgba(217,119,6,0.1)">
+            <div class="hub-mini-top">
+              <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H19v18H6.5a2.5 2.5 0 0 0-2.5 2.5z" fill="rgba(255,255,255,0.18)"/><path d="M9 7h6M9 11h4"/></svg></span>
+              <span class="hub-mini-badge">36 Terms</span>
+            </div>
+            <strong>A–Z Glossary</strong>
+            <p>1-minute definitions of API, CORS, Docker, CAGR &amp; Big-O.</p>
+            <div class="hub-mini-cta">Explore A–Z <span>→</span></div>
           </a>
-          <a class="hub-mini-card" href="${basePfx}daily/index.html">
-            <strong>🔥 Daily Challenge</strong>
-            <span>Daily code puzzle, typing sprint, streak tracker &amp; shareable card.</span>
+
+          <a class="hub-mini-card" href="${basePfx}daily/index.html" style="--hub-color:#e11d48;--hub-glow:rgba(225,29,72,0.32);--hub-grad:linear-gradient(135deg,#f43f5e,#f97316);--hub-tint:rgba(244,63,94,0.045);--hub-badge-bg:rgba(225,29,72,0.1)">
+            <div class="hub-mini-top">
+              <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 1 0 8 0c0-3-2-5.5-2-8.5 2.5 1.8 5 5.2 5 9a9 9 0 1 1-18 0c0-3.8 2.5-7.2 5-9z" fill="rgba(255,255,255,0.2)"/></svg></span>
+              <span class="hub-mini-badge">Streak</span>
+            </div>
+            <strong>Daily Challenge</strong>
+            <p>Daily code puzzle, typing sprint &amp; shareable scorecard.</p>
+            <div class="hub-mini-cta">Play today <span>→</span></div>
           </a>
-          <a class="hub-mini-card" href="${basePfx}resources/index.html">
-            <strong>🎁 Free Resources</strong>
-            <span>Best free APIs, open-source icons, student perks &amp; free hosting.</span>
+
+          <a class="hub-mini-card" href="${basePfx}resources/index.html" style="--hub-color:#0f766e;--hub-glow:rgba(15,118,110,0.32);--hub-grad:linear-gradient(135deg,#14b8a6,#06b6d4);--hub-tint:rgba(20,184,166,0.045);--hub-badge-bg:rgba(15,118,110,0.1)">
+            <div class="hub-mini-top">
+              <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="rgba(255,255,255,0.2)"/></svg></span>
+              <span class="hub-mini-badge">24 Picks</span>
+            </div>
+            <strong>Free Resources</strong>
+            <p>Best free APIs, icons, student perks &amp; free hosting.</p>
+            <div class="hub-mini-cta">Open list <span>→</span></div>
           </a>
         </div>
         <div class="highlights-grid">
