@@ -1,11 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://syntraxel.vercel.app/</loc><lastmod>2026-12-31</lastmod><priority>1.0</priority></url>
-  <url><loc>https://syntraxel.vercel.app/guides.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/index.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+  <url><loc>https://syntraxel.vercel.app/templates/index.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+  <url><loc>https://syntraxel.vercel.app/interview/index.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+  <url><loc>https://syntraxel.vercel.app/shortcuts/index.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+  <url><loc>https://syntraxel.vercel.app/glossary/index.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+  <url><loc>https://syntraxel.vercel.app/daily/index.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+  <url><loc>https://syntraxel.vercel.app/resources/index.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+  <url><loc>https://syntraxel.vercel.app/guides.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
   <url><loc>https://syntraxel.vercel.app/about.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://syntraxel.vercel.app/privacy.html</loc><lastmod>2026-12-31</lastmod><priority>0.5</priority></url>
   <url><loc>https://syntraxel.vercel.app/terms.html</loc><lastmod>2026-12-31</lastmod><priority>0.5</priority></url>
   <url><loc>https://syntraxel.vercel.app/contact.html</loc><lastmod>2026-12-31</lastmod><priority>0.5</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/how-emi-is-calculated.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/beat-ats-resume-scanners.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/sip-vs-fd-investing-guide.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/gst-calculation-guide.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/ctc-to-in-hand-salary-explained.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/jwt-authentication-explained.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/cidr-subnetting-complete-guide.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/linux-chmod-permissions-guide.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/regex-patterns-cheat-guide.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/cgpa-to-percentage-conversion.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/compress-images-for-web-seo.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://syntraxel.vercel.app/blog/sql-joins-explained-visually.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
   <url><loc>https://syntraxel.vercel.app/tools/json.html</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://syntraxel.vercel.app/tools/jwt.html</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://syntraxel.vercel.app/tools/regex.html</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>

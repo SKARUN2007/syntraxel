@@ -7,6 +7,7 @@
 import fs from "fs";
 import path from "path";
 import vm from "vm";
+import { ARTICLES } from "./generate-blog.mjs";
 
 const ROOT = "/Users/skarunamuthan/GP-3";
 const TOOLS_DIR = path.join(ROOT, "tools");
@@ -146,11 +147,11 @@ function buildToolPage(tool, totalCount) {
       </a>
       <nav class="top-nav" aria-label="Main navigation">
         <a href="../index.html#home" class="active">Tools</a>
-        <a href="../index.html#compiler">Compiler</a>
-        <a href="../index.html#playground">Playground</a>
-        <a href="../index.html#quiz">Quiz</a>
-        <a href="../index.html#cheatsheets">Cheat Sheets</a>
-        <a href="../guides.html">Guides</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
       </nav>
       <div class="header-actions">
         <button id="openSearchBtn" class="search-trigger" type="button" aria-label="Quick switch tool" title="Quick switch (⌘K)">
@@ -220,10 +221,14 @@ function buildToolPage(tool, totalCount) {
       <div><strong><span data-site-name>Syntraxel</span></strong> — ${totalCount} free browser tools for developers, students &amp; creators.</div>
       <div class="footer-links">
         <a href="../index.html">All Tools</a>
-        <a href="../guides.html">Guides</a>
-        <a href="../about.html">About</a>
-        <a href="../privacy.html">Privacy Policy</a>
-        <a href="../terms.html">Terms</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
         <a href="../contact.html">Contact</a>
         <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer">☕ Support</a>
       </div>
@@ -282,10 +287,17 @@ for (const tool of tools) {
   fs.writeFileSync(path.join(TOOLS_DIR, `${tool.id}.html`), buildToolPage(tool, tools.length), "utf8");
 }
 
-// Build complete sitemap.xml with all 6 main pages + all 150 tool pages
+// Build complete sitemap.xml with all core pages + 7 hubs + 12 blog articles + 150 tool pages
 const staticUrls = [
   ["/", "1.0"],
-  ["/guides.html", "0.9"],
+  ["/blog/index.html", "0.95"],
+  ["/templates/index.html", "0.95"],
+  ["/interview/index.html", "0.95"],
+  ["/shortcuts/index.html", "0.9"],
+  ["/glossary/index.html", "0.9"],
+  ["/daily/index.html", "0.9"],
+  ["/resources/index.html", "0.9"],
+  ["/guides.html", "0.85"],
   ["/about.html", "0.6"],
   ["/privacy.html", "0.5"],
   ["/terms.html", "0.5"],
@@ -294,6 +306,7 @@ const staticUrls = [
 
 const sitemapEntries = [
   ...staticUrls.map(([p, prio]) => `  <url><loc>${BASE_URL}${p}</loc><lastmod>${TODAY}</lastmod><priority>${prio}</priority></url>`),
+  ...ARTICLES.map((a) => `  <url><loc>${BASE_URL}/blog/${a.slug}.html</loc><lastmod>${TODAY}</lastmod><priority>0.85</priority></url>`),
   ...tools.map((t) => `  <url><loc>${BASE_URL}/tools/${t.id}.html</loc><lastmod>${TODAY}</lastmod><priority>0.8</priority></url>`)
 ];
 

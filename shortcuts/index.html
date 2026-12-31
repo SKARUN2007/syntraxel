@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keyboard Shortcuts Directory — VS Code, Chrome, Mac, Windows, Excel, Git &amp; Linux | Syntraxel</title>
+  <meta name="description" content="Searchable keyboard shortcuts reference for VS Code, Chrome, macOS, Windows, Excel, Figma, Git CLI, and Linux Terminal with Mac/Windows toggle and 1-click copy." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/shortcuts/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span><span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-shell">
+    <section class="hub-hero">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">
+        <div>
+          <h1>Keyboard Shortcuts Directory</h1>
+          <p>Work 3× faster across VS Code, Chrome, macOS, Windows, Excel, Figma, Git, and Linux Terminal. Switch OS instantly and click any shortcut to copy it.</p>
+        </div>
+        <div class="category-bar" style="margin:0" id="osToggle">
+          <button type="button" class="cat-pill active" data-os="mac">macOS (⌘)</button>
+          <button type="button" class="cat-pill" data-os="win">Windows / Linux (Ctrl)</button>
+        </div>
+      </div>
+      <div class="hub-controls">
+        <input id="scSearch" class="input hub-search" type="search" placeholder="Search shortcuts (e.g. multi-cursor, screenshot, split tab, undo)..." aria-label="Search keyboard shortcuts" />
+        <div class="category-bar" style="margin:0" id="scCats">
+          <button type="button" class="cat-pill active" data-app="All">All Apps</button>
+          <button type="button" class="cat-pill" data-app="VS Code">VS Code</button>
+          <button type="button" class="cat-pill" data-app="Chrome">Chrome</button>
+          <button type="button" class="cat-pill" data-app="OS">macOS / Win</button>
+          <button type="button" class="cat-pill" data-app="Excel">Excel / Sheets</button>
+          <button type="button" class="cat-pill" data-app="Figma">Figma</button>
+          <button type="button" class="cat-pill" data-app="Git & Linux">Git &amp; Linux</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+    <section class="hub-grid" id="scGrid"></section>
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.75rem" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+  <script>
+    (function () {
+      const DATA = [
+        { app: "VS Code", items: [
+          { action: "Command Palette", mac: ["⌘", "⇧", "P"], win: ["Ctrl", "Shift", "P"] },
+          { action: "Quick Open File", mac: ["⌘", "P"], win: ["Ctrl", "P"] },
+          { action: "Multi-Cursor Next Match", mac: ["⌘", "D"], win: ["Ctrl", "D"] },
+          { action: "Toggle Integrated Terminal", mac: ["⌃", "`"], win: ["Ctrl", "`"] },
+          { action: "Move Line Up / Down", mac: ["⌥", "↑/↓"], win: ["Alt", "↑/↓"] },
+          { action: "Duplicate Line Down", mac: ["⌥", "⇧", "↓"], win: ["Shift", "Alt", "↓"] },
+          { action: "Format Document", mac: ["⌥", "⇧", "F"], win: ["Shift", "Alt", "F"] },
+          { action: "Global Search in Files", mac: ["⌘", "⇧", "F"], win: ["Ctrl", "Shift", "F"] }
+        ]},
+        { app: "Chrome", items: [
+          { action: "Reopen Closed Tab", mac: ["⌘", "⇧", "T"], win: ["Ctrl", "Shift", "T"] },
+          { action: "Open DevTools", mac: ["⌘", "⌥", "I"], win: ["Ctrl", "Shift", "I"] },
+          { action: "Hard Reload (Bypass Cache)", mac: ["⌘", "⇧", "R"], win: ["Ctrl", "Shift", "R"] },
+          { action: "Focus Address Bar", mac: ["⌘", "L"], win: ["Ctrl", "L"] },
+          { action: "New Incognito Window", mac: ["⌘", "⇧", "N"], win: ["Ctrl", "Shift", "N"] },
+          { action: "Switch to Tab 1–8", mac: ["⌘", "1–8"], win: ["Ctrl", "1–8"] }
+        ]},
+        { app: "OS", items: [
+          { action: "Area Screenshot", mac: ["⌘", "⇧", "4"], win: ["Win", "Shift", "S"] },
+          { action: "App Switcher", mac: ["⌘", "Tab"], win: ["Alt", "Tab"] },
+          { action: "Lock Screen Immediately", mac: ["⌃", "⌘", "Q"], win: ["Win", "L"] },
+          { action: "Clipboard / Spotlight Search", mac: ["⌘", "Space"], win: ["Win", "V"] },
+          { action: "Emoji Picker", mac: ["⌃", "⌘", "Space"], win: ["Win", "."] },
+          { action: "Force Quit / Task Manager", mac: ["⌘", "⌥", "Esc"], win: ["Ctrl", "Shift", "Esc"] }
+        ]},
+        { app: "Excel", items: [
+          { action: "AutoSum Selected Cells", mac: ["⌘", "⇧", "T"], win: ["Alt", "="] },
+          { action: "Jump to Edge of Data", mac: ["⌘", "Arrow"], win: ["Ctrl", "Arrow"] },
+          { action: "Toggle Absolute Reference ($A$1)", mac: ["⌘", "T"], win: ["F4"] },
+          { action: "Insert Current Date", mac: ["⌃", ";"], win: ["Ctrl", ";"] },
+          { action: "Create Filter Dropdowns", mac: ["⌘", "⇧", "F"], win: ["Ctrl", "Shift", "L"] },
+          { action: "Fill Down From Above", mac: ["⌘", "D"], win: ["Ctrl", "D"] }
+        ]},
+        { app: "Figma", items: [
+          { action: "Add Auto Layout", mac: ["⇧", "A"], win: ["Shift", "A"] },
+          { action: "Create Component", mac: ["⌥", "⌘", "K"], win: ["Ctrl", "Alt", "K"] },
+          { action: "Frame Tool", mac: ["F"], win: ["F"] },
+          { action: "Color Eyedropper", mac: ["I"], win: ["I"] },
+          { action: "Zoom to Fit Selection", mac: ["⇧", "2"], win: ["Shift", "2"] },
+          { action: "Quick Actions Search", mac: ["⌘", "/"], win: ["Ctrl", "/"] }
+        ]},
+        { app: "Git & Linux", items: [
+          { action: "Reverse Search Shell History", mac: ["⌃", "R"], win: ["Ctrl", "R"] },
+          { action: "Clear Terminal Screen", mac: ["⌃", "L"], win: ["Ctrl", "L"] },
+          { action: "Jump to Start / End of Line", mac: ["⌃", "A / E"], win: ["Ctrl", "A / E"] },
+          { action: "Kill Running Process", mac: ["⌃", "C"], win: ["Ctrl", "C"] },
+          { action: "Undo Last Commit (Keep Changes)", mac: ["git reset --soft HEAD~1"], win: ["git reset --soft HEAD~1"] },
+          { action: "Pretty One-Line Git Graph", mac: ["git log --oneline --graph"], win: ["git log --oneline --graph"] }
+        ]}
+      ];
+
+      let os = navigator.platform.toLowerCase().includes("mac") ? "mac" : "win";
+      let appFilter = "All";
+      const grid = document.getElementById("scGrid");
+      const search = document.getElementById("scSearch");
+
+      function syncOsBtns() {
+        document.querySelectorAll("#osToggle .cat-pill").forEach((b) => b.classList.toggle("active", b.dataset.os === os));
+      }
+
+      function render() {
+        const q = (search.value || "").trim().toLowerCase();
+        const sections = DATA.filter((g) => appFilter === "All" || g.app === appFilter)
+          .map((g) => ({
+            app: g.app,
+            items: g.items.filter((it) => !q || (g.app + " " + it.action + " " + it[os].join(" ")).toLowerCase().includes(q))
+          }))
+          .filter((g) => g.items.length);
+
+        grid.innerHTML = sections.length ? sections.map((g) => `
+          <article class="hub-card">
+            <div class="hub-card-top">
+              <span class="hub-tag">${g.app}</span>
+              <span class="hub-meta">${g.items.length} shortcuts</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.45rem;margin-top:0.25rem">
+              ${g.items.map((it) => {
+                const keys = it[os];
+                const raw = keys.join(" + ");
+                return `<div class="shortcut-row" style="cursor:pointer" data-copy="${raw.replace(/"/g, "&quot;")}" title="Click to copy">
+                  <span>${it.action}</span>
+                  <span class="keycaps">${keys.map((k) => `<kbd class="keycap">${k}</kbd>`).join("")}</span>
+                </div>`;
+              }).join("")}
+            </div>
+          </article>
+        `).join("") : `<div class="hub-card" style="grid-column:1/-1;text-align:center"><p>No matching shortcuts found.</p></div>`;
+
+        grid.querySelectorAll("[data-copy]").forEach((el) => {
+          el.addEventListener("click", () => window.copyText(el.dataset.copy, `Copied: ${el.dataset.copy}`));
+        });
+      }
+
+      document.querySelectorAll("#osToggle .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => { os = b.dataset.os; syncOsBtns(); render(); });
+      });
+      document.querySelectorAll("#scCats .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#scCats .cat-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          appFilter = b.dataset.app;
+          render();
+        });
+      });
+      search.addEventListener("input", render);
+      syncOsBtns();
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Coding Puzzle &amp; Typing Sprint — Streak Challenge | Syntraxel</title>
+  <meta name="description" content="Play today's daily coding logic puzzle and 30-second developer typing sprint on Syntraxel. Build your daily streak and share your Wordle-style scorecard." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/daily/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html" class="active">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span><span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-shell" style="max-width:940px">
+    <section class="hub-hero">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">
+        <div>
+          <h1>Syntraxel Daily Challenge</h1>
+          <p id="dailySubtitle">Fresh coding logic puzzle &amp; developer typing sprint every day. Keep your streak alive and share your score!</p>
+        </div>
+        <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap">
+          <span class="streak-pill" id="streakBadge">🔥 0-day streak</span>
+          <button id="shareScoreBtn" type="button" class="btn btn-primary btn-sm">Share Today's Scorecard</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+
+    <div class="split-grid" style="align-items:start">
+      <!-- Challenge 1: Daily Code Puzzle -->
+      <article class="hub-card" style="gap:0.85rem">
+        <div class="hub-card-top">
+          <span class="hub-tag">1. Daily Logic &amp; Code Puzzle</span>
+          <span class="hub-meta" id="puzzleStatus">Not solved yet</span>
+        </div>
+        <h2 id="puzzleTitle">Loading today's puzzle...</h2>
+        <pre id="puzzleCode" class="tpl-code" style="max-height:none"></pre>
+        <div id="puzzleOptions" style="display:flex;flex-direction:column;gap:0.45rem"></div>
+        <div id="puzzleFeedback" class="status-bar" style="display:none;margin-top:0.25rem"></div>
+      </article>
+
+      <!-- Challenge 2: Daily Typing Sprint -->
+      <article class="hub-card" style="gap:0.85rem">
+        <div class="hub-card-top">
+          <span class="hub-tag">2. Daily Code Typing Sprint</span>
+          <span class="hub-meta" id="typeStatus">Ready</span>
+        </div>
+        <h2>Type Today's Snippet Cleanly</h2>
+        <div id="typeTarget" class="tpl-code" style="max-height:none;white-space:pre-wrap;font-size:0.9rem;line-height:1.7"></div>
+        <textarea id="typeInput" class="textarea" style="min-height:110px;font-family:var(--font-mono)" placeholder="Start typing the snippet above... timer starts on first keystroke!"></textarea>
+        <div class="status-bar" style="margin-top:0">
+          <span id="typeMetrics">WPM: 0 · Accuracy: 100%</span>
+          <button id="typeResetBtn" type="button" class="btn btn-sm">Reset</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="support-banner" style="margin-top:1.75rem">
+      <div>
+        <strong>Enjoying the Daily Challenge?</strong>
+        <span>Bookmark this page for tomorrow's puzzle and support <span data-site-name>Syntraxel</span>.</span>
+      </div>
+      <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <span>☕</span><span data-support-label>Buy me a coffee</span>
+      </a>
+    </div>
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.5rem" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+  <script>
+    (function () {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const dayNum = Math.floor(Date.now() / 86400000);
+
+      const PUZZLES = [
+        { title: "What does this JavaScript snippet log?", code: "console.log([10, 2, 1].sort());", opts: ["[1, 2, 10]", "[1, 10, 2]", "[10, 2, 1]", "TypeError"], ans: 1, exp: "Array.prototype.sort() converts elements to strings lexicographically unless you pass a comparator (a, b) => a - b." },
+        { title: "What is the time complexity of Binary Search?", code: "while (lo <= hi) {\n  const mid = (lo + hi) >> 1;\n  if (arr[mid] === target) return mid;\n  arr[mid] < target ? lo = mid + 1 : hi = mid - 1;\n}", opts: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], ans: 1, exp: "Each comparison halves the remaining search space, giving O(log n) worst-case time." },
+        { title: "What does this Python expression evaluate to?", code: "print(bool([]), bool([0]), bool('False'))", opts: ["False False False", "False True False", "False True True", "True True True"], ans: 2, exp: "An empty list is falsy, but any non-empty list ([0]) or non-empty string ('False') is truthy in Python." },
+        { title: "Which HTTP status code means 'Rate Limit Exceeded'?", code: "HTTP/2 ??? Too Many Requests\nRetry-After: 60", opts: ["403", "409", "422", "429"], ans: 3, exp: "429 Too Many Requests signals the client has hit an API rate limit." },
+        { title: "How many usable host IPs are in a /26 IPv4 subnet?", code: "Network: 192.168.10.0/26", opts: ["30", "62", "64", "126"], ans: 1, exp: "32 - 26 = 6 host bits -> 2^6 = 64 total addresses minus 2 (network & broadcast) = 62 usable hosts." },
+        { title: "What does this JS Event Loop snippet print?", code: "setTimeout(() => console.log('A'), 0);\nPromise.resolve().then(() => console.log('B'));\nconsole.log('C');", opts: ["A, B, C", "C, A, B", "C, B, A", "B, C, A"], ans: 2, exp: "Sync code ('C') runs first, then Microtasks (Promise 'B'), then Macrotasks (setTimeout 'A')." },
+        { title: "Which chmod octal gives rwxr-xr-x?", code: "chmod ??? deploy.sh", opts: ["644", "600", "755", "777"], ans: 2, exp: "Owner = 4+2+1 (7), Group = 4+1 (5), Others = 4+1 (5) -> 755." }
+      ];
+
+      const SNIPPETS = [
+        "const sum = nums.reduce((acc, n) => acc + n, 0);",
+        "SELECT name, COUNT(*) FROM orders GROUP BY name ORDER BY 2 DESC;",
+        "const uniq = [...new Set(items.filter(Boolean))];",
+        "async function fetchJson(url) { return (await fetch(url)).json(); }",
+        "git fetch origin && git rebase origin/main"
+      ];
+
+      const puzzle = PUZZLES[dayNum % PUZZLES.length];
+      const snippet = SNIPPETS[dayNum % SNIPPETS.length];
+      document.getElementById("dailySubtitle").textContent = `Challenge #${dayNum - 20000} · ${todayKey} — New puzzle & typing sprint every midnight.`;
+
+      // Streak storage
+      const state = JSON.parse(localStorage.getItem("syntraxel_daily_v1") || '{"streak":0,"lastDay":"","days":{}}');
+      const todayState = state.days[todayKey] || { puzzle: null, wpm: null, acc: null };
+
+      function saveDay() {
+        state.days[todayKey] = todayState;
+        if ((todayState.puzzle === true || todayState.wpm !== null) && state.lastDay !== todayKey) {
+          const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+          state.streak = state.lastDay === yest ? state.streak + 1 : 1;
+          state.lastDay = todayKey;
+        }
+        localStorage.setItem("syntraxel_daily_v1", JSON.stringify(state));
+        document.getElementById("streakBadge").textContent = `🔥 ${state.streak}-day streak`;
+      }
+      document.getElementById("streakBadge").textContent = `🔥 ${state.streak}-day streak`;
+
+      // Render Puzzle
+      document.getElementById("puzzleTitle").textContent = puzzle.title;
+      document.getElementById("puzzleCode").textContent = puzzle.code;
+      const optBox = document.getElementById("puzzleOptions");
+      const fb = document.getElementById("puzzleFeedback");
+
+      function showPuzzleResult(correct) {
+        fb.style.display = "flex";
+        fb.innerHTML = `<span class="${correct ? "status-ok" : "status-err"}">${correct ? "✓ Correct!" : "✗ Not quite!"}</span> <span>${puzzle.exp}</span>`;
+        document.getElementById("puzzleStatus").textContent = correct ? "✓ Solved" : "Attempted";
+      }
+
+      optBox.innerHTML = puzzle.opts.map((o, i) => `<button type="button" class="btn" style="justify-content:flex-start;text-align:left" data-i="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join("");
+      optBox.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          const ok = Number(b.dataset.i) === puzzle.ans;
+          todayState.puzzle = ok;
+          saveDay();
+          optBox.querySelectorAll("button").forEach((x) => {
+            x.classList.remove("btn-primary");
+            if (Number(x.dataset.i) === puzzle.ans) x.classList.add("btn-primary");
+          });
+          showPuzzleResult(ok);
+        });
+      });
+      if (todayState.puzzle !== null) showPuzzleResult(todayState.puzzle);
+
+      // Render Typing Sprint
+      const targetEl = document.getElementById("typeTarget");
+      const inputEl = document.getElementById("typeInput");
+      const metricsEl = document.getElementById("typeMetrics");
+      const typeStatus = document.getElementById("typeStatus");
+      let startTime = 0;
+
+      function renderTarget(typed) {
+        let html = "";
+        for (let i = 0; i < snippet.length; i++) {
+          const ch = snippet[i].replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          if (i < typed.length) {
+            const ok = typed[i] === snippet[i];
+            html += `<span style="background:${ok ? "rgba(16,185,129,0.22)" : "rgba(239,68,68,0.25)"};border-radius:3px">${ch}</span>`;
+          } else {
+            html += ch;
+          }
+        }
+        targetEl.innerHTML = html;
+      }
+      renderTarget("");
+
+      inputEl.addEventListener("input", () => {
+        const val = inputEl.value;
+        if (!startTime && val.length > 0) startTime = performance.now();
+        renderTarget(val);
+        let correct = 0;
+        for (let i = 0; i < val.length; i++) if (val[i] === snippet[i]) correct++;
+        const acc = val.length ? Math.round((correct / val.length) * 100) : 100;
+        const mins = Math.max((performance.now() - startTime) / 60000, 0.01);
+        const wpm = startTime ? Math.round((correct / 5) / mins) : 0;
+        metricsEl.textContent = `WPM: ${wpm} · Accuracy: ${acc}%`;
+
+        if (val === snippet) {
+          todayState.wpm = wpm;
+          todayState.acc = acc;
+          saveDay();
+          typeStatus.textContent = `✓ ${wpm} WPM`;
+          window.showToast(`Finished at ${wpm} WPM (${acc}% accuracy)!`);
+        }
+      });
+
+      document.getElementById("typeResetBtn").addEventListener("click", () => {
+        startTime = 0;
+        inputEl.value = "";
+        renderTarget("");
+        metricsEl.textContent = "WPM: 0 · Accuracy: 100%";
+        typeStatus.textContent = "Ready";
+        inputEl.focus();
+      });
+
+      document.getElementById("shareScoreBtn").addEventListener("click", () => {
+        const pIcon = todayState.puzzle === true ? "🟩" : todayState.puzzle === false ? "🟥" : "⬜";
+        const tIcon = todayState.wpm ? `⚡ ${todayState.wpm} WPM (${todayState.acc}%)` : "⬜ Not played";
+        const msg = `Syntraxel Daily (${todayKey})\nPuzzle: ${pIcon}\nTyping Sprint: ${tIcon}\nStreak: 🔥 ${state.streak} day${state.streak === 1 ? "" : "s"}\nPlay free: https://syntraxel.vercel.app/daily/index.html`;
+        window.copyText(msg, "Daily scorecard copied — paste on WhatsApp, X, or LinkedIn!");
+      });
+    })();
+  </script>
+</body>
+</html>

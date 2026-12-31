@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GST Calculation Formula: Inclusive vs Exclusive GST Made Easy — Syntraxel Blog</title>
+  <meta name="description" content="Master GST-exclusive and GST-inclusive formulas with CGST/SGST splits for 5%, 12%, 18%, and 28% slabs — essential for freelancers and small businesses." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/blog/gst-calculation-guide.html" />
+  <meta property="og:title" content="GST Calculation Formula: Inclusive vs Exclusive GST Made Easy" />
+  <meta property="og:description" content="Master GST-exclusive and GST-inclusive formulas with CGST/SGST splits for 5%, 12%, 18%, and 28% slabs — essential for freelancers and small businesses." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://syntraxel.vercel.app/blog/gst-calculation-guide.html" />
+  <meta property="og:image" content="https://syntraxel.vercel.app/syntraxel-cover-1200x400.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"GST Calculation Formula: Inclusive vs Exclusive GST Made Easy","description":"Master GST-exclusive and GST-inclusive formulas with CGST/SGST splits for 5%, 12%, 18%, and 28% slabs — essential for freelancers and small businesses.","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Syntraxel"},"publisher":{"@type":"Organization","name":"Syntraxel"},"mainEntityOfPage":"https://syntraxel.vercel.app/blog/gst-calculation-guide.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What GST slab applies to software & freelance web development?","acceptedAnswer":{"@type":"Answer","text":"IT, software consulting, and digital services fall under the 18% GST slab (SAC code 998314)."}},{"@type":"Question","name":"Do freelancers need GST registration immediately?","acceptedAnswer":{"@type":"Answer","text":"In India, service providers generally need GST registration once aggregate turnover crosses ₹20 lakh per financial year (or for certain inter-state/export cases)."}}]}]</script>
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html" class="active">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span>
+          <span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="article-wrap">
+    <div style="margin-bottom:1rem"><a href="index.html" class="btn btn-sm">← Back to Blog</a></div>
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.25rem" aria-label="Advertisement"></div>
+
+    <article class="article-card">
+      <div class="hub-card-top">
+        <span class="hub-tag">Finance</span>
+        <span class="hub-meta">4 min read · Updated 2026-12-31</span>
+      </div>
+      <h1>GST Calculation Formula: Inclusive vs Exclusive GST Made Easy</h1>
+      <p style="color:var(--text-muted);font-size:1.05rem">Master GST-exclusive and GST-inclusive formulas with CGST/SGST splits for 5%, 12%, 18%, and 28% slabs — essential for freelancers and small businesses.</p>
+
+      <div class="tool-cta-box">
+        <div>
+          <strong style="display:block;font-size:0.98rem">Try it live: GST &amp; Tax Calculator</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted)">Instantly add or remove GST with automatic CGST and SGST breakdown.</span>
+        </div>
+        <a href="../tools/gst-calc.html" class="btn btn-primary btn-sm">Open Free Tool →</a>
+      </div>
+
+      
+      <p>When creating client invoices or checking vendor quotes, mixing up <strong>GST-exclusive</strong> and <strong>GST-inclusive</strong> pricing is a common mistake that eats into your profit margin.</p>
+      <h2>1. Adding GST (GST-Exclusive Price)</h2>
+      <p>Use this when your base fee is ₹10,000 and you need to add 18% GST on top:</p>
+      <pre>GST Amount = Base Price × (GST% / 100)
+Final Invoice Total = Base Price + GST Amount</pre>
+      <p>For ₹10,000 at 18%: GST = ₹1,800 (CGST ₹900 + SGST ₹900), Total = <strong>₹11,800</strong>.</p>
+      <h2>2. Removing GST (GST-Inclusive Price)</h2>
+      <p>Never subtract 18% directly from an inclusive price! Use the reverse formula:</p>
+      <pre>Base Price = Inclusive Total / (1 + GST% / 100)
+GST Amount = Inclusive Total − Base Price</pre>
+      <p>For ₹11,800 inclusive of 18% GST: Base = 11,800 ÷ 1.18 = <strong>₹10,000</strong>, GST = <strong>₹1,800</strong>.</p>
+      <h2>CGST vs SGST vs IGST</h2>
+      <ul>
+        <li><strong>Intra-state (same state):</strong> Split evenly into <strong>CGST (9%)</strong> + <strong>SGST (9%)</strong>.</li>
+        <li><strong>Inter-state (different states):</strong> Charged as a single <strong>IGST (18%)</strong>.</li>
+      </ul>
+    
+
+      <div class="ad-slot-wrapper" data-ad-slot="inContent" style="margin:1.5rem 0" aria-label="Advertisement"></div>
+
+      <h2>Frequently Asked Questions</h2>
+      <ul>
+        <li><strong>What GST slab applies to software &amp; freelance web development?</strong> IT, software consulting, and digital services fall under the 18% GST slab (SAC code 998314).</li>
+        <li><strong>Do freelancers need GST registration immediately?</strong> In India, service providers generally need GST registration once aggregate turnover crosses ₹20 lakh per financial year (or for certain inter-state/export cases).</li>
+      </ul>
+
+      <div class="tool-cta-box" style="margin-top:1.75rem">
+        <div>
+          <strong style="display:block">Ready to run the numbers yourself?</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted)">Use the free GST &amp; Tax Calculator right in your browser — no sign-up required.</span>
+        </div>
+        <a href="../tools/gst-calc.html" class="btn btn-primary">Launch GST &amp; Tax Calculator →</a>
+      </div>
+    </article>
+
+    <div class="support-banner" style="margin-top:1.5rem">
+      <div>
+        <strong>Found this guide useful?</strong>
+        <span>Help keep <span data-site-name>Syntraxel</span> 100% free and ad-light forever.</span>
+      </div>
+      <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <span>☕</span><span data-support-label>Buy me a coffee</span>
+      </a>
+    </div>
+
+    <section style="margin-top:2rem">
+      <h2 style="font-size:1.2rem;margin-bottom:0.85rem">Related Articles</h2>
+      <div class="hub-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <a class="hub-card" href="how-emi-is-calculated.html">
+          <div class="hub-card-top"><span class="hub-tag">Finance</span><span class="hub-meta">4 min read</span></div>
+          <h3>How EMI Is Calculated: Formula, Example &amp; Tips to Save Interest</h3>
+          <p>Learn the exact EMI formula used by banks for home, car, and education loans, see a step-by-step worked example, and discover 3 proven ways to cut total interest.</p>
+        </a>
+        <a class="hub-card" href="sip-vs-fd-investing-guide.html">
+          <div class="hub-card-top"><span class="hub-tag">Finance</span><span class="hub-meta">5 min read</span></div>
+          <h3>SIP vs FD: Where Should Students &amp; Beginners Invest?</h3>
+          <p>Compare Systematic Investment Plans (SIP) and Fixed Deposits (FD) on returns, risk, inflation, liquidity, and compounding with real 5-year and 10-year numbers.</p>
+        </a>
+        <a class="hub-card" href="beat-ats-resume-scanners.html">
+          <div class="hub-card-top"><span class="hub-tag">Career</span><span class="hub-meta">5 min read</span></div>
+          <h3>How to Beat ATS Resume Scanners in 2026 (Complete Checklist)</h3>
+          <p>Over 75% of resumes are filtered by Applicant Tracking Systems before a human sees them. Follow this practical ATS formatting and keyword checklist to land more interviews.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.5rem" aria-label="Advertisement"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curated Free Developer &amp; Student Resources Directory | Syntraxel</title>
+  <meta name="description" content="Hand-picked directory of the best free public APIs, open-source icons &amp; fonts, student perks (GitHub Student Pack), free hosting, databases, and interactive learning platforms." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/resources/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html" class="active">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span><span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-shell">
+    <section class="hub-hero">
+      <h1>Curated Free Developer &amp; Student Resources</h1>
+      <p>Zero-fluff directory of the best free public APIs, open-source icons &amp; fonts, student perks, free hosting tiers, and top learning sites. Star your favorites to save them locally.</p>
+      <div class="hub-controls">
+        <input id="resSearch" class="input hub-search" type="search" placeholder="Search resources (e.g. API, icons, GitHub Student, Postgres, hosting)..." aria-label="Search free resources" />
+        <div class="category-bar" style="margin:0" id="resCats">
+          <button type="button" class="cat-pill active" data-cat="All">All</button>
+          <button type="button" class="cat-pill" data-cat="Saved">★ Saved</button>
+          <button type="button" class="cat-pill" data-cat="Free APIs">Free APIs</button>
+          <button type="button" class="cat-pill" data-cat="Icons & Fonts">Icons &amp; Fonts</button>
+          <button type="button" class="cat-pill" data-cat="Student Perks">Student Perks</button>
+          <button type="button" class="cat-pill" data-cat="Hosting & DB">Hosting &amp; DB</button>
+          <button type="button" class="cat-pill" data-cat="Learning">Learning</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+    <section class="hub-grid" id="resGrid"></section>
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.75rem" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+  <script>
+    (function () {
+      const RESOURCES = [
+        { id: "r1", cat: "Free APIs", name: "Open-Meteo Weather API", url: "https://open-meteo.com", desc: "Free, no-API-key weather forecast & historical climate JSON API for non-commercial projects." },
+        { id: "r2", cat: "Free APIs", name: "JSONPlaceholder", url: "https://jsonplaceholder.typicode.com", desc: "Instant fake REST API for prototyping posts, users, and comments with GET/POST/PUT/DELETE." },
+        { id: "r3", cat: "Free APIs", name: "REST Countries", url: "https://restcountries.com", desc: "Free JSON API for country flags, currencies, languages, calling codes, and population data." },
+        { id: "r4", cat: "Free APIs", name: "Frankfurter Exchange Rates", url: "https://www.frankfurter.app", desc: "Free, open-source ECB currency conversion & historical exchange rate API with no key needed." },
+        { id: "r5", cat: "Free APIs", name: "PokéAPI", url: "https://pokeapi.co", desc: "Beloved REST & GraphQL API for learning pagination, caching, and frontend state management." },
+        { id: "r6", cat: "Free APIs", name: "GitHub REST API", url: "https://docs.github.com/en/rest", desc: "Fetch public repos, stars, commit graphs, and user profiles for developer portfolios." },
+
+        { id: "r7", cat: "Icons & Fonts", name: "Lucide Icons", url: "https://lucide.dev", desc: "1,500+ crisp, consistent open-source SVG icons for React, Vue, Svelte, and vanilla HTML." },
+        { id: "r8", cat: "Icons & Fonts", name: "Google Fonts", url: "https://fonts.google.com", desc: "Free CDN-hosted web fonts including Inter, Plus Jakarta Sans, and JetBrains Mono." },
+        { id: "r9", cat: "Icons & Fonts", name: "Heroicons", url: "https://heroicons.com", desc: "Hand-crafted MIT-licensed SVG icons designed by the creators of Tailwind CSS." },
+        { id: "r10", cat: "Icons & Fonts", name: "Fontshare", url: "https://www.fontshare.com", desc: "100% free commercial-quality display & editorial fonts like Satoshi, Clash Display, and Cabinet." },
+        { id: "r11", cat: "Icons & Fonts", name: "Simple Icons", url: "https://simpleicons.org", desc: "Free SVG brand icons for 3,000+ popular developer tools, languages, and platforms." },
+
+        { id: "r12", cat: "Student Perks", name: "GitHub Student Developer Pack", url: "https://education.github.com/pack", desc: "Free GitHub Pro, Copilot, free domains, cloud credits, and 80+ developer tools with a college ID." },
+        { id: "r13", cat: "Student Perks", name: "JetBrains Education License", url: "https://www.jetbrains.com/community/education/", desc: "Free full access to IntelliJ IDEA Ultimate, PyCharm Pro, WebStorm, and DataGrip for students." },
+        { id: "r14", cat: "Student Perks", name: "Figma Education Plan", url: "https://www.figma.com/education/", desc: "Free Figma Professional plan with unlimited projects, dev mode, and team libraries." },
+        { id: "r15", cat: "Student Perks", name: "Notion Plus for Education", url: "https://www.notion.so/product/notion-for-education", desc: "Free Notion Plus workspace for organizing notes, exam schedules, and job applications." },
+
+        { id: "r16", cat: "Hosting & DB", name: "Vercel Hobby Plan", url: "https://vercel.com", desc: "Free global CDN, automatic Git deploys, HTTPS, and serverless functions for personal projects." },
+        { id: "r17", cat: "Hosting & DB", name: "Cloudflare Pages", url: "https://pages.cloudflare.com", desc: "Unlimited bandwidth free static hosting on Cloudflare's global edge network." },
+        { id: "r18", cat: "Hosting & DB", name: "Supabase Free Tier", url: "https://supabase.com", desc: "Hosted PostgreSQL database, Auth, Storage, and auto-generated REST APIs with a generous free tier." },
+        { id: "r19", cat: "Hosting & DB", name: "Neon Serverless Postgres", url: "https://neon.tech", desc: "Serverless PostgreSQL with instant database branching and scale-to-zero free tier." },
+
+        { id: "r20", cat: "Learning", name: "MDN Web Docs", url: "https://developer.mozilla.org", desc: "The gold-standard reference for HTML, CSS, JavaScript, and Web APIs." },
+        { id: "r21", cat: "Learning", name: "roadmap.sh", url: "https://roadmap.sh", desc: "Community-driven visual learning paths for every software engineering career track." },
+        { id: "r22", cat: "Learning", name: "CS50 by Harvard", url: "https://cs50.harvard.edu", desc: "World-famous free introduction to Computer Science, Web Programming, and Python." },
+        { id: "r23", cat: "Learning", name: "NeetCode 150", url: "https://neetcode.io", desc: "Structured pattern-based DSA roadmap for acing coding interviews." },
+        { id: "r24", cat: "Learning", name: "The Odin Project", url: "https://www.theodinproject.com", desc: "Free, project-driven full-stack JavaScript & Ruby curriculum." }
+      ];
+
+      const saved = new Set(JSON.parse(localStorage.getItem("syntraxel_saved_res") || "[]"));
+      let activeCat = "All";
+      const grid = document.getElementById("resGrid");
+      const search = document.getElementById("resSearch");
+
+      function render() {
+        const q = (search.value || "").trim().toLowerCase();
+        const items = RESOURCES.filter((r) => {
+          const okC = activeCat === "All" || (activeCat === "Saved" ? saved.has(r.id) : r.cat === activeCat);
+          const okQ = !q || (r.name + " " + r.desc + " " + r.cat).toLowerCase().includes(q);
+          return okC && okQ;
+        });
+
+        grid.innerHTML = items.length ? items.map((r) => {
+          const isS = saved.has(r.id);
+          return `<article class="hub-card">
+            <div class="hub-card-top">
+              <span class="hub-tag">${r.cat}</span>
+              <button type="button" class="btn btn-sm" data-save="${r.id}" style="padding:0.2rem 0.55rem">${isS ? "★ Saved" : "☆ Save"}</button>
+            </div>
+            <h2>${r.name}</h2>
+            <p>${r.desc}</p>
+            <div class="hub-card-actions">
+              <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Resource ↗</a>
+            </div>
+          </article>`;
+        }).join("") : `<div class="hub-card" style="grid-column:1/-1;text-align:center"><p>${activeCat === "Saved" ? "No saved resources yet — click ☆ Save on any card!" : "No matching resources found."}</p></div>`;
+
+        grid.querySelectorAll("[data-save]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const id = b.dataset.save;
+            if (saved.has(id)) saved.delete(id);
+            else saved.add(id);
+            localStorage.setItem("syntraxel_saved_res", JSON.stringify([...saved]));
+            render();
+          });
+        });
+      }
+
+      document.querySelectorAll("#resCats .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#resCats .cat-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          activeCat = b.dataset.cat;
+          render();
+        });
+      });
+      search.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

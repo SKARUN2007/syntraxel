@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Ready-to-Use Templates Library — Developer, Career &amp; Freelance | Syntraxel</title>
+  <meta name="description" content="Copy-paste production templates for developers, students, and freelancers: .gitignore, Dockerfile, README.md, GitHub Actions, Nginx SSL, cold emails, cover letters, and ATS resume bullets." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/templates/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html" class="active">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span><span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-shell">
+    <section class="hub-hero">
+      <h1>Free Ready-to-Use Templates Library</h1>
+      <p>Production-ready developer configs, career emails, ATS resume formulas, and freelance clauses. One-click copy or download — 100% free with zero sign-up.</p>
+      <div class="hub-controls">
+        <input id="tplSearch" class="input hub-search" type="search" placeholder="Search templates (e.g. Dockerfile, cold email, README, Nginx)..." aria-label="Search templates" />
+        <div class="category-bar" style="margin:0" id="tplCats">
+          <button type="button" class="cat-pill active" data-cat="All">All (16)</button>
+          <button type="button" class="cat-pill" data-cat="Developer">Developer</button>
+          <button type="button" class="cat-pill" data-cat="Career">Career &amp; Student</button>
+          <button type="button" class="cat-pill" data-cat="Freelance">Freelance &amp; Business</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+
+    <section class="hub-grid" id="tplGrid"></section>
+
+    <div class="support-banner" style="margin-top:2rem">
+      <div>
+        <strong>Saved time with these templates?</strong>
+        <span>Keep <span data-site-name>Syntraxel</span> free forever for developers and students.</span>
+      </div>
+      <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <span>☕</span><span data-support-label>Buy me a coffee</span>
+      </a>
+    </div>
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.5rem" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+  <script>
+    (function () {
+      const TEMPLATES = [
+        {
+          id: "gitignore-full", cat: "Developer", file: ".gitignore",
+          title: "Universal .gitignore (Node, Python, Java, macOS)",
+          desc: "Clean ignore rules for dependencies, env secrets, build outputs, IDE folders, and OS junk.",
+          code: `# Dependencies\nnode_modules/\n.venv/\nvenv/\n__pycache__/\n*.pyc\n\n# Environment & Secrets\n.env\n.env.local\n.env.*.local\n*.pem\n\n# Build & Logs\ndist/\nbuild/\n.next/\nout/\n*.log\nnpm-debug.log*\n\n# IDE & OS\n.vscode/\n.idea/\n.DS_Store\nThumbs.db`
+        },
+        {
+          id: "dockerfile-node", cat: "Developer", file: "Dockerfile",
+          title: "Multi-Stage Production Node.js Dockerfile",
+          desc: "Lightweight Alpine Node 20 image with non-root user and cached npm ci layer.",
+          code: `FROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM node:20-alpine AS runner\nWORKDIR /app\nENV NODE_ENV=production\nUSER node\nCOPY --from=builder /app/package*.json ./\nCOPY --from=builder /app/node_modules ./node_modules\nCOPY --from=builder /app/dist ./dist\nEXPOSE 3000\nCMD ["node", "dist/index.js"]`
+        },
+        {
+          id: "dockerfile-python", cat: "Developer", file: "Dockerfile",
+          title: "Production FastAPI / Python Dockerfile",
+          desc: "Slim Python 3.12 container with uvicorn and non-root execution.",
+          code: `FROM python:3.12-slim\nWORKDIR /app\nENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`
+        },
+        {
+          id: "readme-oss", cat: "Developer", file: "README.md",
+          title: "Polished Open-Source README.md",
+          desc: "Clean GitHub project README with badges, features, quickstart, and license section.",
+          code: `# Project Name\n\nShort one-line description of what this project solves.\n\n## Features\n- Fast, zero-config setup\n- Type-safe and mobile responsive\n- Privacy-first architecture\n\n## Quick Start\n\`\`\`bash\ngit clone https://github.com/username/project.git\ncd project\nnpm install\nnpm run dev\n\`\`\`\n\n## Environment Variables\nCopy \`.env.example\` to \`.env\` and fill in your values.\n\n## License\nMIT © Your Name`
+        },
+        {
+          id: "gh-actions-ci", cat: "Developer", file: "ci.yml",
+          title: "GitHub Actions CI/CD Workflow (Node.js)",
+          desc: "Runs lint, unit tests, and production build automatically on every push and PR.",
+          code: `name: CI\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n\njobs:\n  build-and-test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n          cache: npm\n      - run: npm ci\n      - run: npm test\n      - run: npm run build`
+        },
+        {
+          id: "nginx-proxy", cat: "Developer", file: "nginx.conf",
+          title: "Nginx Reverse Proxy with Gzip & Security Headers",
+          desc: "Forward HTTPS traffic to a local Node/Python backend with clean caching and headers.",
+          code: `server {\n  listen 80;\n  server_name example.com www.example.com;\n\n  gzip on;\n  gzip_types text/plain text/css application/json application/javascript;\n\n  add_header X-Frame-Options "SAMEORIGIN" always;\n  add_header X-Content-Type-Options "nosniff" always;\n\n  location / {\n    proxy_pass http://127.0.0.1:3000;\n    proxy_http_version 1.1;\n    proxy_set_header Host $host;\n    proxy_set_header X-Real-IP $remote_addr;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n  }\n}`
+        },
+        {
+          id: "robots-seo", cat: "Developer", file: "robots.txt",
+          title: "SEO-Friendly robots.txt Template",
+          desc: "Allows search crawlers, blocks private admin paths, and declares your XML sitemap.",
+          code: `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/private/\n\nSitemap: https://yourdomain.com/sitemap.xml`
+        },
+        {
+          id: "docker-compose-stack", cat: "Developer", file: "docker-compose.yml",
+          title: "Docker Compose (PostgreSQL + Redis Local Dev)",
+          desc: "Spin up Postgres 16 and Redis 7 locally in one command with persistent volumes.",
+          code: `services:\n  postgres:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_USER: dev\n      POSTGRES_PASSWORD: devpassword\n      POSTGRES_DB: appdb\n    ports: ["5432:5432"]\n    volumes: [pgdata:/var/lib/postgresql/data]\n  redis:\n    image: redis:7-alpine\n    ports: ["6379:6379"]\nvolumes:\n  pgdata:`
+        },
+        {
+          id: "cold-email-recruiter", cat: "Career", file: "cold-email-recruiter.txt",
+          title: "Cold Email to Tech Recruiter / Hiring Manager",
+          desc: "Short, high-reply-rate cold outreach email highlighting measurable project impact.",
+          code: `Subject: Software Engineer Intern / New Grad — [Your Name] (Built [Key Project])\n\nHi [Recruiter Name],\n\nI noticed [Company] is hiring for [Role Title] on the [Team] team. I recently built [Project Name] using [Tech Stack], which achieved [specific metric, e.g. 40% faster load times / 1,500+ users].\n\nI'd love to share how I can bring that same ownership to [Company]. I've attached my 1-page resume and linked my GitHub below:\n- Portfolio / GitHub: [Link]\n- LinkedIn: [Link]\n\nWould you be open to a quick 10-minute chat this week?\n\nBest regards,\n[Your Name]\n[Phone Number]`
+        },
+        {
+          id: "internship-cover", cat: "Career", file: "internship-cover-letter.txt",
+          title: "Software Engineering Internship Cover Letter",
+          desc: "Concise 3-paragraph cover letter tailored for students and fresh graduates.",
+          code: `Dear Hiring Team at [Company Name],\n\nI am a [Year] Computer Science student at [University] applying for the [Role] internship. I admire how [Company] solves [specific product/technical problem], and I would be excited to contribute to your engineering team.\n\nIn my recent project, [Project Name], I designed and shipped [feature/system] using [Technologies], reducing [metric] by [X%]. Through coursework in Data Structures, DBMS, and Operating Systems, I've built strong fundamentals in writing clean, testable code.\n\nThank you for considering my application. I would welcome the opportunity to discuss how I can contribute this [Summer/Semester].\n\nSincerely,\n[Your Name] | [Portfolio URL] | [Email]`
+        },
+        {
+          id: "linkedin-bio", cat: "Career", file: "linkedin-profile-formula.txt",
+          title: "High-Converting LinkedIn Headline & About Formula",
+          desc: "Keyword-rich LinkedIn headline and summary that recruiters find in search.",
+          code: `HEADLINE FORMULA:\n[Target Role] | [Top 3 Skills] | Built [Impressive Project or Metric] | CS Student @ [College]\nExample: Full-Stack Developer | React, Node.js, TypeScript, SQL | Built Syntraxel (150+ Web Tools)\n\nABOUT SECTION:\nI build fast, reliable web applications that solve everyday engineering and productivity problems.\n\nWhat I work with:\n• Languages: JavaScript/TypeScript, Python, Java, SQL\n• Frameworks & Cloud: React, Next.js, Node.js, Docker, Vercel, Git\n\nRecent Highlight:\nBuilt [Project] from scratch, serving [X users / Y features] with zero downtime.\n\nOpen to Software Engineering internships & full-time roles. Reach me at [Email].`
+        },
+        {
+          id: "ats-bullets", cat: "Career", file: "ats-resume-bullets.txt",
+          title: "ATS Resume Bullet-Point Formulas (Google XYZ)",
+          desc: "Proven action-verb templates to turn weak project descriptions into interview-winning bullets.",
+          code: `FORMULA: [Strong Action Verb] + [What You Built] + [Quantified Result] + [Tools Used]\n\n• Engineered a RESTful API in Node.js and PostgreSQL serving 15,000+ daily requests with p95 latency under 85ms.\n• Reduced frontend bundle size by 44% and improved Lighthouse Performance score from 62 to 98 via code-splitting and WebP compression.\n• Automated CI/CD testing and deployment using GitHub Actions and Docker, cutting release time from 40 minutes to 4 minutes.\n• Designed an ATS-friendly PDF generator and 20+ browser utilities used by 3,000+ monthly students and developers.`
+        },
+        {
+          id: "referral-dm", cat: "Career", file: "referral-request-dm.txt",
+          title: "Polite LinkedIn Referral Request Message",
+          desc: "Respectful, zero-friction DM that makes it easy for an employee to refer you.",
+          code: `Hi [Name], hope you're doing well! I saw your work on the [Team] team at [Company].\n\nI'm applying for the [Role Title] role (Job ID: [ID]) and believe my background in [Skill 1, Skill 2] and my project [Project Name] align closely with the team's needs.\n\nIf you're comfortable, would you be willing to refer me? I've kept my resume and a 2-line summary ready so it takes less than a minute. Either way, thanks so much for your time!`
+        },
+        {
+          id: "interview-followup", cat: "Career", file: "interview-thank-you.txt",
+          title: "Post-Interview Thank-You Email",
+          desc: "Send within 24 hours after a technical or HR interview to stand out.",
+          code: `Subject: Thank you — [Role Title] Interview\n\nHi [Interviewer Name],\n\nThank you for taking the time to speak with me today about the [Role Title] position at [Company]. I really enjoyed discussing [specific technical topic or project mentioned in interview].\n\nOur conversation reinforced my excitement about joining the team and contributing to [specific goal]. Please let me know if I can share any additional code samples or details.\n\nBest regards,\n[Your Name]`
+        },
+        {
+          id: "freelance-proposal", cat: "Freelance", file: "freelance-proposal.txt",
+          title: "Freelance Web / App Project Proposal",
+          desc: "Clear scope, deliverables, timeline, and 50/50 milestone payment structure.",
+          code: `PROJECT PROPOSAL: [Website / App Name]\nPrepared for: [Client Name] | Date: [Date]\n\n1. PROJECT GOAL\nBuild a fast, mobile-responsive [website/web app] designed to [increase leads / automate bookings / launch MVP].\n\n2. DELIVERABLES\n• Custom responsive UI (Desktop + Mobile)\n• SEO setup (meta tags, sitemap, fast Core Web Vitals)\n• Deployment to production + 14 days of free bug-fix support\n\n3. TIMELINE & INVESTMENT\n• Estimated Timeline: [2–3 weeks]\n• Total Fee: [$X,XXX / ₹XX,XXX]\n• Payment Terms: 50% upfront to begin, 50% upon final approval before launch.`
+        },
+        {
+          id: "invoice-terms", cat: "Freelance", file: "invoice-payment-terms.txt",
+          title: "Freelance Invoice Payment Terms & Late Fee Clause",
+          desc: "Professional footer text to paste into Syntraxel's Invoice Generator.",
+          code: `PAYMENT TERMS:\n• Payment is due within 14 calendar days of the invoice date (Net 14).\n• Accepted methods: Bank Transfer (NEFT/IMPS/Wire) or UPI.\n• Late payments beyond 14 days may incur a 1.5% monthly late fee.\n• Full source code and intellectual property rights transfer to the client upon receipt of final payment.`
+        }
+      ];
+
+      const grid = document.getElementById("tplGrid");
+      const search = document.getElementById("tplSearch");
+      let activeCat = "All";
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function render() {
+        const q = (search.value || "").trim().toLowerCase();
+        const items = TEMPLATES.filter((t) => {
+          const okCat = activeCat === "All" || t.cat === activeCat;
+          const okQ = !q || (t.title + " " + t.desc + " " + t.file + " " + t.code).toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+
+        grid.innerHTML = items.length ? items.map((t) => `
+          <article class="hub-card">
+            <div class="hub-card-top">
+              <span class="hub-tag">${esc(t.cat)}</span>
+              <span class="hub-meta" style="font-family:var(--font-mono)">${esc(t.file)}</span>
+            </div>
+            <h2>${esc(t.title)}</h2>
+            <p>${esc(t.desc)}</p>
+            <pre class="tpl-code">${esc(t.code)}</pre>
+            <div class="hub-card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-copy="${t.id}">Copy Template</button>
+              <button type="button" class="btn btn-sm" data-dl="${t.id}">Download ${esc(t.file)}</button>
+            </div>
+          </article>
+        `).join("") : `<div class="hub-card" style="grid-column:1/-1;text-align:center"><p>No matching templates found. Try searching for "Dockerfile", "email", or "ATS".</p></div>`;
+
+        grid.querySelectorAll("[data-copy]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const t = TEMPLATES.find((x) => x.id === b.dataset.copy);
+            if (t) window.copyText(t.code, `Copied ${t.file}`);
+          });
+        });
+        grid.querySelectorAll("[data-dl]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const t = TEMPLATES.find((x) => x.id === b.dataset.dl);
+            if (!t) return;
+            const blob = new Blob([t.code], { type: "text/plain;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = t.file;
+            a.click();
+            URL.revokeObjectURL(a.href);
+            window.showToast(`Downloaded ${t.file}`);
+          });
+        });
+      }
+
+      document.querySelectorAll("#tplCats .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#tplCats .cat-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          activeCat = b.dataset.cat;
+          render();
+        });
+      });
+      search.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

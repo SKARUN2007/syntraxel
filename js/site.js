@@ -144,11 +144,13 @@
       });
     }
 
+    const isSubdir = /\/(tools|blog|templates|interview|shortcuts|glossary|daily|resources)\//.test(location.pathname);
+
     // Cookie consent banner (AdSense / GDPR friendly)
     if (!localStorage.getItem("syntraxel_cookie_ok")) {
       const bar = document.createElement("div");
       bar.className = "cookie-banner";
-      const privHref = location.pathname.includes("/tools/") ? "../privacy.html" : "privacy.html";
+      const privHref = isSubdir ? "../privacy.html" : "privacy.html";
       bar.innerHTML = `<span>We use local storage for your preferences and may use cookies for Google AdSense. <a href="${privHref}">Privacy Policy</a></span><button id="cookieAcceptBtn" class="btn btn-primary btn-sm" type="button">Got it</button>`;
       document.body.appendChild(bar);
       bar.querySelector("#cookieAcceptBtn").addEventListener("click", () => {
@@ -159,7 +161,7 @@
 
     // Register Offline PWA Service Worker
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-      const swPath = location.pathname.includes("/tools/") ? "../sw.js" : "sw.js";
+      const swPath = isSubdir ? "../sw.js" : "sw.js";
       navigator.serviceWorker.register(swPath).catch(() => {});
     }
   });

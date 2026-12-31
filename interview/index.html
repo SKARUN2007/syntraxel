@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS &amp; Coding Interview Prep Hub — Questions &amp; Study Roadmaps | Syntraxel</title>
+  <meta name="description" content="Prepare for software engineering interviews with curated DSA, JavaScript, Python, SQL, OS, DBMS, and Networking questions plus interactive Frontend, Backend, Full-Stack, Data Science &amp; Cybersecurity roadmaps." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/interview/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html" class="active">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span><span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-shell">
+    <section class="hub-hero">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">
+        <div>
+          <h1>CS &amp; Coding Interview Prep Hub</h1>
+          <p>High-frequency technical interview questions with crisp answers, code snippets, mastery tracking, and 5 interactive career study roadmaps saved automatically in your browser.</p>
+        </div>
+        <div class="hub-card-actions" style="margin:0">
+          <a href="../tools/compiler.html" class="btn btn-primary btn-sm">Open Online Compiler →</a>
+          <a href="../tools/sql-lab.html" class="btn btn-sm">SQL Sandbox</a>
+        </div>
+      </div>
+      <div class="category-bar" style="margin:1.25rem 0 0" id="hubTabs">
+        <button type="button" class="cat-pill active" data-tab="questions">Interview Questions</button>
+        <button type="button" class="cat-pill" data-tab="roadmaps">Interactive Study Roadmaps (5)</button>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+
+    <!-- TAB 1: QUESTIONS -->
+    <section id="tabQuestions">
+      <div class="hub-card" style="margin-bottom:1.25rem">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem">
+          <div>
+            <strong id="masteryLabel">Mastered: 0 / 28 questions (0%)</strong>
+            <div style="font-size:0.82rem;color:var(--text-muted)">Your progress is saved locally in this browser.</div>
+          </div>
+          <input id="qaSearch" class="input hub-search" type="search" placeholder="Filter questions (e.g. closure, deadlock, B-Tree, TCP, JOIN)..." aria-label="Filter interview questions" />
+        </div>
+        <div class="progress-track"><div id="masteryBar" class="progress-fill" style="width:0%"></div></div>
+        <div class="category-bar" style="margin:0" id="qaTopics">
+          <button type="button" class="cat-pill active" data-topic="All">All</button>
+          <button type="button" class="cat-pill" data-topic="DSA">DSA</button>
+          <button type="button" class="cat-pill" data-topic="JavaScript">JavaScript</button>
+          <button type="button" class="cat-pill" data-topic="Python">Python</button>
+          <button type="button" class="cat-pill" data-topic="SQL">SQL</button>
+          <button type="button" class="cat-pill" data-topic="OS">OS</button>
+          <button type="button" class="cat-pill" data-topic="DBMS">DBMS</button>
+          <button type="button" class="cat-pill" data-topic="Networks">Networks</button>
+        </div>
+      </div>
+
+      <div id="qaList"></div>
+    </section>
+
+    <!-- TAB 2: ROADMAPS -->
+    <section id="tabRoadmaps" style="display:none">
+      <div class="hub-grid" id="roadmapGrid" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr))"></div>
+    </section>
+
+    <div class="support-banner" style="margin-top:2rem">
+      <div>
+        <strong>Preparing for placements or interviews?</strong>
+        <span>Bookmark this page and support <span data-site-name>Syntraxel</span> to keep it free forever.</span>
+      </div>
+      <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <span>☕</span><span data-support-label>Buy me a coffee</span>
+      </a>
+    </div>
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.5rem" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+  <script>
+    (function () {
+      const QUESTIONS = [
+        { id: "dsa1", topic: "DSA", diff: "Easy", q: "What is the time & space complexity of HashMap lookup, and when does it degrade to O(n)?", a: "Average lookup, insert, and delete are O(1) time and O(n) space. It degrades to O(n) when poor hash functions cause heavy hash collisions so all keys land in the same bucket (Java 8+ mitigates this by converting long buckets to balanced red-black trees in O(log n)).", tool: "../tools/compiler.html" },
+        { id: "dsa2", topic: "DSA", diff: "Medium", q: "When should you use BFS vs DFS on a graph or tree?", a: "Use BFS (queue) to find the shortest path in an unweighted graph or level-order traversal. Use DFS (recursion/stack) for topological sort, cycle detection, path existence, backtracking, and lower memory usage on wide trees.", tool: "../tools/pathfinder.html" },
+        { id: "dsa3", topic: "DSA", diff: "Medium", q: "Explain the Sliding Window technique with an example.", a: "Sliding Window maintains a contiguous subarray [L..R] and expands R while shrinking L when a constraint breaks, turning O(n²) nested loops into O(n) time.", code: "// Longest substring without repeating chars — O(n)\nconst seen = new Map(); let l = 0, best = 0;\nfor (let r = 0; r < s.length; r++) {\n  if (seen.has(s[r])) l = Math.max(l, seen.get(s[r]) + 1);\n  seen.set(s[r], r);\n  best = Math.max(best, r - l + 1);\n}", tool: "../tools/compiler.html" },
+        { id: "dsa4", topic: "DSA", diff: "Hard", q: "What is Dynamic Programming? Memoization vs Tabulation.", a: "DP solves problems with overlapping subproblems and optimal substructure. Memoization is top-down (recursion + cache), while Tabulation is bottom-up (iterative DP table, avoiding recursion stack overflow and often enabling O(1) space optimization).", tool: "../tools/compiler.html" },
+
+        { id: "js1", topic: "JavaScript", diff: "Easy", q: "Explain Closures in JavaScript with a practical use case.", a: "A closure is a function bundled with references to its lexical environment — it remembers outer variables even after the outer function returns. Common uses: private state, memoization, debouncing, and React hooks.", code: "function makeCounter() {\n  let n = 0;\n  return () => ++n;\n}\nconst inc = makeCounter();\ninc(); // 1\ninc(); // 2", tool: "../tools/compiler.html" },
+        { id: "js2", topic: "JavaScript", diff: "Medium", q: "How does the JavaScript Event Loop prioritize Microtasks vs Macrotasks?", a: "After the call stack empties, the Event Loop drains the entire Microtask queue (Promise.then, queueMicrotask, MutationObserver) before executing the next single Macrotask (setTimeout, setInterval, I/O).", tool: "../tools/compiler.html" },
+        { id: "js3", topic: "JavaScript", diff: "Easy", q: "What is the difference between == and ===, and var vs let/const?", a: "=== checks strict value and type equality without coercion, whereas == coerces types ('5' == 5 is true). var is function-scoped and hoisted as undefined; let/const are block-scoped and stay in the Temporal Dead Zone until initialized.", tool: "../tools/compiler.html" },
+        { id: "js4", topic: "JavaScript", diff: "Medium", q: "Debounce vs Throttle: when do you use each?", a: "Debounce delays execution until the user stops triggering events for X ms (ideal for search inputs). Throttle guarantees execution at most once every X ms (ideal for scroll or resize handlers).", tool: "../tools/playground.html" },
+
+        { id: "py1", topic: "Python", diff: "Easy", q: "Lists vs Tuples vs Sets in Python — when to use each?", a: "Lists are mutable ordered sequences; Tuples are immutable ordered sequences (faster, hashable, usable as dict keys); Sets are unordered unique collections backed by hash tables for O(1) membership checks.", tool: "../tools/compiler.html" },
+        { id: "py2", topic: "Python", diff: "Medium", q: "What is the Python GIL (Global Interpreter Lock)?", a: "The GIL in CPython ensures only one thread executes Python bytecode at a time. Multi-threading still helps I/O-bound work (network/disk), while CPU-bound workloads should use multiprocessing or native C extensions.", tool: "../tools/compiler.html" },
+        { id: "py3", topic: "Python", diff: "Easy", q: "Why are mutable default arguments dangerous in Python?", a: "Default arguments are evaluated once at function definition time, not on each call. Use def add(item, arr=None): arr = [] if arr is None else arr.", code: "def append_safe(val, lst=None):\n    if lst is None: lst = []\n    lst.append(val)\n    return lst", tool: "../tools/compiler.html" },
+        { id: "py4", topic: "Python", diff: "Medium", q: "What are Python Generators (yield) and why do they save memory?", a: "Generators produce items lazily one at a time using yield instead of materializing an entire list in RAM, making them ideal for streaming huge CSV/log files.", tool: "../tools/compiler.html" },
+
+        { id: "sql1", topic: "SQL", diff: "Easy", q: "What is the difference between WHERE and HAVING?", a: "WHERE filters individual rows before GROUP BY aggregation; HAVING filters grouped rows after GROUP BY (and can reference aggregate functions like COUNT(*) > 5).", tool: "../tools/sql-lab.html" },
+        { id: "sql2", topic: "SQL", diff: "Medium", q: "Find the 2nd highest salary in an employees table.", a: "Use DENSE_RANK() window function (handles ties cleanly) or LIMIT/OFFSET with DISTINCT.", code: "SELECT salary FROM (\n  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n  FROM employees\n) t WHERE rnk = 2;", tool: "../tools/sql-lab.html" },
+        { id: "sql3", topic: "SQL", diff: "Medium", q: "Clustered vs Non-Clustered Index: how do they work?", a: "A Clustered Index physically orders table rows on disk (only 1 per table, usually Primary Key). A Non-Clustered Index is a separate B-Tree storing indexed columns + pointers to the actual rows.", tool: "../tools/sql-lab.html" },
+        { id: "sql4", topic: "SQL", diff: "Easy", q: "DELETE vs TRUNCATE vs DROP in SQL?", a: "DELETE removes selected rows (logged, rollbackable, fires triggers); TRUNCATE clears all rows quickly and resets identity counters; DROP deletes the entire table schema and data.", tool: "../tools/sql-lab.html" },
+
+        { id: "os1", topic: "OS", diff: "Easy", q: "Process vs Thread: what do they share and what is separate?", a: "Processes have isolated virtual memory spaces. Threads inside the same process share heap, code, and open files, but each thread has its own stack, registers, and program counter.", tool: "../tools/cheatsheets.html" },
+        { id: "os2", topic: "OS", diff: "Medium", q: "What are the 4 Coffman conditions required for a Deadlock?", a: "1) Mutual Exclusion, 2) Hold and Wait, 3) No Preemption, 4) Circular Wait. Breaking any single condition (e.g., always acquiring locks in a global order) prevents deadlock.", tool: "../tools/cheatsheets.html" },
+        { id: "os3", topic: "OS", diff: "Medium", q: "What is Virtual Memory, Paging, and Thrashing?", a: "Virtual memory maps process addresses to physical RAM frames via page tables so programs can exceed physical RAM. Thrashing occurs when the OS spends more time swapping pages to disk than executing instructions.", tool: "../tools/cheatsheets.html" },
+        { id: "os4", topic: "OS", diff: "Easy", q: "Mutex vs Semaphore: when do you use each?", a: "A Mutex is a locking mechanism with ownership (only the thread that locks it can unlock it) for mutual exclusion. A Semaphore is a signaling counter that allows up to N threads to access a resource pool.", tool: "../tools/cheatsheets.html" },
+
+        { id: "db1", topic: "DBMS", diff: "Easy", q: "Explain ACID properties in database transactions.", a: "Atomicity (all-or-nothing), Consistency (valid state transitions), Isolation (concurrent transactions don't corrupt each other), Durability (committed data survives crashes via WAL).", tool: "../tools/sql-lab.html" },
+        { id: "db2", topic: "DBMS", diff: "Medium", q: "Explain 1NF, 2NF, 3NF, and when to denormalize.", a: "1NF: atomic values; 2NF: no partial dependency on composite PK; 3NF: no transitive dependency on non-key columns. Denormalize selectively in read-heavy analytics to avoid expensive multi-table JOINs.", tool: "../tools/sql-lab.html" },
+        { id: "db3", topic: "DBMS", diff: "Hard", q: "What is CAP Theorem in distributed databases?", a: "During a Network Partition (P), a distributed data store must choose between Consistency (C — every read returns latest write) and Availability (A — every request gets a non-error response).", tool: "../tools/diagrams.html" },
+        { id: "db4", topic: "DBMS", diff: "Medium", q: "Why do relational databases use B+ Trees for indexes instead of Hash Tables?", a: "B+ Trees keep keys sorted and link leaf nodes sequentially, supporting fast range queries (BETWEEN, >, ORDER BY) and minimizing disk I/O with high branching factor.", tool: "../tools/sql-lab.html" },
+
+        { id: "net1", topic: "Networks", diff: "Easy", q: "TCP vs UDP: key differences and real-world protocols.", a: "TCP is connection-oriented (3-way handshake), reliable, ordered, with congestion control (HTTP, SSH, SQL). UDP is connectionless and low-latency with no retransmission (DNS, video calls, gaming, QUIC/HTTP3).", tool: "../tools/port-lookup.html" },
+        { id: "net2", topic: "Networks", diff: "Medium", q: "Walk through what happens when you type a URL in your browser.", a: "1) DNS lookup resolves domain to IP → 2) TCP 3-way handshake → 3) TLS handshake for HTTPS → 4) Browser sends HTTP GET request → 5) Server returns HTML/CSS/JS → 6) Browser builds DOM/CSSOM, renders pixels, and runs JS.", tool: "../tools/http-headers.html" },
+        { id: "net3", topic: "Networks", diff: "Easy", q: "HTTP 401 Unauthorized vs 403 Forbidden vs 429 Too Many Requests?", a: "401 means missing or invalid authentication credentials; 403 means you are authenticated but lack permission; 429 means you exceeded the API rate limit.", tool: "../tools/http-headers.html" },
+        { id: "net4", topic: "Networks", diff: "Medium", q: "What is CORS and why does the browser send an OPTIONS preflight request?", a: "CORS (Cross-Origin Resource Sharing) is a browser security check controlling which origins may read responses from an API. Non-simple requests (custom headers, JSON POST/PUT/DELETE) trigger an OPTIONS preflight asking the server for Access-Control-Allow-Origin.", tool: "../tools/api-tester.html" }
+      ];
+
+      const ROADMAPS = [
+        {
+          id: "rm-frontend", title: "Frontend Engineer Roadmap", badge: "12 Milestones",
+          steps: ["Semantic HTML5 & Accessibility (a11y)", "Modern CSS: Flexbox, Grid & Responsive Design", "JavaScript ES6+, Closures & Async/Await", "DOM Manipulation & Fetch API", "Git, GitHub & Pull Request Workflow", "TypeScript Fundamentals", "React / Next.js Components & State", "Tailwind CSS or Design Systems", "API Integration, Auth & Error Handling", "Testing (Vitest / Playwright)", "Core Web Vitals & Performance Optimization", "Build & Deploy 3 Real Portfolio Projects"]
+        },
+        {
+          id: "rm-backend", title: "Backend Engineer Roadmap", badge: "12 Milestones",
+          steps: ["Master 1 Language (Node.js, Python, Go, or Java)", "HTTP, REST APIs & Status Codes", "Relational Databases (PostgreSQL) & SQL JOINs", "Database Indexing & Query Optimization", "Authentication (JWT, OAuth2, Sessions)", "Caching with Redis & Rate Limiting", "Docker & Containerization", "CI/CD Pipelines (GitHub Actions)", "Message Queues (Kafka / RabbitMQ / SQS)", "Logging, Metrics & Error Monitoring", "System Design (Load Balancing, Sharding, CAP)", "Deploy a Production API with Tests & Docs"]
+        },
+        {
+          id: "rm-fullstack", title: "Full-Stack Developer Roadmap", badge: "10 Milestones",
+          steps: ["HTML, CSS, Tailwind & Responsive UI", "JavaScript + TypeScript End-to-End", "React / Next.js App Router", "Backend APIs (Express / FastAPI / Next API)", "PostgreSQL + Prisma / Drizzle ORM", "Auth, Roles & Input Validation", "File Uploads, Emails & Webhooks", "Docker & Cloud Hosting (Vercel / Railway)", "Automated Testing & Error Tracking", "Ship a Full SaaS / Tool App with Real Users"]
+        },
+        {
+          id: "rm-ds", title: "Data Science & AI Roadmap", badge: "10 Milestones",
+          steps: ["Python, NumPy & Pandas Mastery", "SQL for Data Analysis & Window Functions", "Probability, Statistics & Hypothesis Testing", "Data Visualization (Matplotlib / Seaborn / Plotly)", "Exploratory Data Analysis & Feature Engineering", "Supervised ML (Regression, Trees, XGBoost)", "Unsupervised ML (Clustering, PCA)", "Deep Learning Basics (PyTorch)", "LLM Prompting, RAG & Embeddings", "Publish 3 End-to-End Kaggle / GitHub Projects"]
+        },
+        {
+          id: "rm-sec", title: "Cybersecurity Fundamentals Roadmap", badge: "10 Milestones",
+          steps: ["Linux CLI, Permissions (chmod) & Scripting", "Networking: TCP/IP, DNS, HTTP & CIDR", "Cryptography: Hashing, TLS/HTTPS & PKI", "OWASP Top 10 Web Vulnerabilities", "SQL Injection, XSS & CSRF Defense", "Authentication & Session Security", "Burp Suite & Wireshark Basics", "Cloud & Container Security Basics", "Solve 20+ TryHackMe / OverTheWire Labs", "Document Security Audits & Writeups"]
+        }
+      ];
+
+      const mastered = new Set(JSON.parse(localStorage.getItem("syntraxel_qa_mastered") || "[]"));
+      const rmDone = new Set(JSON.parse(localStorage.getItem("syntraxel_rm_done") || "[]"));
+      let activeTopic = "All";
+
+      const qaList = document.getElementById("qaList");
+      const qaSearch = document.getElementById("qaSearch");
+
+      function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+      function updateMastery() {
+        const pct = Math.round((mastered.size / QUESTIONS.length) * 100);
+        document.getElementById("masteryLabel").textContent = `Mastered: ${mastered.size} / ${QUESTIONS.length} questions (${pct}%)`;
+        document.getElementById("masteryBar").style.width = `${pct}%`;
+      }
+
+      function renderQA() {
+        const q = (qaSearch.value || "").trim().toLowerCase();
+        const filtered = QUESTIONS.filter((item) => {
+          const okT = activeTopic === "All" || item.topic === activeTopic;
+          const okQ = !q || (item.q + " " + item.a + " " + item.topic).toLowerCase().includes(q);
+          return okT && okQ;
+        });
+
+        qaList.innerHTML = filtered.map((item, idx) => {
+          const isM = mastered.has(item.id);
+          const diffCls = item.diff === "Easy" ? "pill-success" : item.diff === "Medium" ? "pill-warning" : "pill-danger";
+          return `
+            <details class="qa-item${isM ? " mastered" : ""}">
+              <summary class="qa-summary">
+                <span>${idx + 1}. ${esc(item.q)}</span>
+                <span style="display:inline-flex;gap:0.4rem;flex-shrink:0">
+                  <span class="hub-tag">${esc(item.topic)}</span>
+                  <span class="pill ${diffCls}">${esc(item.diff)}</span>
+                </span>
+              </summary>
+              <div class="qa-body">
+                <p style="margin-top:0.85rem">${esc(item.a)}</p>
+                ${item.code ? `<pre>${esc(item.code)}</pre>` : ""}
+                <div class="hub-card-actions" style="margin-top:0.75rem">
+                  <button type="button" class="btn btn-sm ${isM ? "btn-primary" : ""}" data-master="${item.id}">${isM ? "✓ Mastered" : "Mark as Mastered"}</button>
+                  <a href="${item.tool}" class="btn btn-sm">Practice in Tool →</a>
+                </div>
+              </div>
+            </details>`;
+        }).join("") || `<div class="hub-card"><p>No matching questions found.</p></div>`;
+
+        qaList.querySelectorAll("[data-master]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.master;
+            if (mastered.has(id)) mastered.delete(id);
+            else mastered.add(id);
+            localStorage.setItem("syntraxel_qa_mastered", JSON.stringify([...mastered]));
+            updateMastery();
+            renderQA();
+          });
+        });
+        updateMastery();
+      }
+
+      function renderRoadmaps() {
+        const grid = document.getElementById("roadmapGrid");
+        grid.innerHTML = ROADMAPS.map((rm) => {
+          const doneCount = rm.steps.filter((_, i) => rmDone.has(`${rm.id}_${i}`)).length;
+          const pct = Math.round((doneCount / rm.steps.length) * 100);
+          return `
+            <div class="roadmap-card">
+              <div class="hub-card-top">
+                <span class="hub-tag">${esc(rm.badge)}</span>
+                <span class="hub-meta"><strong>${pct}%</strong> (${doneCount}/${rm.steps.length})</span>
+              </div>
+              <h2 style="margin:0.45rem 0 0;font-size:1.1rem">${esc(rm.title)}</h2>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <div>
+                ${rm.steps.map((step, i) => {
+                  const key = `${rm.id}_${i}`;
+                  const checked = rmDone.has(key);
+                  return `<label class="roadmap-step${checked ? " done" : ""}">
+                    <input type="checkbox" data-rm="${key}" ${checked ? "checked" : ""} />
+                    <span>${esc(step)}</span>
+                  </label>`;
+                }).join("")}
+              </div>
+            </div>`;
+        }).join("");
+
+        grid.querySelectorAll("[data-rm]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            if (cb.checked) rmDone.add(cb.dataset.rm);
+            else rmDone.delete(cb.dataset.rm);
+            localStorage.setItem("syntraxel_rm_done", JSON.stringify([...rmDone]));
+            renderRoadmaps();
+          });
+        });
+      }
+
+      document.querySelectorAll("#hubTabs .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#hubTabs .cat-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          const isQ = b.dataset.tab === "questions";
+          document.getElementById("tabQuestions").style.display = isQ ? "" : "none";
+          document.getElementById("tabRoadmaps").style.display = isQ ? "none" : "";
+        });
+      });
+
+      document.querySelectorAll("#qaTopics .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#qaTopics .cat-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          activeTopic = b.dataset.topic;
+          renderQA();
+        });
+      });
+
+      qaSearch.addEventListener("input", renderQA);
+      renderQA();
+      renderRoadmaps();
+    })();
+  </script>
+</body>
+</html>

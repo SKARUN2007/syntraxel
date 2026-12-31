@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A–Z Tech &amp; Finance Glossary — API, CORS, Docker, CAGR, EMI, Big-O | Syntraxel</title>
+  <meta name="description" content="Plain-English 1-minute explanations of 45+ essential software engineering, cloud, security, and personal finance terms — API, CORS, JWT, Docker, Big-O, CIDR, CAGR, SIP, GST, and ATS." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/glossary/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"DefinedTermSet","name":"Syntraxel Tech & Finance Glossary","url":"https://syntraxel.vercel.app/glossary/index.html"}
+  </script>
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span><span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-shell">
+    <section class="hub-hero">
+      <h1>A–Z Tech &amp; Finance Glossary</h1>
+      <p>Fast, jargon-free 1-minute explanations of the terms you see in code reviews, job interviews, cloud dashboards, and personal finance — with direct links to interactive tools.</p>
+      <div class="hub-controls">
+        <input id="glSearch" class="input hub-search" type="search" placeholder="Search any term (e.g. CORS, CAGR, Docker, Big-O, JWT)..." aria-label="Search glossary terms" />
+        <div class="category-bar" style="margin:0" id="glCats">
+          <button type="button" class="cat-pill active" data-cat="All">All</button>
+          <button type="button" class="cat-pill" data-cat="Web & API">Web &amp; API</button>
+          <button type="button" class="cat-pill" data-cat="CS & Cloud">CS &amp; Cloud</button>
+          <button type="button" class="cat-pill" data-cat="Security">Security</button>
+          <button type="button" class="cat-pill" data-cat="Finance & Career">Finance &amp; Career</button>
+        </div>
+      </div>
+      <div class="az-bar" id="azBar"></div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+    <section class="hub-grid" id="glGrid"></section>
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.75rem" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+  <script>
+    (function () {
+      const TERMS = [
+        { term: "ACID", cat: "CS & Cloud", def: "Atomicity, Consistency, Isolation, Durability — the 4 guarantees that keep relational database transactions reliable even during crashes.", tool: "../tools/sql-lab.html" },
+        { term: "API", cat: "Web & API", def: "Application Programming Interface — a defined contract (endpoints, headers, JSON payloads) that lets two software systems exchange data.", tool: "../tools/api-tester.html" },
+        { term: "ATS", cat: "Finance & Career", def: "Applicant Tracking System — software recruiters use to parse, filter, and rank resumes by keywords before human review.", tool: "../tools/resume-builder.html" },
+        { term: "Base64", cat: "Web & API", def: "An encoding scheme that converts binary data (images, tokens) into safe ASCII text. Note: encoding is NOT encryption.", tool: "../tools/base64.html" },
+        { term: "Big-O Notation", cat: "CS & Cloud", def: "Describes how an algorithm's runtime or memory scales as input size n grows (e.g., O(1), O(log n), O(n), O(n log n), O(n²)).", tool: "../tools/sorting-viz.html" },
+        { term: "CAGR", cat: "Finance & Career", def: "Compound Annual Growth Rate — the smoothed yearly percentage rate at which an investment grows over multiple years.", tool: "../tools/sip-calc.html" },
+        { term: "CDN", cat: "CS & Cloud", def: "Content Delivery Network — globally distributed edge servers that cache static files close to users for millisecond load times." },
+        { term: "CI/CD", cat: "CS & Cloud", def: "Continuous Integration & Continuous Deployment — automated pipelines that test, build, and deploy your code on every git push.", tool: "../templates/index.html" },
+        { term: "CIDR", cat: "CS & Cloud", def: "Classless Inter-Domain Routing (e.g. 10.0.0.0/24) — compact notation defining IP network ranges and subnet masks.", tool: "../tools/subnet.html" },
+        { term: "CORS", cat: "Web & API", def: "Cross-Origin Resource Sharing — browser security rules controlling which frontend domains may read responses from an API server." },
+        { term: "Cron Expression", cat: "CS & Cloud", def: "A 5-field schedule string (minute, hour, day, month, weekday) used to run recurring background jobs automatically.", tool: "../tools/cron.html" },
+        { term: "CSP", cat: "Security", def: "Content Security Policy — an HTTP response header restricting which scripts, styles, and frames a page may load to stop XSS.", tool: "../tools/csp-builder.html" },
+        { term: "CTC", cat: "Finance & Career", def: "Cost to Company — total annual employer spend on an employee including base salary, PF, gratuity, insurance, and variable bonus.", tool: "../tools/salary-calc.html" },
+        { term: "DNS", cat: "Web & API", def: "Domain Name System — the internet's phonebook that translates human domains like syntraxel.xyz into machine IP addresses." },
+        { term: "Docker", cat: "CS & Cloud", def: "Container platform that packages your app and all its dependencies into a portable image that runs identically everywhere.", tool: "../tools/docker-compose.html" },
+        { term: "EMI", cat: "Finance & Career", def: "Equated Monthly Installment — fixed monthly loan repayment combining principal and reducing-balance interest.", tool: "../tools/emi-calc.html" },
+        { term: "GraphQL", cat: "Web & API", def: "A strongly-typed query language for APIs letting clients request the exact nested fields they need in a single request.", tool: "../tools/graphql-format.html" },
+        { term: "GST", cat: "Finance & Career", def: "Goods and Services Tax — unified indirect value-added tax applied on goods and services (split into CGST/SGST or IGST).", tool: "../tools/gst-calc.html" },
+        { term: "HMAC", cat: "Security", def: "Hash-Based Message Authentication Code — combines a cryptographic hash (SHA-256) with a secret key to verify webhook/API integrity.", tool: "../tools/hmac-signer.html" },
+        { term: "Idempotency", cat: "Web & API", def: "Property where making the exact same API call multiple times produces the same result as calling it once (critical for payments)." },
+        { term: "JSON", cat: "Web & API", def: "JavaScript Object Notation — lightweight, human-readable key-value data format used across REST APIs and config files.", tool: "../tools/json.html" },
+        { term: "JWT", cat: "Security", def: "JSON Web Token — compact signed token (Header.Payload.Signature) used for stateless authentication between clients and APIs.", tool: "../tools/jwt.html" },
+        { term: "LCP", cat: "Web & API", def: "Largest Contentful Paint — Core Web Vital measuring how fast the main visible content renders (target: under 2.5 seconds)." },
+        { term: "OAuth 2.0", cat: "Security", def: "Industry-standard authorization framework allowing apps to access user resources via scoped tokens without sharing passwords." },
+        { term: "PBKDF2", cat: "Security", def: "Password-Based Key Derivation Function 2 — slows down password hashing with salt and iterations to resist brute-force attacks.", tool: "../tools/pbkdf2-gen.html" },
+        { term: "PWA", cat: "Web & API", def: "Progressive Web App — a website with a manifest and Service Worker that installs like a native app and works offline." },
+        { term: "Regex", cat: "CS & Cloud", def: "Regular Expression — a concise pattern language for searching, validating, and extracting structured text.", tool: "../tools/regex.html" },
+        { term: "Repo Rate", cat: "Finance & Career", def: "The benchmark interest rate at which a central bank lends to commercial banks — directly impacts home loan EMIs and FD rates." },
+        { term: "REST", cat: "Web & API", def: "Representational State Transfer — architectural style using standard HTTP verbs (GET, POST, PUT, DELETE) on resource URLs." },
+        { term: "SemVer", cat: "CS & Cloud", def: "Semantic Versioning (MAJOR.MINOR.PATCH) — convention signaling breaking changes, new features, or bug fixes.", tool: "../tools/semver-compare.html" },
+        { term: "SHA-256", cat: "Security", def: "Secure Hash Algorithm (256-bit) — one-way cryptographic fingerprint used for file checksums, Git commits, and digital signatures.", tool: "../tools/hash.html" },
+        { term: "SIP", cat: "Finance & Career", def: "Systematic Investment Plan — investing a fixed amount automatically each month into mutual funds to benefit from compounding.", tool: "../tools/sip-calc.html" },
+        { term: "SQL", cat: "CS & Cloud", def: "Structured Query Language — declarative language for querying, joining, aggregating, and managing relational databases.", tool: "../tools/sql-lab.html" },
+        { term: "TLS / HTTPS", cat: "Security", def: "Transport Layer Security — encrypts all HTTP traffic between browser and server so passwords and tokens cannot be snooped." },
+        { term: "UUID", cat: "CS & Cloud", def: "Universally Unique Identifier (128-bit) — globally unique ID generated without needing a central database counter.", tool: "../tools/hash.html" },
+        { term: "WebAssembly", cat: "Web & API", def: "Low-level binary instruction format letting Python, C++, SQLite, and Rust run at near-native speed directly inside your browser.", tool: "../tools/compiler.html" }
+      ].sort((a, b) => a.term.localeCompare(b.term));
+
+      let activeCat = "All";
+      let activeLetter = "All";
+      const grid = document.getElementById("glGrid");
+      const search = document.getElementById("glSearch");
+      const azBar = document.getElementById("azBar");
+
+      const letters = ["All", ...new Set(TERMS.map((t) => t.term[0].toUpperCase()))];
+      azBar.innerHTML = letters.map((l) => `<button type="button" class="az-btn${l === "All" ? " active" : ""}" data-l="${l}">${l}</button>`).join("");
+
+      function render() {
+        const q = (search.value || "").trim().toLowerCase();
+        const items = TERMS.filter((t) => {
+          const okC = activeCat === "All" || t.cat === activeCat;
+          const okL = activeLetter === "All" || t.term[0].toUpperCase() === activeLetter;
+          const okQ = !q || (t.term + " " + t.def + " " + t.cat).toLowerCase().includes(q);
+          return okC && okL && okQ;
+        });
+
+        grid.innerHTML = items.length ? items.map((t) => `
+          <article class="hub-card">
+            <div class="hub-card-top">
+              <h2 style="font-size:1.08rem">${t.term}</h2>
+              <span class="hub-tag">${t.cat}</span>
+            </div>
+            <p>${t.def}</p>
+            ${t.tool ? `<div class="hub-card-actions"><a href="${t.tool}" class="btn btn-sm">Try Related Tool →</a></div>` : ""}
+          </article>
+        `).join("") : `<div class="hub-card" style="grid-column:1/-1;text-align:center"><p>No matching glossary terms found.</p></div>`;
+      }
+
+      azBar.querySelectorAll(".az-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          azBar.querySelectorAll(".az-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          activeLetter = b.dataset.l;
+          render();
+        });
+      });
+      document.querySelectorAll("#glCats .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#glCats .cat-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          activeCat = b.dataset.cat;
+          render();
+        });
+      });
+      search.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

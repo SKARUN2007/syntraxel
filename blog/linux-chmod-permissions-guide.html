@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux chmod Explained: 755 vs 644 vs 600 Permissions Made Simple — Syntraxel Blog</title>
+  <meta name="description" content="Understand Unix rwx permission bits, octal numbers, and safe production permissions for SSH keys, scripts, and web servers." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/blog/linux-chmod-permissions-guide.html" />
+  <meta property="og:title" content="Linux chmod Explained: 755 vs 644 vs 600 Permissions Made Simple" />
+  <meta property="og:description" content="Understand Unix rwx permission bits, octal numbers, and safe production permissions for SSH keys, scripts, and web servers." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://syntraxel.vercel.app/blog/linux-chmod-permissions-guide.html" />
+  <meta property="og:image" content="https://syntraxel.vercel.app/syntraxel-cover-1200x400.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Linux chmod Explained: 755 vs 644 vs 600 Permissions Made Simple","description":"Understand Unix rwx permission bits, octal numbers, and safe production permissions for SSH keys, scripts, and web servers.","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Syntraxel"},"publisher":{"@type":"Organization","name":"Syntraxel"},"mainEntityOfPage":"https://syntraxel.vercel.app/blog/linux-chmod-permissions-guide.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does SSH refuse my key with 'Permissions 0644 are too open'?","acceptedAnswer":{"@type":"Answer","text":"OpenSSH enforces strict security and refuses private keys readable by group or others. Run chmod 600 ~/.ssh/id_ed25519 to fix it."}}]}]</script>
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html" class="active">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span>
+          <span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="article-wrap">
+    <div style="margin-bottom:1rem"><a href="index.html" class="btn btn-sm">← Back to Blog</a></div>
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.25rem" aria-label="Advertisement"></div>
+
+    <article class="article-card">
+      <div class="hub-card-top">
+        <span class="hub-tag">CS &amp; Linux</span>
+        <span class="hub-meta">4 min read · Updated 2026-12-31</span>
+      </div>
+      <h1>Linux chmod Explained: 755 vs 644 vs 600 Permissions Made Simple</h1>
+      <p style="color:var(--text-muted);font-size:1.05rem">Understand Unix rwx permission bits, octal numbers, and safe production permissions for SSH keys, scripts, and web servers.</p>
+
+      <div class="tool-cta-box">
+        <div>
+          <strong style="display:block;font-size:0.98rem">Try it live: Linux Chmod Calculator</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted)">Toggle read, write, and execute checkboxes to generate exact octal &amp; symbolic chmod commands.</span>
+        </div>
+        <a href="../tools/chmod.html" class="btn btn-primary btn-sm">Open Free Tool →</a>
+      </div>
+
+      
+      <p>Every file and directory in Linux has permissions for three groups: <strong>User (Owner)</strong>, <strong>Group</strong>, and <strong>Others</strong>. Each digit in a chmod number is simply the sum of three binary weights: <strong>Read = 4</strong>, <strong>Write = 2</strong>, <strong>Execute = 1</strong>.</p>
+      <h2>The 4 Permissions You Use 99% of the Time</h2>
+      <table>
+        <thead><tr><th>Octal</th><th>Symbolic</th><th>Meaning &amp; Best Use</th></tr></thead>
+        <tbody>
+          <tr><td><code>644</code></td><td><code>-rw-r--r--</code></td><td>Owner edits, everyone reads. Best for HTML, CSS, configs, and source files.</td></tr>
+          <tr><td><code>755</code></td><td><code>-rwxr-xr-x</code></td><td>Owner edits/runs, others read/run. Best for directories and executable scripts.</td></tr>
+          <tr><td><code>600</code></td><td><code>-rw-------</code></td><td>Private to owner only. Required by SSH for <code>~/.ssh/id_ed25519</code> and <code>.env</code> secrets.</td></tr>
+          <tr><td><code>700</code></td><td><code>drwx------</code></td><td>Private directory (like <code>~/.ssh</code>).</td></tr>
+        </tbody>
+      </table>
+      <h2>Never Use <code>chmod 777</code> in Production</h2>
+      <p><code>777</code> gives every user and compromised service on the machine permission to overwrite or execute your files. Always grant the minimum privilege required.</p>
+    
+
+      <div class="ad-slot-wrapper" data-ad-slot="inContent" style="margin:1.5rem 0" aria-label="Advertisement"></div>
+
+      <h2>Frequently Asked Questions</h2>
+      <ul>
+        <li><strong>Why does SSH refuse my key with 'Permissions 0644 are too open'?</strong> OpenSSH enforces strict security and refuses private keys readable by group or others. Run chmod 600 ~/.ssh/id_ed25519 to fix it.</li>
+      </ul>
+
+      <div class="tool-cta-box" style="margin-top:1.75rem">
+        <div>
+          <strong style="display:block">Ready to run the numbers yourself?</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted)">Use the free Linux Chmod Calculator right in your browser — no sign-up required.</span>
+        </div>
+        <a href="../tools/chmod.html" class="btn btn-primary">Launch Linux Chmod Calculator →</a>
+      </div>
+    </article>
+
+    <div class="support-banner" style="margin-top:1.5rem">
+      <div>
+        <strong>Found this guide useful?</strong>
+        <span>Help keep <span data-site-name>Syntraxel</span> 100% free and ad-light forever.</span>
+      </div>
+      <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <span>☕</span><span data-support-label>Buy me a coffee</span>
+      </a>
+    </div>
+
+    <section style="margin-top:2rem">
+      <h2 style="font-size:1.2rem;margin-bottom:0.85rem">Related Articles</h2>
+      <div class="hub-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <a class="hub-card" href="cidr-subnetting-complete-guide.html">
+          <div class="hub-card-top"><span class="hub-tag">CS &amp; Linux</span><span class="hub-meta">5 min read</span></div>
+          <h3>IPv4 CIDR Subnetting Guide: Masks, Usable Hosts &amp; Cloud VPCs</h3>
+          <p>Demystify /24, /26, /16, and /30 CIDR blocks with a fast mental-math cheat table for AWS VPC design, networking exams, and DevOps interviews.</p>
+        </a>
+        <a class="hub-card" href="sql-joins-explained-visually.html">
+          <div class="hub-card-top"><span class="hub-tag">CS &amp; Linux</span><span class="hub-meta">5 min read</span></div>
+          <h3>SQL JOINs Explained Visually: INNER, LEFT, RIGHT &amp; FULL OUTER JOIN</h3>
+          <p>Master SQL JOINs for technical interviews and real-world analytics with clear examples, NULL handling rules, and an interactive in-browser SQLite sandbox.</p>
+        </a>
+        <a class="hub-card" href="how-emi-is-calculated.html">
+          <div class="hub-card-top"><span class="hub-tag">Finance</span><span class="hub-meta">4 min read</span></div>
+          <h3>How EMI Is Calculated: Formula, Example &amp; Tips to Save Interest</h3>
+          <p>Learn the exact EMI formula used by banks for home, car, and education loans, see a step-by-step worked example, and discover 3 proven ways to cut total interest.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.5rem" aria-label="Advertisement"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+</body>
+</html>

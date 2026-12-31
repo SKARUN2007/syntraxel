@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL JOINs Explained Visually: INNER, LEFT, RIGHT &amp; FULL OUTER JOIN — Syntraxel Blog</title>
+  <meta name="description" content="Master SQL JOINs for technical interviews and real-world analytics with clear examples, NULL handling rules, and an interactive in-browser SQLite sandbox." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/blog/sql-joins-explained-visually.html" />
+  <meta property="og:title" content="SQL JOINs Explained Visually: INNER, LEFT, RIGHT &amp; FULL OUTER JOIN" />
+  <meta property="og:description" content="Master SQL JOINs for technical interviews and real-world analytics with clear examples, NULL handling rules, and an interactive in-browser SQLite sandbox." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://syntraxel.vercel.app/blog/sql-joins-explained-visually.html" />
+  <meta property="og:image" content="https://syntraxel.vercel.app/syntraxel-cover-1200x400.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"SQL JOINs Explained Visually: INNER, LEFT, RIGHT & FULL OUTER JOIN","description":"Master SQL JOINs for technical interviews and real-world analytics with clear examples, NULL handling rules, and an interactive in-browser SQLite sandbox.","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Syntraxel"},"publisher":{"@type":"Organization","name":"Syntraxel"},"mainEntityOfPage":"https://syntraxel.vercel.app/blog/sql-joins-explained-visually.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between WHERE and HAVING in SQL?","acceptedAnswer":{"@type":"Answer","text":"WHERE filters individual rows before grouping; HAVING filters aggregated groups after GROUP BY."}}]}]</script>
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html" class="active">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span>
+          <span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="article-wrap">
+    <div style="margin-bottom:1rem"><a href="index.html" class="btn btn-sm">← Back to Blog</a></div>
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.25rem" aria-label="Advertisement"></div>
+
+    <article class="article-card">
+      <div class="hub-card-top">
+        <span class="hub-tag">CS &amp; Linux</span>
+        <span class="hub-meta">5 min read · Updated 2026-12-31</span>
+      </div>
+      <h1>SQL JOINs Explained Visually: INNER, LEFT, RIGHT &amp; FULL OUTER JOIN</h1>
+      <p style="color:var(--text-muted);font-size:1.05rem">Master SQL JOINs for technical interviews and real-world analytics with clear examples, NULL handling rules, and an interactive in-browser SQLite sandbox.</p>
+
+      <div class="tool-cta-box">
+        <div>
+          <strong style="display:block;font-size:0.98rem">Try it live: Live SQLite Sandbox</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted)">Write and execute real SQL queries in your browser using WebAssembly SQLite.</span>
+        </div>
+        <a href="../tools/sql-lab.html" class="btn btn-primary btn-sm">Open Free Tool →</a>
+      </div>
+
+      
+      <p>SQL JOINs appear in nearly every backend, data analyst, and campus placement interview. The easiest way to master them is to remember <strong>which table's unmatched rows are kept</strong>.</p>
+      <h2>The 4 Core SQL JOIN Types</h2>
+      <table>
+        <thead><tr><th>JOIN Type</th><th>What It Returns</th></tr></thead>
+        <tbody>
+          <tr><td><code>INNER JOIN</code></td><td>Only rows that have matching keys in <strong>both</strong> tables.</td></tr>
+          <tr><td><code>LEFT JOIN</code></td><td>All rows from the <strong>left</strong> table, plus matching rows from the right (or <code>NULL</code> if no match).</td></tr>
+          <tr><td><code>RIGHT JOIN</code></td><td>All rows from the <strong>right</strong> table, plus matching rows from the left.</td></tr>
+          <tr><td><code>FULL OUTER JOIN</code></td><td>All rows from both tables, filling unmatched sides with <code>NULL</code>.</td></tr>
+        </tbody>
+      </table>
+      <h2>Classic Interview Query: Find Customers With Zero Orders</h2>
+      <pre>SELECT c.id, c.name
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+WHERE o.id IS NULL;</pre>
+      <p><strong>Interview Gotcha:</strong> Putting a filter on the right table inside <code>WHERE</code> (e.g., <code>WHERE o.status = 'PAID'</code>) silently turns a <code>LEFT JOIN</code> into an <code>INNER JOIN</code>! Move right-table conditions into the <code>ON</code> clause instead.</p>
+    
+
+      <div class="ad-slot-wrapper" data-ad-slot="inContent" style="margin:1.5rem 0" aria-label="Advertisement"></div>
+
+      <h2>Frequently Asked Questions</h2>
+      <ul>
+        <li><strong>What is the difference between WHERE and HAVING in SQL?</strong> WHERE filters individual rows before grouping; HAVING filters aggregated groups after GROUP BY.</li>
+      </ul>
+
+      <div class="tool-cta-box" style="margin-top:1.75rem">
+        <div>
+          <strong style="display:block">Ready to run the numbers yourself?</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted)">Use the free Live SQLite Sandbox right in your browser — no sign-up required.</span>
+        </div>
+        <a href="../tools/sql-lab.html" class="btn btn-primary">Launch Live SQLite Sandbox →</a>
+      </div>
+    </article>
+
+    <div class="support-banner" style="margin-top:1.5rem">
+      <div>
+        <strong>Found this guide useful?</strong>
+        <span>Help keep <span data-site-name>Syntraxel</span> 100% free and ad-light forever.</span>
+      </div>
+      <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <span>☕</span><span data-support-label>Buy me a coffee</span>
+      </a>
+    </div>
+
+    <section style="margin-top:2rem">
+      <h2 style="font-size:1.2rem;margin-bottom:0.85rem">Related Articles</h2>
+      <div class="hub-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <a class="hub-card" href="cidr-subnetting-complete-guide.html">
+          <div class="hub-card-top"><span class="hub-tag">CS &amp; Linux</span><span class="hub-meta">5 min read</span></div>
+          <h3>IPv4 CIDR Subnetting Guide: Masks, Usable Hosts &amp; Cloud VPCs</h3>
+          <p>Demystify /24, /26, /16, and /30 CIDR blocks with a fast mental-math cheat table for AWS VPC design, networking exams, and DevOps interviews.</p>
+        </a>
+        <a class="hub-card" href="linux-chmod-permissions-guide.html">
+          <div class="hub-card-top"><span class="hub-tag">CS &amp; Linux</span><span class="hub-meta">4 min read</span></div>
+          <h3>Linux chmod Explained: 755 vs 644 vs 600 Permissions Made Simple</h3>
+          <p>Understand Unix rwx permission bits, octal numbers, and safe production permissions for SSH keys, scripts, and web servers.</p>
+        </a>
+        <a class="hub-card" href="how-emi-is-calculated.html">
+          <div class="hub-card-top"><span class="hub-tag">Finance</span><span class="hub-meta">4 min read</span></div>
+          <h3>How EMI Is Calculated: Formula, Example &amp; Tips to Save Interest</h3>
+          <p>Learn the exact EMI formula used by banks for home, car, and education loans, see a step-by-step worked example, and discover 3 proven ways to cut total interest.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.5rem" aria-label="Advertisement"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+</body>
+</html>

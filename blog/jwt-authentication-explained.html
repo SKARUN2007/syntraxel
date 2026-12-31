@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JWT Authentication Explained Simply (Header, Payload, Signature &amp; Security) — Syntraxel Blog</title>
+  <meta name="description" content="Learn how JSON Web Tokens work under the hood, when to use HS256 vs RS256, and the top 5 security mistakes developers make with JWTs." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/blog/jwt-authentication-explained.html" />
+  <meta property="og:title" content="JWT Authentication Explained Simply (Header, Payload, Signature &amp; Security)" />
+  <meta property="og:description" content="Learn how JSON Web Tokens work under the hood, when to use HS256 vs RS256, and the top 5 security mistakes developers make with JWTs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://syntraxel.vercel.app/blog/jwt-authentication-explained.html" />
+  <meta property="og:image" content="https://syntraxel.vercel.app/syntraxel-cover-1200x400.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"JWT Authentication Explained Simply (Header, Payload, Signature & Security)","description":"Learn how JSON Web Tokens work under the hood, when to use HS256 vs RS256, and the top 5 security mistakes developers make with JWTs.","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Syntraxel"},"publisher":{"@type":"Organization","name":"Syntraxel"},"mainEntityOfPage":"https://syntraxel.vercel.app/blog/jwt-authentication-explained.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a JWT encrypted?","acceptedAnswer":{"@type":"Answer","text":"Standard JWS (signed JWTs) are signed, not encrypted. Anyone holding the token can read the Base64URL payload, though they cannot forge a valid signature."}}]}]</script>
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html" class="active">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span>
+          <span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="article-wrap">
+    <div style="margin-bottom:1rem"><a href="index.html" class="btn btn-sm">← Back to Blog</a></div>
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.25rem" aria-label="Advertisement"></div>
+
+    <article class="article-card">
+      <div class="hub-card-top">
+        <span class="hub-tag">Developer</span>
+        <span class="hub-meta">5 min read · Updated 2026-12-31</span>
+      </div>
+      <h1>JWT Authentication Explained Simply (Header, Payload, Signature &amp; Security)</h1>
+      <p style="color:var(--text-muted);font-size:1.05rem">Learn how JSON Web Tokens work under the hood, when to use HS256 vs RS256, and the top 5 security mistakes developers make with JWTs.</p>
+
+      <div class="tool-cta-box">
+        <div>
+          <strong style="display:block;font-size:0.98rem">Try it live: JWT Decoder &amp; Inspector</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted)">Decode JWT headers, inspect claims, and check expiration timestamps locally.</span>
+        </div>
+        <a href="../tools/jwt.html" class="btn btn-primary btn-sm">Open Free Tool →</a>
+      </div>
+
+      
+      <p>A <strong>JSON Web Token (JWT)</strong> is a compact, self-contained string used to securely transmit claims between a browser or mobile app and a backend API without hitting a session database on every request.</p>
+      <h2>Anatomy of a JWT</h2>
+      <pre>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NSIsInJvbGUiOiJhZG1pbiJ9.signature</pre>
+      <ul>
+        <li><strong>Header:</strong> Declares the token type (<code>JWT</code>) and signing algorithm (<code>HS256</code> symmetric HMAC or <code>RS256</code> asymmetric RSA).</li>
+        <li><strong>Payload:</strong> JSON claims like <code>sub</code> (user ID), <code>iat</code> (issued at), and <code>exp</code> (expiry Unix timestamp).</li>
+        <li><strong>Signature:</strong> Cryptographic proof that neither the header nor payload was altered in transit.</li>
+      </ul>
+      <h2>Top 5 JWT Security Rules</h2>
+      <ol>
+        <li><strong>Never store secrets in the payload:</strong> Base64URL is encoding, not encryption — anyone can decode it.</li>
+        <li><strong>Store tokens in <code>HttpOnly; Secure; SameSite=Lax</code> cookies</strong> instead of <code>localStorage</code> to defend against XSS token theft.</li>
+        <li><strong>Keep access tokens short-lived (15 min)</strong> and pair them with rotating refresh tokens.</li>
+        <li><strong>Always whitelist algorithms server-side</strong> to block the classic <code>"alg": "none"</code> bypass attack.</li>
+        <li><strong>Validate <code>iss</code>, <code>aud</code>, and <code>exp</code> claims</strong> on every protected API endpoint.</li>
+      </ol>
+    
+
+      <div class="ad-slot-wrapper" data-ad-slot="inContent" style="margin:1.5rem 0" aria-label="Advertisement"></div>
+
+      <h2>Frequently Asked Questions</h2>
+      <ul>
+        <li><strong>Is a JWT encrypted?</strong> Standard JWS (signed JWTs) are signed, not encrypted. Anyone holding the token can read the Base64URL payload, though they cannot forge a valid signature.</li>
+      </ul>
+
+      <div class="tool-cta-box" style="margin-top:1.75rem">
+        <div>
+          <strong style="display:block">Ready to run the numbers yourself?</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted)">Use the free JWT Decoder &amp; Inspector right in your browser — no sign-up required.</span>
+        </div>
+        <a href="../tools/jwt.html" class="btn btn-primary">Launch JWT Decoder &amp; Inspector →</a>
+      </div>
+    </article>
+
+    <div class="support-banner" style="margin-top:1.5rem">
+      <div>
+        <strong>Found this guide useful?</strong>
+        <span>Help keep <span data-site-name>Syntraxel</span> 100% free and ad-light forever.</span>
+      </div>
+      <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <span>☕</span><span data-support-label>Buy me a coffee</span>
+      </a>
+    </div>
+
+    <section style="margin-top:2rem">
+      <h2 style="font-size:1.2rem;margin-bottom:0.85rem">Related Articles</h2>
+      <div class="hub-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <a class="hub-card" href="regex-patterns-cheat-guide.html">
+          <div class="hub-card-top"><span class="hub-tag">Developer</span><span class="hub-meta">5 min read</span></div>
+          <h3>20 Essential Regex Patterns Every Developer Should Bookmark</h3>
+          <p>Copy-paste battle-tested regular expressions for emails, URLs, ISO dates, strong passwords, IPv4 addresses, and log parsing — plus ReDoS safety tips.</p>
+        </a>
+        <a class="hub-card" href="compress-images-for-web-seo.html">
+          <div class="hub-card-top"><span class="hub-tag">Developer</span><span class="hub-meta">4 min read</span></div>
+          <h3>How Image Compression Boosts Core Web Vitals, SEO &amp; AdSense Earnings</h3>
+          <p>Learn why unoptimized PNGs destroy Lighthouse LCP scores, when to choose WebP vs JPEG vs PNG, and how to shrink images 80% without visible quality loss.</p>
+        </a>
+        <a class="hub-card" href="how-emi-is-calculated.html">
+          <div class="hub-card-top"><span class="hub-tag">Finance</span><span class="hub-meta">4 min read</span></div>
+          <h3>How EMI Is Calculated: Formula, Example &amp; Tips to Save Interest</h3>
+          <p>Learn the exact EMI formula used by banks for home, car, and education loans, see a step-by-step worked example, and discover 3 proven ways to cut total interest.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.5rem" aria-label="Advertisement"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPv4 CIDR Subnetting Guide: Masks, Usable Hosts &amp; Cloud VPCs — Syntraxel Blog</title>
+  <meta name="description" content="Demystify /24, /26, /16, and /30 CIDR blocks with a fast mental-math cheat table for AWS VPC design, networking exams, and DevOps interviews." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/blog/cidr-subnetting-complete-guide.html" />
+  <meta property="og:title" content="IPv4 CIDR Subnetting Guide: Masks, Usable Hosts &amp; Cloud VPCs" />
+  <meta property="og:description" content="Demystify /24, /26, /16, and /30 CIDR blocks with a fast mental-math cheat table for AWS VPC design, networking exams, and DevOps interviews." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://syntraxel.vercel.app/blog/cidr-subnetting-complete-guide.html" />
+  <meta property="og:image" content="https://syntraxel.vercel.app/syntraxel-cover-1200x400.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"IPv4 CIDR Subnetting Guide: Masks, Usable Hosts & Cloud VPCs","description":"Demystify /24, /26, /16, and /30 CIDR blocks with a fast mental-math cheat table for AWS VPC design, networking exams, and DevOps interviews.","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Syntraxel"},"publisher":{"@type":"Organization","name":"Syntraxel"},"mainEntityOfPage":"https://syntraxel.vercel.app/blog/cidr-subnetting-complete-guide.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does a /24 subnet have 254 usable hosts instead of 256?","acceptedAnswer":{"@type":"Answer","text":"The first address (.0) is reserved as the Network ID and the last address (.255) is reserved as the Broadcast address."}}]}]</script>
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html" class="active">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span>
+          <span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="article-wrap">
+    <div style="margin-bottom:1rem"><a href="index.html" class="btn btn-sm">← Back to Blog</a></div>
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.25rem" aria-label="Advertisement"></div>
+
+    <article class="article-card">
+      <div class="hub-card-top">
+        <span class="hub-tag">CS &amp; Linux</span>
+        <span class="hub-meta">5 min read · Updated 2026-12-31</span>
+      </div>
+      <h1>IPv4 CIDR Subnetting Guide: Masks, Usable Hosts &amp; Cloud VPCs</h1>
+      <p style="color:var(--text-muted);font-size:1.05rem">Demystify /24, /26, /16, and /30 CIDR blocks with a fast mental-math cheat table for AWS VPC design, networking exams, and DevOps interviews.</p>
+
+      <div class="tool-cta-box">
+        <div>
+          <strong style="display:block;font-size:0.98rem">Try it live: IPv4 / CIDR Subnet Calculator</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted)">Calculate network ID, broadcast address, wildcard mask, and usable host range.</span>
+        </div>
+        <a href="../tools/subnet.html" class="btn btn-primary btn-sm">Open Free Tool →</a>
+      </div>
+
+      
+      <p>Every IPv4 address consists of <strong>32 bits</strong> grouped into four 8-bit octets. In <strong>CIDR notation</strong> (like <code>10.0.1.0/24</code>), the prefix length after the slash specifies how many bits represent the network; the remaining <code>32 − prefix</code> bits identify individual hosts.</p>
+      <h2>Essential CIDR Cheat Table</h2>
+      <table>
+        <thead><tr><th>CIDR</th><th>Subnet Mask</th><th>Total IPs</th><th>Usable Hosts</th><th>Common Use</th></tr></thead>
+        <tbody>
+          <tr><td><code>/16</code></td><td>255.255.0.0</td><td>65,536</td><td>65,534</td><td>AWS / GCP VPC</td></tr>
+          <tr><td><code>/24</code></td><td>255.255.255.0</td><td>256</td><td>254</td><td>Office LAN / Subnet</td></tr>
+          <tr><td><code>/26</code></td><td>255.255.255.192</td><td>64</td><td>62</td><td>Small microservice subnet</td></tr>
+          <tr><td><code>/28</code></td><td>255.255.255.240</td><td>16</td><td>14</td><td>DMZ / NAT subnet</td></tr>
+          <tr><td><code>/30</code></td><td>255.255.255.252</td><td>4</td><td>2</td><td>Point-to-point router link</td></tr>
+        </tbody>
+      </table>
+      <h2>Fast Mental-Math Formula</h2>
+      <p>Total addresses = <code>2^(32 − prefix)</code>. Subtract 2 (one for the network ID, one for the broadcast address) to get usable host IPs. Note: AWS reserves 5 IPs per subnet instead of 2.</p>
+    
+
+      <div class="ad-slot-wrapper" data-ad-slot="inContent" style="margin:1.5rem 0" aria-label="Advertisement"></div>
+
+      <h2>Frequently Asked Questions</h2>
+      <ul>
+        <li><strong>Why does a /24 subnet have 254 usable hosts instead of 256?</strong> The first address (.0) is reserved as the Network ID and the last address (.255) is reserved as the Broadcast address.</li>
+      </ul>
+
+      <div class="tool-cta-box" style="margin-top:1.75rem">
+        <div>
+          <strong style="display:block">Ready to run the numbers yourself?</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted)">Use the free IPv4 / CIDR Subnet Calculator right in your browser — no sign-up required.</span>
+        </div>
+        <a href="../tools/subnet.html" class="btn btn-primary">Launch IPv4 / CIDR Subnet Calculator →</a>
+      </div>
+    </article>
+
+    <div class="support-banner" style="margin-top:1.5rem">
+      <div>
+        <strong>Found this guide useful?</strong>
+        <span>Help keep <span data-site-name>Syntraxel</span> 100% free and ad-light forever.</span>
+      </div>
+      <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <span>☕</span><span data-support-label>Buy me a coffee</span>
+      </a>
+    </div>
+
+    <section style="margin-top:2rem">
+      <h2 style="font-size:1.2rem;margin-bottom:0.85rem">Related Articles</h2>
+      <div class="hub-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <a class="hub-card" href="linux-chmod-permissions-guide.html">
+          <div class="hub-card-top"><span class="hub-tag">CS &amp; Linux</span><span class="hub-meta">4 min read</span></div>
+          <h3>Linux chmod Explained: 755 vs 644 vs 600 Permissions Made Simple</h3>
+          <p>Understand Unix rwx permission bits, octal numbers, and safe production permissions for SSH keys, scripts, and web servers.</p>
+        </a>
+        <a class="hub-card" href="sql-joins-explained-visually.html">
+          <div class="hub-card-top"><span class="hub-tag">CS &amp; Linux</span><span class="hub-meta">5 min read</span></div>
+          <h3>SQL JOINs Explained Visually: INNER, LEFT, RIGHT &amp; FULL OUTER JOIN</h3>
+          <p>Master SQL JOINs for technical interviews and real-world analytics with clear examples, NULL handling rules, and an interactive in-browser SQLite sandbox.</p>
+        </a>
+        <a class="hub-card" href="how-emi-is-calculated.html">
+          <div class="hub-card-top"><span class="hub-tag">Finance</span><span class="hub-meta">4 min read</span></div>
+          <h3>How EMI Is Calculated: Formula, Example &amp; Tips to Save Interest</h3>
+          <p>Learn the exact EMI formula used by banks for home, car, and education loans, see a step-by-step worked example, and discover 3 proven ways to cut total interest.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.5rem" aria-label="Advertisement"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, templates &amp; interview prep.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../shortcuts/index.html">Shortcuts</a>
+        <a href="../glossary/index.html">Glossary</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../resources/index.html">Resources</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+</body>
+</html>

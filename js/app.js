@@ -1333,18 +1333,49 @@ Backup: dev.team+alerts@cloud.io</textarea>
 
       renderGrid();
 
+      const basePfx = location.pathname.includes("/tools/") ? "../" : "";
       guideEl.classList.add("highlights-mode");
       guideEl.innerHTML = `
         <div class="highlights-head">
           <div>
-            <h2>Built for Everyday Engineering</h2>
-            <p>${escapeHtml(siteName)} brings together ${TOOLS.length} essential utilities for developers, DevOps teams, and CS students in one fast workspace.</p>
+            <h2>Explore Learning, Templates &amp; Daily Hubs</h2>
+            <p>Go beyond ${TOOLS.length} tools — read formula-backed guides, copy production templates, prep for interviews, and keep your daily streak alive.</p>
           </div>
           <div class="highlights-stats">
             <span class="stat-chip"><strong>${TOOLS.length}</strong> Tools</span>
-            <span class="stat-chip"><strong>10</strong> Dev Guides</span>
+            <span class="stat-chip"><strong>7</strong> Hubs</span>
             <span class="stat-chip"><strong>0</strong> Sign-Ups</span>
           </div>
+        </div>
+        <div class="hubs-bento">
+          <a class="hub-mini-card" href="${basePfx}blog/index.html">
+            <strong>📝 Blog &amp; Tutorials</strong>
+            <span>12 deep guides on EMI, SIP, ATS resumes, JWT, SQL &amp; CIDR.</span>
+          </a>
+          <a class="hub-mini-card" href="${basePfx}templates/index.html">
+            <strong>📄 Free Templates</strong>
+            <span>Copy-paste Dockerfile, .gitignore, README, cold emails &amp; ATS bullets.</span>
+          </a>
+          <a class="hub-mini-card" href="${basePfx}interview/index.html">
+            <strong>🎯 Interview &amp; Roadmaps</strong>
+            <span>Top CS questions + 5 interactive career roadmaps with progress tracking.</span>
+          </a>
+          <a class="hub-mini-card" href="${basePfx}shortcuts/index.html">
+            <strong>⌨️ Keyboard Shortcuts</strong>
+            <span>VS Code, Chrome, Mac, Win, Excel, Figma &amp; Git shortcuts.</span>
+          </a>
+          <a class="hub-mini-card" href="${basePfx}glossary/index.html">
+            <strong>📚 A–Z Glossary</strong>
+            <span>1-minute explanations of API, CORS, Docker, CAGR, GST &amp; Big-O.</span>
+          </a>
+          <a class="hub-mini-card" href="${basePfx}daily/index.html">
+            <strong>🔥 Daily Challenge</strong>
+            <span>Daily code puzzle, typing sprint, streak tracker &amp; shareable card.</span>
+          </a>
+          <a class="hub-mini-card" href="${basePfx}resources/index.html">
+            <strong>🎁 Free Resources</strong>
+            <span>Best free APIs, open-source icons, student perks &amp; free hosting.</span>
+          </a>
         </div>
         <div class="highlights-grid">
           <div class="highlight-card" style="--hl-color:#10b981;--hl-glow:rgba(16,185,129,0.34);--hl-grad:linear-gradient(135deg,#34d399,#059669)">
