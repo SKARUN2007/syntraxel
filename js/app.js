@@ -1058,6 +1058,9 @@ Backup: dev.team+alerts@cloud.io</textarea>
       saveFavorites(favorites);
       renderSidebar(sidebarSearch ? sidebarSearch.value : "");
       if (currentToolId === "home") {
+        if (appShell) appShell.classList.remove("focus-mode");
+        const relBox = document.getElementById("relatedToolsBox");
+        if (relBox) relBox.style.display = "none";
         renderDashboard();
       } else {
         const favBtn = workspaceEl.querySelector("#activeToolFavBtn");
@@ -1390,6 +1393,9 @@ Backup: dev.team+alerts@cloud.io</textarea>
       renderSidebar(sidebarSearch ? sidebarSearch.value : "");
 
       if (currentToolId === "home") {
+        if (appShell) appShell.classList.remove("focus-mode");
+        const relBox = document.getElementById("relatedToolsBox");
+        if (relBox) relBox.style.display = "none";
         renderDashboard();
         if (pushHash && location.hash && location.hash !== "#home") {
           history.replaceState(null, "", "#home");
@@ -1402,7 +1408,26 @@ Backup: dev.team+alerts@cloud.io</textarea>
       workspaceEl.innerHTML = "";
       tool.render(workspaceEl);
 
-      // Inject Pin (★) and Share Link buttons into the rendered tool header
+      // 1. Enable Drag-and-Drop file loading on every editable textarea in the tool
+      workspaceEl.querySelectorAll("textarea:not([readonly])").forEach((ta) => {
+        ta.addEventListener("dragover", (e) => { e.preventDefault(); ta.classList.add("drop-active"); });
+        ta.addEventListener("dragleave", () => ta.classList.remove("drop-active"));
+        ta.addEventListener("drop", (e) => {
+          e.preventDefault();
+          ta.classList.remove("drop-active");
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            ta.value = String(reader.result || "");
+            ta.dispatchEvent(new Event("input", { bubbles: true }));
+            window.showToast(`Loaded ${file.name}`);
+          };
+          reader.readAsText(file);
+        });
+      });
+
+      // 2. Inject Focus Mode (⛶), Pin (★), and 1-Click Social Share menu into the tool header
       const header = workspaceEl.querySelector(".tool-header");
       if (header) {
         let actionBar = header.querySelector(".toolbar");
@@ -1412,6 +1437,21 @@ Backup: dev.team+alerts@cloud.io</textarea>
           actionBar.style.margin = "0";
           header.appendChild(actionBar);
         }
+
+        const focusBtn = document.createElement("button");
+        focusBtn.type = "button";
+        focusBtn.className = "btn btn-sm";
+        const updateFocusLabel = () => {
+          const on = appShell && appShell.classList.contains("focus-mode");
+          focusBtn.textContent = on ? "✕ Exit Focus" : "⛶ Focus";
+        };
+        updateFocusLabel();
+        focusBtn.addEventListener("click", () => {
+          if (!appShell) return;
+          appShell.classList.toggle("focus-mode");
+          updateFocusLabel();
+        });
+
         const isFav = favorites.has(tool.id);
         const favBtn = document.createElement("button");
         favBtn.id = "activeToolFavBtn";
@@ -1420,18 +1460,82 @@ Backup: dev.team+alerts@cloud.io</textarea>
         favBtn.textContent = isFav ? "★ Pinned" : "☆ Pin";
         favBtn.addEventListener("click", () => toggleFavorite(tool.id));
 
-        const shareBtn = document.createElement("button");
-        shareBtn.type = "button";
-        shareBtn.className = "btn btn-sm";
-        shareBtn.textContent = "🔗 Share";
-        shareBtn.addEventListener("click", () => {
-          const url = `${location.origin}${location.pathname}#${tool.id}`;
-          window.copyText(url, "Direct tool link copied!");
+        const toolUrl = `${location.origin}${location.pathname}#${tool.id}`;
+        const shareText = `Check out ${tool.name} on Syntraxel — free browser tool!`;
+        const shareWrap = document.createElement("div");
+        shareWrap.className = "share-wrap";
+        shareWrap.innerHTML = `
+          <button class="btn btn-sm" type="button" aria-haspopup="true">🔗 Share ▾</button>
+          <div class="share-menu">
+            <button class="share-item" data-sh-copy type="button">📋 Copy Direct Link</button>
+            <a class="share-item" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(shareText + " " + toolUrl)}">💬 Share on WhatsApp</a>
+            <a class="share-item" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(toolUrl)}">𝕏 Share on X</a>
+            <a class="share-item" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(toolUrl)}">in Share on LinkedIn</a>
+          </div>`;
+        const shareToggle = shareWrap.querySelector("button");
+        const shareMenu = shareWrap.querySelector(".share-menu");
+        shareToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          shareMenu.classList.toggle("open");
         });
+        shareWrap.querySelector("[data-sh-copy]").addEventListener("click", () => {
+          window.copyText(toolUrl, "Direct tool link copied!");
+          shareMenu.classList.remove("open");
+        });
+        document.addEventListener("click", () => shareMenu.classList.remove("open"), { once: false });
 
+        actionBar.appendChild(focusBtn);
         actionBar.appendChild(favBtn);
-        actionBar.appendChild(shareBtn);
+        actionBar.appendChild(shareWrap);
       }
+
+      // 3. Inject Quick Prev / Next Tool Navigation Bar at bottom of tool workspace
+      const idx = TOOLS.findIndex((t) => t.id === tool.id);
+      const prevTool = TOOLS[(idx - 1 + TOOLS.length) % TOOLS.length];
+      const nextTool = TOOLS[(idx + 1) % TOOLS.length];
+      const pager = document.createElement("div");
+      pager.className = "tool-pager";
+      pager.innerHTML = `
+        <button class="btn btn-sm" data-nav-id="${prevTool.id}" type="button">← ${escapeHtml(prevTool.name)}</button>
+        <button class="btn btn-sm" data-nav-id="home" type="button">⌂ All ${TOOLS.length} Tools</button>
+        <button class="btn btn-sm" data-nav-id="${nextTool.id}" type="button">${escapeHtml(nextTool.name)} →</button>`;
+      pager.querySelectorAll("[data-nav-id]").forEach((b) => b.addEventListener("click", () => selectTool(b.dataset.navId)));
+      workspaceEl.appendChild(pager);
+
+      // 4. Render Smart "Related Tools" row right below the tool
+      let relBox = document.getElementById("relatedToolsBox");
+      if (!relBox) {
+        relBox = document.createElement("section");
+        relBox.id = "relatedToolsBox";
+        relBox.className = "related-section";
+        workspaceEl.insertAdjacentElement("afterend", relBox);
+      }
+      const siblings = TOOLS.filter((t) => t.category === tool.category && t.id !== tool.id).slice(0, 4);
+      relBox.style.display = siblings.length ? "block" : "none";
+      relBox.innerHTML = `
+        <div class="related-head">
+          <h3>More in ${escapeHtml(tool.category)}</h3>
+          <button class="btn btn-sm" id="relAllBtn" type="button">Browse All →</button>
+        </div>
+        <div class="related-grid">
+          ${siblings
+            .map(
+              (s) => `
+            <button class="related-card" data-rel-id="${s.id}" type="button">
+              ${window.getToolIconHtml(s.id, "tool-nav-icon")}
+              <div style="min-width:0">
+                <strong>${escapeHtml(s.name)}</strong>
+                <span>${escapeHtml(s.desc)}</span>
+              </div>
+            </button>`
+            )
+            .join("")}
+        </div>`;
+      relBox.querySelectorAll("[data-rel-id]").forEach((b) => b.addEventListener("click", () => selectTool(b.dataset.relId)));
+      relBox.querySelector("#relAllBtn")?.addEventListener("click", () => {
+        activeCategory = tool.category;
+        selectTool("home");
+      });
 
       guideEl.classList.remove("highlights-mode");
       guideEl.innerHTML = tool.guide;
@@ -1515,6 +1619,7 @@ Backup: dev.team+alerts@cloud.io</textarea>
         modal.classList.contains("open") ? closeModal() : openModal();
       } else if (e.key === "Escape") {
         if (modal.classList.contains("open")) closeModal();
+        if (appShell && appShell.classList.contains("focus-mode")) appShell.classList.remove("focus-mode");
         toggleShortcuts(false);
       } else if (!typing && e.key === "?") {
         e.preventDefault();
