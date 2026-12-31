@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS Visual Simulators — CPU Scheduling, Page Replacement, Big-O &amp; TCP/TLS | Syntraxel</title>
+  <meta name="description" content="Interactive Computer Science visual simulators for students: CPU Scheduling (FCFS, SJF, Priority, Round Robin Gantt chart), Page Replacement (FIFO, LRU, Optimal), Big-O Complexity Grapher, and TCP/TLS Handshake Animator." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/simulators/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .gantt-wrap { display:flex; align-items:stretch; overflow-x:auto; padding:0.75rem 0 1.65rem; gap:2px; }
+    .gantt-bar { position:relative; min-width:44px; padding:0.65rem 0.5rem; border-radius:10px; color:#fff; font-weight:700; font-family:var(--font-mono); font-size:0.84rem; text-align:center; box-shadow:0 4px 12px rgba(15,23,42,0.12); }
+    .gantt-bar .g-start { position:absolute; left:2px; bottom:-1.35rem; font-size:0.72rem; color:var(--text-muted); font-weight:600; }
+    .gantt-bar .g-end { position:absolute; right:2px; bottom:-1.35rem; font-size:0.72rem; color:var(--text-muted); font-weight:600; }
+    .sim-table { width:100%; border-collapse:collapse; font-size:0.86rem; margin-top:0.75rem; }
+    .sim-table th, .sim-table td { border:1px solid var(--border); padding:0.5rem 0.65rem; text-align:center; }
+    .sim-table th { background:var(--bg-input); font-weight:600; }
+    .sim-table input { width:68px; text-align:center; padding:0.3rem 0.4rem; border:1px solid var(--border); border-radius:8px; background:var(--bg-elevated); color:var(--text); font-family:var(--font-mono); }
+    .pr-grid { display:flex; gap:0.45rem; overflow-x:auto; padding:0.5rem 0; }
+    .pr-col { min-width:48px; border:1px solid var(--border); border-radius:12px; background:var(--bg-input); padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.82rem; }
+    .pr-col.fault { border-color:rgba(239,68,68,0.45); background:rgba(239,68,68,0.06); }
+    .pr-col.hit { border-color:rgba(16,185,129,0.45); background:rgba(16,185,129,0.06); }
+    .pr-cell { padding:0.28rem 0; border-radius:6px; background:var(--bg-elevated); margin-top:0.28rem; font-weight:600; }
+    .seq-stage { display:grid; grid-template-columns:1fr 2fr 1fr; gap:0.75rem; align-items:center; padding:0.75rem 1rem; border-radius:12px; border:1px solid var(--border); background:var(--bg-input); margin-bottom:0.55rem; opacity:0.38; transition:all 0.25s ease; }
+    .seq-stage.active { opacity:1; border-color:var(--accent); background:var(--bg-elevated); box-shadow:var(--shadow-sm); }
+    .seq-stage.done { opacity:0.92; background:var(--bg-elevated); }
+    .seq-arrow { text-align:center; font-family:var(--font-mono); font-size:0.8rem; font-weight:700; color:var(--accent); }
+    .bigo-canvas { width:100%; height:320px; background:var(--bg-input); border:1px solid var(--border); border-radius:14px; display:block; }
+  </style>
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../simulators/index.html" class="active">Simulators</a>
+        <a href="../compare/index.html">Compare</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../projects/index.html">Projects</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span><span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-shell">
+    <section class="hub-hero">
+      <h1>CS Visual Simulators Hub</h1>
+      <p>Interactive exam-ready Computer Science simulators — run OS CPU Scheduling Gantt charts, Page Replacement fault tables, Big-O complexity curves, and TCP/TLS packet handshakes live in your browser.</p>
+      <div class="category-bar" style="margin:1.2rem 0 0" id="simTabs">
+        <button type="button" class="cat-pill active" data-sim="cpu">1. CPU Scheduling</button>
+        <button type="button" class="cat-pill" data-sim="page">2. Page Replacement</button>
+        <button type="button" class="cat-pill" data-sim="bigo">3. Big-O Grapher</button>
+        <button type="button" class="cat-pill" data-sim="tcp">4. TCP &amp; TLS Handshake</button>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+
+    <!-- SIM 1: CPU SCHEDULING -->
+    <section id="sim-cpu" class="hub-card" style="gap:1rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem">
+        <div>
+          <h2 style="font-size:1.22rem">OS CPU Scheduling Simulator (Gantt Chart + Metrics)</h2>
+          <p>Edit arrival, burst, and priority values below — calculates exact Completion, Turnaround, and Waiting times.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+          <select id="cpuAlgo" class="select" aria-label="Scheduling Algorithm">
+            <option value="FCFS">FCFS (First Come First Served)</option>
+            <option value="SJF">SJF (Shortest Job First)</option>
+            <option value="PRIORITY">Priority (Lower # = Higher Priority)</option>
+            <option value="RR">Round Robin (RR)</option>
+          </select>
+          <label id="rrWrap" style="display:none;font-size:0.83rem;font-weight:600">Quantum: <input id="cpuQuantum" type="number" min="1" max="20" value="2" class="input" style="width:68px;display:inline-block;padding:0.35rem 0.5rem" /></label>
+          <button id="addProcBtn" type="button" class="btn btn-sm">+ Add Process</button>
+          <button id="runCpuBtn" type="button" class="btn btn-primary btn-sm">Run Simulation</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="sim-table" id="cpuInputTable">
+          <thead><tr><th>Process</th><th>Arrival Time</th><th>Burst Time</th><th>Priority</th><th>Action</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div>
+        <strong style="font-size:0.9rem">Live Gantt Chart</strong>
+        <div id="cpuGantt" class="gantt-wrap"></div>
+      </div>
+
+      <div id="cpuMetricsBar" class="status-bar" style="margin-top:0"></div>
+      <div style="overflow-x:auto">
+        <table class="sim-table" id="cpuResultTable">
+          <thead><tr><th>PID</th><th>Arrival (AT)</th><th>Burst (BT)</th><th>Completion (CT)</th><th>Turnaround (CT−AT)</th><th>Waiting (TAT−BT)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SIM 2: PAGE REPLACEMENT -->
+    <section id="sim-page" class="hub-card" style="display:none;gap:1rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem">
+        <div>
+          <h2 style="font-size:1.22rem">Memory Page Replacement Simulator (FIFO, LRU, Optimal)</h2>
+          <p>Enter a space-separated page reference string and frame count to visualize every Page Hit and Page Fault step-by-step.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+          <select id="prAlgo" class="select">
+            <option value="FIFO">FIFO (First-In First-Out)</option>
+            <option value="LRU">LRU (Least Recently Used)</option>
+            <option value="OPT">Optimal (Belady's)</option>
+          </select>
+          <label style="font-size:0.83rem;font-weight:600">Frames: <input id="prFrames" type="number" min="2" max="6" value="3" class="input" style="width:64px;display:inline-block;padding:0.35rem 0.5rem" /></label>
+          <button id="runPrBtn" type="button" class="btn btn-primary btn-sm">Simulate</button>
+        </div>
+      </div>
+      <div>
+        <div class="field-label"><span>Page Reference String (space or comma separated)</span></div>
+        <input id="prRef" class="input" value="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2" />
+      </div>
+      <div id="prMetrics" class="status-bar" style="margin-top:0"></div>
+      <div id="prVisual" class="pr-grid"></div>
+    </section>
+
+    <!-- SIM 3: BIG-O COMPLEXITY GRAPHER -->
+    <section id="sim-bigo" class="hub-card" style="display:none;gap:1rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem">
+        <div>
+          <h2 style="font-size:1.22rem">Big-O Time Complexity Live Grapher</h2>
+          <p>Drag the input size slider <code>n</code> to compare how fast <code>O(1)</code>, <code>O(log n)</code>, <code>O(n)</code>, <code>O(n log n)</code>, <code>O(n²)</code>, and <code>O(2ⁿ)</code> grow.</p>
+        </div>
+        <label style="font-size:0.9rem;font-weight:700">Input Size n = <span id="bigoNLabel">20</span>
+          <input id="bigoSlider" type="range" min="4" max="30" value="20" style="vertical-align:middle;margin-left:0.5rem;accent-color:var(--accent)" />
+        </label>
+      </div>
+      <canvas id="bigoCanvas" class="bigo-canvas" width="900" height="320"></canvas>
+      <div id="bigoLegend" class="hub-grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0.65rem"></div>
+    </section>
+
+    <!-- SIM 4: TCP & TLS HANDSHAKE -->
+    <section id="sim-tcp" class="hub-card" style="display:none;gap:1rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem">
+        <div>
+          <h2 style="font-size:1.22rem">TCP 3-Way Handshake &amp; HTTPS TLS 1.3 Visualizer</h2>
+          <p>Step through how a browser establishes a reliable TCP connection and negotiates TLS 1.3 encryption before sending HTTP data.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button id="tcpPrevBtn" type="button" class="btn btn-sm">← Prev Step</button>
+          <button id="tcpNextBtn" type="button" class="btn btn-primary btn-sm">Next Step →</button>
+          <button id="tcpPlayBtn" type="button" class="btn btn-sm">▶ Auto-Play</button>
+        </div>
+      </div>
+      <div id="tcpStages"></div>
+      <div id="tcpDetail" class="status-bar" style="margin-top:0"></div>
+    </section>
+
+    <div class="support-banner" style="margin-top:1.75rem">
+      <div>
+        <strong>Helpful for OS, DSA, or Networks exams?</strong>
+        <span>Share this page with your classmates and support <span data-site-name>Syntraxel</span>.</span>
+      </div>
+      <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <span>☕</span><span data-support-label>Buy me a coffee</span>
+      </a>
+    </div>
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.5rem" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free tools, CS simulators, comparisons &amp; learning hubs.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../simulators/index.html">Simulators</a>
+        <a href="../compare/index.html">Compare</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+  <script>
+    (function () {
+      // Tab switching
+      document.querySelectorAll("#simTabs .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#simTabs .cat-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          ["cpu", "page", "bigo", "tcp"].forEach((k) => {
+            document.getElementById("sim-" + k).style.display = k === b.dataset.sim ? "flex" : "none";
+          });
+          if (b.dataset.sim === "bigo") drawBigO();
+        });
+      });
+
+      // ===== 1. CPU SCHEDULING =====
+      const COLORS = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#14b8a6"];
+      let procs = [
+        { pid: "P1", at: 0, bt: 5, pr: 2 },
+        { pid: "P2", at: 1, bt: 3, pr: 1 },
+        { pid: "P3", at: 2, bt: 8, pr: 4 },
+        { pid: "P4", at: 3, bt: 6, pr: 3 }
+      ];
+
+      const cpuAlgo = document.getElementById("cpuAlgo");
+      const rrWrap = document.getElementById("rrWrap");
+      cpuAlgo.addEventListener("change", () => {
+        rrWrap.style.display = cpuAlgo.value === "RR" ? "inline-flex" : "none";
+        runCPU();
+      });
+
+      function renderProcInputs() {
+        const tb = document.querySelector("#cpuInputTable tbody");
+        tb.innerHTML = procs.map((p, i) => `
+          <tr>
+            <td><strong>${p.pid}</strong></td>
+            <td><input type="number" min="0" value="${p.at}" data-f="at" data-i="${i}" /></td>
+            <td><input type="number" min="1" value="${p.bt}" data-f="bt" data-i="${i}" /></td>
+            <td><input type="number" min="1" value="${p.pr}" data-f="pr" data-i="${i}" /></td>
+            <td><button type="button" class="btn btn-sm" data-del="${i}">✕</button></td>
+          </tr>`).join("");
+        tb.querySelectorAll("input").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            const idx = Number(inp.dataset.i);
+            procs[idx][inp.dataset.f] = Math.max(inp.dataset.f === "bt" ? 1 : 0, Number(inp.value) || 0);
+            runCPU();
+          });
+        });
+        tb.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (procs.length <= 1) return;
+            procs.splice(Number(btn.dataset.del), 1);
+            renderProcInputs();
+            runCPU();
+          });
+        });
+      }
+
+      document.getElementById("addProcBtn").addEventListener("click", () => {
+        procs.push({ pid: "P" + (procs.length + 1), at: procs.length, bt: 4, pr: 2 });
+        renderProcInputs();
+        runCPU();
+      });
+
+      function runCPU() {
+        const algo = cpuAlgo.value;
+        const q = Math.max(1, Number(document.getElementById("cpuQuantum").value) || 2);
+        const list = procs.map((p, i) => ({ ...p, idx: i, rem: p.bt, ct: 0, done: false }));
+        const gantt = [];
+        let t = 0;
+
+        if (algo === "RR") {
+          const queue = [];
+          const pushed = new Set();
+          const sorted = [...list].sort((a, b) => a.at - b.at);
+          while (list.some((p) => !p.done)) {
+            sorted.forEach((p) => { if (p.at <= t && !pushed.has(p.pid)) { queue.push(p); pushed.add(p.pid); } });
+            if (!queue.length) {
+              const next = sorted.find((p) => !p.done);
+              gantt.push({ pid: "IDLE", start: t, end: next.at, color: "#94a3b8" });
+              t = next.at;
+              continue;
+            }
+            const cur = queue.shift();
+            const run = Math.min(q, cur.rem);
+            gantt.push({ pid: cur.pid, start: t, end: t + run, color: COLORS[cur.idx % COLORS.length] });
+            t += run;
+            cur.rem -= run;
+            sorted.forEach((p) => { if (p.at <= t && !pushed.has(p.pid)) { queue.push(p); pushed.add(p.pid); } });
+            if (cur.rem > 0) queue.push(cur);
+            else { cur.done = true; cur.ct = t; }
+          }
+        } else {
+          while (list.some((p) => !p.done)) {
+            const avail = list.filter((p) => !p.done && p.at <= t);
+            if (!avail.length) {
+              const nextAt = Math.min(...list.filter((p) => !p.done).map((p) => p.at));
+              gantt.push({ pid: "IDLE", start: t, end: nextAt, color: "#94a3b8" });
+              t = nextAt;
+              continue;
+            }
+            if (algo === "FCFS") avail.sort((a, b) => a.at - b.at || a.idx - b.idx);
+            else if (algo === "SJF") avail.sort((a, b) => a.bt - b.bt || a.at - b.at);
+            else avail.sort((a, b) => a.pr - b.pr || a.at - b.at);
+            const cur = avail[0];
+            gantt.push({ pid: cur.pid, start: t, end: t + cur.bt, color: COLORS[cur.idx % COLORS.length] });
+            t += cur.bt;
+            cur.ct = t;
+            cur.done = true;
+          }
+        }
+
+        document.getElementById("cpuGantt").innerHTML = gantt.map((g, i) => `
+          <div class="gantt-bar" style="flex:${Math.max(1, g.end - g.start)};background:${g.color}">
+            ${g.pid}
+            <span class="g-start">${g.start}</span>
+            ${i === gantt.length - 1 ? `<span class="g-end">${g.end}</span>` : ""}
+          </div>`).join("");
+
+        let totTat = 0, totWt = 0;
+        document.querySelector("#cpuResultTable tbody").innerHTML = list.map((p) => {
+          const tat = p.ct - p.at;
+          const wt = tat - p.bt;
+          totTat += tat; totWt += wt;
+          return `<tr><td><strong>${p.pid}</strong></td><td>${p.at}</td><td>${p.bt}</td><td>${p.ct}</td><td>${tat}</td><td>${wt}</td></tr>`;
+        }).join("");
+
+        document.getElementById("cpuMetricsBar").innerHTML = `
+          <span><strong>Algorithm:</strong> ${algo}${algo === "RR" ? ` (Q=${q})` : ""}</span>
+          <span><strong>Avg Waiting Time:</strong> ${(totWt / list.length).toFixed(2)} ms · <strong>Avg Turnaround Time:</strong> ${(totTat / list.length).toFixed(2)} ms</span>`;
+      }
+      document.getElementById("runCpuBtn").addEventListener("click", runCPU);
+      renderProcInputs();
+      runCPU();
+
+      // ===== 2. PAGE REPLACEMENT =====
+      function runPR() {
+        const algo = document.getElementById("prAlgo").value;
+        const cap = Math.max(2, Math.min(6, Number(document.getElementById("prFrames").value) || 3));
+        const refs = document.getElementById("prRef").value.trim().split(/[\s,]+/).filter(Boolean);
+        let frames = [];
+        let fifoPtr = 0;
+        let faults = 0, hits = 0;
+        const cols = [];
+
+        refs.forEach((page, step) => {
+          const hit = frames.includes(page);
+          if (hit) {
+            hits++;
+          } else {
+            faults++;
+            if (frames.length < cap) {
+              frames.push(page);
+            } else if (algo === "FIFO") {
+              frames[fifoPtr] = page;
+              fifoPtr = (fifoPtr + 1) % cap;
+            } else if (algo === "LRU") {
+              let lruIdx = 0, oldest = Infinity;
+              frames.forEach((f, fi) => {
+                const last = refs.slice(0, step).lastIndexOf(f);
+                if (last < oldest) { oldest = last; lruIdx = fi; }
+              });
+              frames[lruIdx] = page;
+            } else {
+              let optIdx = 0, farthest = -1;
+              frames.forEach((f, fi) => {
+                const next = refs.slice(step + 1).indexOf(f);
+                const dist = next === -1 ? Infinity : next;
+                if (dist > farthest) { farthest = dist; optIdx = fi; }
+              });
+              frames[optIdx] = page;
+            }
+          }
+          cols.push({ page, hit, snap: [...frames] });
+        });
+
+        const ratio = refs.length ? ((hits / refs.length) * 100).toFixed(1) : "0.0";
+        document.getElementById("prMetrics").innerHTML = `
+          <span><strong>Algorithm:</strong> ${algo} (${cap} frames)</span>
+          <span><strong class="status-err">Page Faults: ${faults}</strong> · <strong class="status-ok">Hits: ${hits}</strong> · <strong>Hit Ratio: ${ratio}%</strong></span>`;
+
+        document.getElementById("prVisual").innerHTML = cols.map((c) => `
+          <div class="pr-col ${c.hit ? "hit" : "fault"}">
+            <div style="font-weight:800;margin-bottom:0.25rem">${c.page}</div>
+            ${Array.from({ length: cap }, (_, i) => `<div class="pr-cell">${c.snap[i] !== undefined ? c.snap[i] : "–"}</div>`).join("")}
+            <div style="margin-top:0.35rem;font-size:0.7rem;font-weight:700;color:${c.hit ? "var(--success)" : "var(--danger)"}">${c.hit ? "HIT" : "FAULT"}</div>
+          </div>`).join("");
+      }
+      document.getElementById("runPrBtn").addEventListener("click", runPR);
+      document.getElementById("prAlgo").addEventListener("change", runPR);
+      runPR();
+
+      // ===== 3. BIG-O GRAPHER =====
+      const BIGO = [
+        { name: "O(1)", label: "Constant", color: "#10b981", fn: () => 1 },
+        { name: "O(log n)", label: "Logarithmic", color: "#0ea5e9", fn: (n) => Math.log2(Math.max(1, n)) },
+        { name: "O(n)", label: "Linear", color: "#4f46e5", fn: (n) => n },
+        { name: "O(n log n)", label: "Linearithmic", color: "#8b5cf6", fn: (n) => n * Math.log2(Math.max(1, n)) },
+        { name: "O(n²)", label: "Quadratic", color: "#f59e0b", fn: (n) => n * n },
+        { name: "O(2ⁿ)", label: "Exponential", color: "#ef4444", fn: (n) => Math.pow(2, Math.min(n, 16)) }
+      ];
+
+      function drawBigO() {
+        const nMax = Number(document.getElementById("bigoSlider").value) || 20;
+        document.getElementById("bigoNLabel").textContent = nMax;
+        const canvas = document.getElementById("bigoCanvas");
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height, pad = 42;
+        ctx.clearRect(0, 0, W, H);
+
+        const yMax = Math.max(100, nMax * nMax * 0.85);
+        // Axes
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(pad, 18); ctx.lineTo(pad, H - pad); ctx.lineTo(W - 20, H - pad);
+        ctx.stroke();
+
+        BIGO.forEach((curve) => {
+          ctx.strokeStyle = curve.color;
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          for (let i = 1; i <= 60; i++) {
+            const xVal = (i / 60) * nMax;
+            const yVal = Math.min(yMax, curve.fn(xVal));
+            const px = pad + (xVal / nMax) * (W - pad - 24);
+            const py = (H - pad) - (yVal / yMax) * (H - pad - 26);
+            if (i === 1) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        });
+
+        document.getElementById("bigoLegend").innerHTML = BIGO.map((c) => {
+          const ops = c.name === "O(2ⁿ)" ? Math.pow(2, nMax).toLocaleString() : Math.round(c.fn(nMax)).toLocaleString();
+          return `<div class="shortcut-row" style="flex-direction:column;align-items:flex-start;gap:0.2rem">
+            <span style="display:inline-flex;align-items:center;gap:0.4rem;font-weight:700"><span style="width:10px;height:10px;border-radius:999px;background:${c.color}"></span>${c.name}</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">${c.label} · ~${ops} ops</span>
+          </div>`;
+        }).join("");
+      }
+      document.getElementById("bigoSlider").addEventListener("input", drawBigO);
+      drawBigO();
+
+      // ===== 4. TCP & TLS HANDSHAKE =====
+      const STEPS = [
+        { dir: "→", label: "1. TCP SYN (seq=100)", detail: "Client initiates TCP 3-way handshake by sending a SYN packet with a random Initial Sequence Number." },
+        { dir: "←", label: "2. TCP SYN-ACK (seq=300, ack=101)", detail: "Server acknowledges Client's SYN and sends its own SYN sequence number." },
+        { dir: "→", label: "3. TCP ACK (ack=301)", detail: "Client acknowledges Server's SYN. Reliable TCP connection is now ESTABLISHED!" },
+        { dir: "→", label: "4. TLS 1.3 ClientHello + KeyShare", detail: "Client sends supported cipher suites (AES-256-GCM / ChaCha20) and an ephemeral X25519 public key." },
+        { dir: "←", label: "5. TLS ServerHello + Certificate + Finished", detail: "Server picks cipher suite, sends its signed X.509 SSL certificate, and derives symmetric session keys." },
+        { dir: "→", label: "6. TLS Finished + Encrypted HTTP/2 GET /", detail: "Client verifies certificate, completes TLS 1.3 in 1 RTT, and sends the encrypted HTTP request!" }
+      ];
+      let tcpStep = 0, tcpTimer = null;
+      function renderTCP() {
+        document.getElementById("tcpStages").innerHTML = STEPS.map((s, i) => `
+          <div class="seq-stage ${i === tcpStep ? "active" : i < tcpStep ? "done" : ""}">
+            <strong style="font-size:0.86rem">💻 Browser Client</strong>
+            <div class="seq-arrow">${s.dir === "→" ? `${s.label} ──────▶` : `◀────── ${s.label}`}</div>
+            <strong style="font-size:0.86rem;text-align:right">🌐 HTTPS Server</strong>
+          </div>`).join("");
+        document.getElementById("tcpDetail").innerHTML = `<span><strong>Step ${tcpStep + 1} of ${STEPS.length}:</strong> ${STEPS[tcpStep].detail}</span>`;
+      }
+      document.getElementById("tcpPrevBtn").addEventListener("click", () => { tcpStep = Math.max(0, tcpStep - 1); renderTCP(); });
+      document.getElementById("tcpNextBtn").addEventListener("click", () => { tcpStep = (tcpStep + 1) % STEPS.length; renderTCP(); });
+      document.getElementById("tcpPlayBtn").addEventListener("click", () => {
+        if (tcpTimer) { clearInterval(tcpTimer); tcpTimer = null; return; }
+        tcpStep = 0; renderTCP();
+        tcpTimer = setInterval(() => {
+          tcpStep++;
+          if (tcpStep >= STEPS.length) { clearInterval(tcpTimer); tcpTimer = null; tcpStep = STEPS.length - 1; }
+          renderTCP();
+        }, 1200);
+      });
+      renderTCP();
+    })();
+  </script>
+</body>
+</html>

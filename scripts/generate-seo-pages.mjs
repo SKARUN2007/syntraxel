@@ -8,6 +8,7 @@ import fs from "fs";
 import path from "path";
 import vm from "vm";
 import { ARTICLES } from "./generate-blog.mjs";
+import { COMPARISONS } from "./generate-compare.mjs";
 
 const ROOT = "/Users/skarunamuthan/GP-3";
 const TOOLS_DIR = path.join(ROOT, "tools");
@@ -287,10 +288,13 @@ for (const tool of tools) {
   fs.writeFileSync(path.join(TOOLS_DIR, `${tool.id}.html`), buildToolPage(tool, tools.length), "utf8");
 }
 
-// Build complete sitemap.xml with all core pages + 7 hubs + 12 blog articles + 150 tool pages
+// Build complete sitemap.xml with all core pages + 10 hubs + 12 blog + 9 compare + 150 tool pages
 const staticUrls = [
   ["/", "1.0"],
   ["/blog/index.html", "0.95"],
+  ["/simulators/index.html", "0.95"],
+  ["/compare/index.html", "0.95"],
+  ["/projects/index.html", "0.95"],
   ["/templates/index.html", "0.95"],
   ["/interview/index.html", "0.95"],
   ["/shortcuts/index.html", "0.9"],
@@ -307,6 +311,7 @@ const staticUrls = [
 const sitemapEntries = [
   ...staticUrls.map(([p, prio]) => `  <url><loc>${BASE_URL}${p}</loc><lastmod>${TODAY}</lastmod><priority>${prio}</priority></url>`),
   ...ARTICLES.map((a) => `  <url><loc>${BASE_URL}/blog/${a.slug}.html</loc><lastmod>${TODAY}</lastmod><priority>0.85</priority></url>`),
+  ...COMPARISONS.map((c) => `  <url><loc>${BASE_URL}/compare/${c.slug}.html</loc><lastmod>${TODAY}</lastmod><priority>0.85</priority></url>`),
   ...tools.map((t) => `  <url><loc>${BASE_URL}/tools/${t.id}.html</loc><lastmod>${TODAY}</lastmod><priority>0.8</priority></url>`)
 ];
 

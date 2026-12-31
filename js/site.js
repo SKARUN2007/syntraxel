@@ -144,7 +144,7 @@
       });
     }
 
-    const isSubdir = /\/(tools|blog|templates|interview|shortcuts|glossary|daily|resources)\//.test(location.pathname);
+    const isSubdir = /\/(tools|blog|templates|interview|shortcuts|glossary|daily|resources|simulators|compare|projects)\//.test(location.pathname);
 
     // Cookie consent banner (AdSense / GDPR friendly)
     if (!localStorage.getItem("syntraxel_cookie_ok")) {

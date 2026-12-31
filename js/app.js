@@ -1343,7 +1343,7 @@ Backup: dev.team+alerts@cloud.io</textarea>
           </div>
           <div class="highlights-stats">
             <span class="stat-chip"><strong>${TOOLS.length}</strong> Tools</span>
-            <span class="stat-chip"><strong>7</strong> Hubs</span>
+            <span class="stat-chip"><strong>10</strong> Hubs</span>
             <span class="stat-chip"><strong>0</strong> Sign-Ups</span>
           </div>
         </div>
@@ -1358,6 +1358,26 @@ Backup: dev.team+alerts@cloud.io</textarea>
             <div class="hub-mini-cta">Read guides <span>→</span></div>
           </a>
 
+          <a class="hub-mini-card hub-wide" href="${basePfx}simulators/index.html" style="--hub-color:#2563eb;--hub-glow:rgba(37,99,235,0.34);--hub-grad:linear-gradient(135deg,#3b82f6,#06b6d4);--hub-tint:rgba(59,130,246,0.045);--hub-badge-bg:rgba(37,99,235,0.1)">
+            <div class="hub-mini-top">
+              <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" fill="rgba(255,255,255,0.18)"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+              <span class="hub-mini-badge">4 Visualizers</span>
+            </div>
+            <strong>CS Visual Simulators</strong>
+            <p>CPU Scheduling Gantt charts, Page Replacement, Big-O Grapher &amp; TCP/TLS Handshake.</p>
+            <div class="hub-mini-cta">Launch simulators <span>→</span></div>
+          </a>
+
+          <a class="hub-mini-card hub-wide" href="${basePfx}compare/index.html" style="--hub-color:#db2777;--hub-glow:rgba(219,39,119,0.32);--hub-grad:linear-gradient(135deg,#ec4899,#8b5cf6);--hub-tint:rgba(236,72,153,0.045);--hub-badge-bg:rgba(219,39,119,0.1)">
+            <div class="hub-mini-top">
+              <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span>
+              <span class="hub-mini-badge">9 Guides</span>
+            </div>
+            <strong>X vs Y Comparisons</strong>
+            <p>REST vs GraphQL, SQL vs NoSQL, Docker vs VMs, SIP vs Lumpsum &amp; Tax Regimes.</p>
+            <div class="hub-mini-cta">Compare now <span>→</span></div>
+          </a>
+
           <a class="hub-mini-card hub-wide" href="${basePfx}templates/index.html" style="--hub-color:#059669;--hub-glow:rgba(16,185,129,0.34);--hub-grad:linear-gradient(135deg,#10b981,#0d9488);--hub-tint:rgba(16,185,129,0.045);--hub-badge-bg:rgba(16,185,129,0.1)">
             <div class="hub-mini-top">
               <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" fill="rgba(255,255,255,0.18)"/><path d="M9 12h6M9 16h4"/></svg></span>
@@ -1368,7 +1388,7 @@ Backup: dev.team+alerts@cloud.io</textarea>
             <div class="hub-mini-cta">Browse templates <span>→</span></div>
           </a>
 
-          <a class="hub-mini-card hub-wide" href="${basePfx}interview/index.html" style="--hub-color:#7c3aed;--hub-glow:rgba(124,58,237,0.34);--hub-grad:linear-gradient(135deg,#8b5cf6,#ec4899);--hub-tint:rgba(139,92,246,0.045);--hub-badge-bg:rgba(124,58,237,0.1)">
+          <a class="hub-mini-card hub-wide" href="${basePfx}interview/index.html" style="--hub-color:#7c3aed;--hub-glow:rgba(124,58,237,0.34);--hub-grad:linear-gradient(135deg,#8b5cf6,#6366f1);--hub-tint:rgba(139,92,246,0.045);--hub-badge-bg:rgba(124,58,237,0.1)">
             <div class="hub-mini-top">
               <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.16)"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
               <span class="hub-mini-badge">28 Q&amp;A · 5 Paths</span>
@@ -1376,6 +1396,16 @@ Backup: dev.team+alerts@cloud.io</textarea>
             <strong>Interview &amp; Roadmaps</strong>
             <p>High-frequency CS questions plus 5 interactive career roadmaps with saved progress.</p>
             <div class="hub-mini-cta">Start prep <span>→</span></div>
+          </a>
+
+          <a class="hub-mini-card hub-wide" href="${basePfx}projects/index.html" style="--hub-color:#ea580c;--hub-glow:rgba(234,88,12,0.32);--hub-grad:linear-gradient(135deg,#f97316,#eab308);--hub-tint:rgba(249,115,22,0.045);--hub-badge-bg:rgba(234,88,12,0.1)">
+            <div class="hub-mini-top">
+              <span class="hub-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" fill="rgba(255,255,255,0.2)"/></svg></span>
+              <span class="hub-mini-badge">50 Ideas</span>
+            </div>
+            <strong>50+ Project Ideas</strong>
+            <p>Portfolio projects across Web, Python, AI/ML, SQL &amp; DevOps with copyable ATS bullets.</p>
+            <div class="hub-mini-cta">Explore ideas <span>→</span></div>
           </a>
 
           <a class="hub-mini-card" href="${basePfx}shortcuts/index.html" style="--hub-color:#0284c7;--hub-glow:rgba(2,132,199,0.32);--hub-grad:linear-gradient(135deg,#0ea5e9,#2563eb);--hub-tint:rgba(14,165,233,0.045);--hub-badge-bg:rgba(2,132,199,0.1)">
@@ -1559,9 +1589,59 @@ Backup: dev.team+alerts@cloud.io</textarea>
         });
         document.addEventListener("click", () => shareMenu.classList.remove("open"), { once: false });
 
+        const embedUrl = `${location.origin}/tools/${tool.id}.html?embed=1`;
+        const embedCode = `<iframe src="${embedUrl}" width="100%" height="620" style="border:1px solid #e2e8f0;border-radius:14px" loading="lazy" title="${tool.name} — Syntraxel"></iframe>\n<p style="font-size:12px;margin:4px 0">Powered by <a href="${toolUrl}" target="_blank" rel="noopener">Syntraxel ${tool.name}</a></p>`;
+
+        const embedBtn = document.createElement("button");
+        embedBtn.type = "button";
+        embedBtn.className = "btn btn-sm";
+        embedBtn.textContent = "</> Embed";
+        embedBtn.title = "Embed this tool on your blog or Notion page";
+        embedBtn.addEventListener("click", () => {
+          let modal = document.getElementById("embedToolModal");
+          if (!modal) {
+            modal = document.createElement("div");
+            modal.id = "embedToolModal";
+            modal.className = "modal-backdrop";
+            modal.innerHTML = `<div class="modal-box" style="padding:1.35rem;max-width:600px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.65rem">
+                <strong id="embedModalTitle">Embed Tool on Your Site or Notion</strong>
+                <button id="closeEmbedModalBtn" class="btn btn-sm" type="button">Esc</button>
+              </div>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 0.75rem">Paste this HTML snippet on any website/blog, or paste the Notion URL into a Notion <code>/embed</code> block:</p>
+              <div class="field-label"><span>HTML &lt;iframe&gt; Snippet</span><button id="copyEmbedHtmlBtn" class="btn btn-primary btn-sm" type="button">Copy HTML</button></div>
+              <textarea id="embedHtmlOut" class="textarea" style="min-height:110px;font-family:var(--font-mono);font-size:0.8rem" readonly></textarea>
+              <div class="field-label" style="margin-top:0.75rem"><span>Direct Notion / Widget URL</span><button id="copyEmbedUrlBtn" class="btn btn-sm" type="button">Copy URL</button></div>
+              <input id="embedUrlOut" class="input" style="font-family:var(--font-mono);font-size:0.82rem" readonly />
+            </div>`;
+            document.body.appendChild(modal);
+            modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+            modal.querySelector("#closeEmbedModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+          }
+          modal.querySelector("#embedModalTitle").textContent = `Embed ${tool.name}`;
+          modal.querySelector("#embedHtmlOut").value = embedCode;
+          modal.querySelector("#embedUrlOut").value = embedUrl;
+          modal.querySelector("#copyEmbedHtmlBtn").onclick = () => window.copyText(embedCode, "Embed HTML copied!");
+          modal.querySelector("#copyEmbedUrlBtn").onclick = () => window.copyText(embedUrl, "Notion embed URL copied!");
+          modal.classList.add("open");
+        });
+
         actionBar.appendChild(focusBtn);
         actionBar.appendChild(favBtn);
+        actionBar.appendChild(embedBtn);
         actionBar.appendChild(shareWrap);
+      }
+
+      // 2b. If loaded in ?embed=1 widget mode, apply clean embed chrome + Powered by Syntraxel backlink
+      if (new URLSearchParams(location.search).get("embed") === "1") {
+        document.body.classList.add("embed-mode");
+        let eFoot = workspaceEl.querySelector(".embed-footer-bar");
+        if (!eFoot) {
+          eFoot = document.createElement("div");
+          eFoot.className = "embed-footer-bar";
+          eFoot.innerHTML = `<span>⚡ Powered by <a href="https://syntraxel.vercel.app/tools/${tool.id}.html" target="_blank" rel="noopener">Syntraxel</a> — Free Browser Tools</span><a href="https://syntraxel.vercel.app/tools/${tool.id}.html" target="_blank" rel="noopener">Open full tool ↗</a>`;
+          workspaceEl.appendChild(eFoot);
+        }
       }
 
       // 3. Inject Quick Prev / Next Tool Navigation Bar at bottom of tool workspace

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50+ Real-World Coding Project Ideas with Tech Stack &amp; ATS Resume Bullets | Syntraxel</title>
+  <meta name="description" content="50+ curated real-world software engineering project ideas for students and job seekers — filter by Beginner, Intermediate, or Advanced across Web, Python, AI/ML, SQL, and DevOps with ready-to-copy ATS resume bullets." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/projects/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../simulators/index.html">Simulators</a>
+        <a href="../compare/index.html">Compare</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../projects/index.html" class="active">Projects</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span><span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-shell">
+    <section class="hub-hero">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">
+        <div>
+          <h1>50+ Real-World Coding Project Ideas</h1>
+          <p>Portfolio-worthy projects that actually impress recruiters — each with a problem statement, recommended stack, 3-step feature checklist, and a 1-click copyable ATS resume bullet.</p>
+        </div>
+        <a href="../tools/resume-builder.html" class="btn btn-primary btn-sm">Open ATS Resume Builder →</a>
+      </div>
+      <div class="hub-controls">
+        <input id="pjSearch" class="input hub-search" type="search" placeholder="Search 50 projects (e.g. SaaS, RAG, Docker, Postgres, React)..." aria-label="Search project ideas" />
+        <div class="category-bar" style="margin:0" id="pjLevel">
+          <button type="button" class="cat-pill active" data-lvl="All">All Levels</button>
+          <button type="button" class="cat-pill" data-lvl="Beginner">Beginner</button>
+          <button type="button" class="cat-pill" data-lvl="Intermediate">Intermediate</button>
+          <button type="button" class="cat-pill" data-lvl="Advanced">Advanced</button>
+        </div>
+      </div>
+      <div class="category-bar" style="margin:0.75rem 0 0" id="pjStack">
+        <button type="button" class="cat-pill active" data-st="All">All Stacks (50)</button>
+        <button type="button" class="cat-pill" data-st="Web">Web (12)</button>
+        <button type="button" class="cat-pill" data-st="Python">Python (10)</button>
+        <button type="button" class="cat-pill" data-st="AI/ML">AI / ML (10)</button>
+        <button type="button" class="cat-pill" data-st="SQL & Data">SQL &amp; Data (9)</button>
+        <button type="button" class="cat-pill" data-st="DevOps">DevOps &amp; Systems (9)</button>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+    <div id="pjCount" style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.85rem;font-weight:600"></div>
+    <section class="hub-grid" id="pjGrid"></section>
+
+    <div class="support-banner" style="margin-top:2rem">
+      <div>
+        <strong>Building your next portfolio project?</strong>
+        <span>Bookmark Syntraxel and support us to keep all 150 tools and hubs free forever.</span>
+      </div>
+      <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <span>☕</span><span data-support-label>Buy me a coffee</span>
+      </a>
+    </div>
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.5rem" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, simulators, comparisons &amp; project ideas.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../simulators/index.html">Simulators</a>
+        <a href="../compare/index.html">Compare</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+  <script>
+    (function () {
+      const PROJECTS = [
+        // WEB (12)
+        { title: "Personal Expense & Budget Tracker PWA", lvl: "Beginner", st: "Web", stack: "HTML, CSS, JS, IndexedDB", desc: "Offline-first daily expense tracker with monthly category charts and CSV export.", checks: ["Add/edit expenses by category", "Monthly donut chart breakdown", "Export CSV & offline PWA support"], bullet: "Built an offline-first Expense Tracker PWA using vanilla JS and IndexedDB with instant CSV export and category analytics." },
+        { title: "Markdown Notes App with Live Preview", lvl: "Beginner", st: "Web", stack: "React, Tailwind, LocalStorage", desc: "Split-pane Markdown editor with tags, instant search, and print-to-PDF.", checks: ["Live Markdown to HTML preview", "Tag filtering & keyboard shortcuts", "Export notes as .md or PDF"], bullet: "Engineered a split-pane Markdown Notes app in React supporting instant full-text search, tag filters, and PDF export." },
+        { title: "Kanban Task Board with Drag & Drop", lvl: "Beginner", st: "Web", stack: "React, TypeScript, dnd-kit", desc: "Trello-style board with customizable columns, due dates, and priority filters.", checks: ["Smooth drag-and-drop cards", "Priority & search filters", "Persistent state & undo"], bullet: "Developed a TypeScript Kanban board with accessible drag-and-drop reordering and sub-10ms client state filtering." },
+        { title: "URL Shortener with Click Analytics", lvl: "Intermediate", st: "Web", stack: "Next.js, PostgreSQL, Redis", desc: "Generate short links with custom slugs, QR codes, and referrer/country analytics.", checks: ["Collision-free base62 shortener", "Redis cache for <15ms redirects", "Click analytics dashboard"], bullet: "Built a full-stack URL shortener using Next.js, PostgreSQL, and Redis caching, cutting redirect latency to under 15ms." },
+        { title: "Real-Time Collaborative Whiteboard", lvl: "Intermediate", st: "Web", stack: "React, HTML5 Canvas, WebSockets", desc: "Multi-user drawing canvas with live cursors, shapes, and room links.", checks: ["Live WebSocket stroke sync", "Multi-user presence cursors", "Export canvas to PNG/SVG"], bullet: "Engineered a real-time collaborative whiteboard over WebSockets supporting 50+ concurrent users and PNG export." },
+        { title: "SaaS Invoice & Client Portal", lvl: "Intermediate", st: "Web", stack: "Next.js, Prisma, Stripe", desc: "Freelancer dashboard to create invoices, track paid/overdue status, and accept payments.", checks: ["PDF invoice generation", "Automated Stripe payment links", "Monthly revenue dashboard"], bullet: "Shipped a multi-tenant SaaS invoicing portal with Next.js, Prisma, and Stripe webhooks automating payment reconciliation." },
+        { title: "Job Application Tracker & Resume Matcher", lvl: "Intermediate", st: "Web", stack: "React, Node.js, PostgreSQL", desc: "Track applied roles, interview stages, and score resume keyword overlap against JDs.", checks: ["Pipeline stages (Applied -> Offer)", "JD keyword match score", "Interview reminder calendar"], bullet: "Created a full-stack Job Tracker that parses job descriptions and highlights missing ATS keywords for applicants." },
+        { title: "Code Snippet Sharing Platform (Gist Clone)", lvl: "Intermediate", st: "Web", stack: "Next.js, Supabase, Shiki", desc: "Share syntax-highlighted code snippets with expiration links and fork support.", checks: ["20+ language syntax highlighting", "Public/unlisted share links", "1-click fork & raw view"], bullet: "Built a syntax-highlighted code sharing platform with Supabase Auth, versioned forks, and edge-cached raw endpoints." },
+        { title: "Realtime Chat App with Channels & Presence", lvl: "Intermediate", st: "Web", stack: "React, Node.js, Socket.IO, Redis", desc: "Slack-like team chat with channels, typing indicators, and read receipts.", checks: ["Channel & DM rooms", "Online presence & typing indicators", "Message search & pagination"], bullet: "Architected a real-time team chat app using Socket.IO and Redis Pub/Sub with cursor-paginated message history." },
+        { title: "Multi-Tenant Feature Flag Service", lvl: "Advanced", st: "Web", stack: "TypeScript, Next.js, Redis, SDK", desc: "Toggle features per user percentage, run A/B tests, and ship a tiny JS client SDK.", checks: ["Percentage rollout hashing", "Audit log of flag changes", "2KB zero-dependency JS SDK"], bullet: "Designed a multi-tenant feature flag platform and 2KB TypeScript SDK enabling deterministic percentage rollouts." },
+        { title: "Browser-Based Video & Screen Recorder Studio", lvl: "Advanced", st: "Web", stack: "React, MediaRecorder API, FFmpeg.wasm", desc: "Record screen + webcam in-browser and trim/export MP4 without uploading to servers.", checks: ["Screen + PiP webcam capture", "Client-side trim via FFmpeg.wasm", "Instant local MP4/WebM export"], bullet: "Built a privacy-first browser screen recorder using MediaRecorder and WebAssembly FFmpeg with zero server video uploads." },
+        { title: "Collaborative Rich-Text Docs Editor (CRDT)", lvl: "Advanced", st: "Web", stack: "TypeScript, Yjs, WebSockets, React", desc: "Conflict-free offline-capable document editor inspired by Google Docs.", checks: ["CRDT conflict-free syncing", "Offline edits merge cleanly", "Live collaborator cursors"], bullet: "Implemented a conflict-free collaborative document editor using Yjs CRDTs and WebSockets supporting offline sync." },
+
+        // PYTHON (10)
+        { title: "Automated Folder & File Organizer CLI", lvl: "Beginner", st: "Python", stack: "Python, pathlib, watchdog", desc: "Watches Downloads folder and auto-sorts PDFs, images, and installers cleanly.", checks: ["Rule-based extension sorting", "Dry-run preview mode", "Undo last sort log"], bullet: "Built a Python CLI file organizer with watchdog monitoring and dry-run safety logs, automating daily workspace cleanup." },
+        { title: "Price Drop & Stock Alert Bot", lvl: "Beginner", st: "Python", stack: "Python, BeautifulSoup, Telegram API", desc: "Tracks product URLs on a schedule and sends instant Telegram/email alerts on price drops.", checks: ["HTML price parser with retries", "SQLite price history log", "Instant Telegram alert webhook"], bullet: "Created an automated Python price tracker backed by SQLite and Telegram webhooks with configurable alert thresholds." },
+        { title: "Bulk PDF Merger, Splitter & Watermarker", lvl: "Beginner", st: "Python", stack: "Python, pypdf, FastAPI", desc: "Web + CLI tool to merge lecture notes, extract pages, and add custom watermarks.", checks: ["Merge/split by page ranges", "Text watermark overlay", "FastAPI upload endpoint"], bullet: "Engineered a Python/FastAPI PDF utility automating batch merging, page extraction, and watermarking." },
+        { title: "RESTful Expense API with JWT & Pytest", lvl: "Intermediate", st: "Python", stack: "FastAPI, SQLAlchemy, PostgreSQL, Pytest", desc: "Production-structured backend API with OAuth2 JWT auth, Alembic migrations, and tests.", checks: ["JWT access + refresh tokens", "OpenAPI Swagger docs", "90%+ Pytest test coverage"], bullet: "Developed a production FastAPI backend with SQLAlchemy, JWT rotation, Alembic migrations, and 92% Pytest coverage." },
+        { title: "Async Web Crawler & Broken Link Auditor", lvl: "Intermediate", st: "Python", stack: "Python, asyncio, aiohttp", desc: "Concurrently crawls any website to detect 404s, slow pages, and missing SEO meta tags.", checks: ["Async concurrency with rate limits", "404 & redirect chain report", "Export HTML/CSV SEO audit"], bullet: "Built an asynchronous Python SEO crawler using aiohttp capable of auditing 500+ pages per minute with rate limiting." },
+        { title: "Automated Daily Weather & News Digest", lvl: "Intermediate", st: "Python", stack: "Python, Open-Meteo, RSS, GitHub Actions", desc: "Zero-cost scheduled Python script emailing a clean morning summary via GitHub Actions.", checks: ["Fetch weather + top RSS items", "HTML email formatter", "Free cron via GitHub Actions"], bullet: "Automated a zero-cost daily news and weather digest pipeline using Python and scheduled GitHub Actions." },
+        { title: "API Rate Limiter Middleware (Token Bucket)", lvl: "Intermediate", st: "Python", stack: "Python, FastAPI, Redis", desc: "Reusable Redis-backed token-bucket & sliding-window rate limiter returning 429 headers.", checks: ["Atomic Redis Lua script", "Standard X-RateLimit headers", "Per-IP & per-API-key quotas"], bullet: "Implemented an atomic Redis Lua token-bucket rate limiter for FastAPI preventing burst abuse with <2ms overhead." },
+        { title: "Distributed Task Queue Worker System", lvl: "Advanced", st: "Python", stack: "Python, Celery / Redis, Docker", desc: "Processes heavy image/PDF jobs asynchronously with retries, dead-letter queues, and monitoring.", checks: ["Exponential backoff retries", "Dead-letter queue inspection", "Live job status webhook"], bullet: "Architected a fault-tolerant Python task queue with Redis, exponential backoff retries, and dead-letter queue recovery." },
+        { title: "Log Anomaly Detector & Alerting Daemon", lvl: "Advanced", st: "Python", stack: "Python, Regex, Pandas, Slack API", desc: "Streams Nginx/app logs in real time to flag 5xx spikes and brute-force IP bursts.", checks: ["Real-time log tailing", "Sliding-window 5xx spike alerts", "Auto-summary Slack report"], bullet: "Built a real-time Python log anomaly detector identifying 5xx error bursts and suspicious IP patterns within 5 seconds." },
+        { title: "Mini In-Memory Key-Value Database (Redis Clone)", lvl: "Advanced", st: "Python", stack: "Python, asyncio, TCP Sockets", desc: "Implements GET/SET/DEL/EXPIRE over raw TCP with TTL eviction and append-only log persistence.", checks: ["Async TCP protocol parser", "Active & lazy TTL key expiry", "AOF crash recovery"], bullet: "Implemented a Redis-compatible in-memory key-value store in Python asyncio supporting TTL expiration and AOF persistence." },
+
+        // AI / ML (10)
+        { title: "Movie / Book Recommendation Engine", lvl: "Beginner", st: "AI/ML", stack: "Python, Pandas, scikit-learn, Streamlit", desc: "Content-based TF-IDF + cosine similarity recommender with an interactive web UI.", checks: ["TF-IDF metadata vectorization", "Top-10 cosine similarity matches", "Clean Streamlit search UI"], bullet: "Built a content-based movie recommendation engine using scikit-learn TF-IDF and cosine similarity over 10k+ titles." },
+        { title: "Spam & Phishing Email Classifier", lvl: "Beginner", st: "AI/ML", stack: "Python, scikit-learn, FastAPI", desc: "Classifies SMS/email text as Safe vs Phishing with confidence scores and top trigger words.", checks: ["Precision/Recall evaluation", "Explainable top risk tokens", "REST prediction endpoint"], bullet: "Trained and deployed a phishing classifier achieving 97.4% F1 score with explainable token weights via FastAPI." },
+        { title: "House Price & Rent Estimator", lvl: "Beginner", st: "AI/ML", stack: "Python, XGBoost, Pandas, Plotly", desc: "Predicts fair rent/price from location, area, and amenities with feature importance plots.", checks: ["Outlier cleaning & encoding", "XGBoost cross-validation", "SHAP feature impact chart"], bullet: "Developed an XGBoost real-estate valuation model with SHAP explainability reducing RMSE by 19% over baseline regression." },
+        { title: "PDF Study Assistant (RAG Q&A Bot)", lvl: "Intermediate", st: "AI/ML", stack: "Python, Gemini API, FAISS, Streamlit", desc: "Upload lecture slides or textbooks and ask questions with exact page citations.", checks: ["Chunking + vector embeddings", "FAISS similarity retrieval", "Cited page-number answers"], bullet: "Engineered a Retrieval-Augmented Generation (RAG) study assistant indexing multi-PDF textbooks with page-level citations." },
+        { title: "Resume vs Job Description Semantic Scorer", lvl: "Intermediate", st: "AI/ML", stack: "Python, Sentence-Transformers, FastAPI", desc: "Computes semantic similarity and suggests concrete missing skills for any role.", checks: ["PDF text extraction", "Embedding cosine similarity", "Actionable skill-gap checklist"], bullet: "Built a semantic resume-to-JD matching service using sentence embeddings to surface missing competencies automatically." },
+        { title: "Customer Churn Prediction Dashboard", lvl: "Intermediate", st: "AI/ML", stack: "Python, LightGBM, SHAP, Streamlit", desc: "Flags high-risk SaaS customers early and explains the top drivers of churn.", checks: ["Class-imbalance handling (SMOTE)", "ROC-AUC & lift curves", "Per-customer SHAP breakdown"], bullet: "Created a LightGBM customer churn prediction pipeline achieving 0.89 ROC-AUC with interactive SHAP risk explanations." },
+        { title: "Real-Time Sign Language / Gesture Recognizer", lvl: "Intermediate", st: "AI/ML", stack: "Python, MediaPipe, OpenCV", desc: "Detects hand landmarks via webcam and translates gestures to live on-screen text.", checks: ["21-point MediaPipe landmarks", "Lightweight MLP classifier", "30 FPS webcam inference"], bullet: "Built a 30 FPS hand-gesture recognition system using MediaPipe landmarks and a lightweight neural classifier." },
+        { title: "AI Code Review & Security PR Bot", lvl: "Advanced", st: "AI/ML", stack: "TypeScript, GitHub Actions, Gemini API", desc: "Automatically reviews pull request diffs for SQL injection, N+1 queries, and edge cases.", checks: ["GitHub PR diff webhook", "Structured severity comments", "Ignore-list & token budget guard"], bullet: "Shipped an automated GitHub PR review bot flagging security flaws and performance regressions directly in pull requests." },
+        { title: "Multi-Agent Research & Report Synthesizer", lvl: "Advanced", st: "AI/ML", stack: "Python, Structured Outputs, Async", desc: "Planner, researcher, and fact-checker agents collaborate to produce cited market briefs.", checks: ["Parallel sub-query execution", "Citation verification pass", "Markdown + JSON export"], bullet: "Architected a multi-agent research workflow with automated citation verification cutting manual analysis time by 70%." },
+        { title: "Audio Lecture Transcriber & Quiz Generator", lvl: "Advanced", st: "AI/ML", stack: "Python, Whisper, LLM API, React", desc: "Converts recorded college lectures into timestamped notes, summaries, and practice MCQs.", checks: ["Whisper speech-to-text", "Timestamped chapter summary", "Auto-generated MCQ flashcards"], bullet: "Built an end-to-end lecture-to-quiz pipeline using Whisper transcription and structured LLM output generation." },
+
+        // SQL & DATA (9)
+        { title: "E-Commerce Sales & Cohort Retention SQL Suite", lvl: "Beginner", st: "SQL & Data", stack: "PostgreSQL, Window Functions", desc: "End-to-end SQL analytics answering RFM segmentation, monthly cohort retention, and AOV.", checks: ["Monthly retention cohort query", "RFM customer tiering with NTILE", "Top products by revenue share"], bullet: "Authored a PostgreSQL analytics suite using CTEs and window functions to compute monthly cohort retention and RFM tiers." },
+        { title: "Personal Finance & Net Worth BI Dashboard", lvl: "Beginner", st: "SQL & Data", stack: "SQLite / DuckDB, Plotly / Looker", desc: "Ingests bank CSV exports into clean star-schema tables with savings-rate KPIs.", checks: ["Automated CSV categorization", "Monthly cashflow waterfall", "Net worth growth trend"], bullet: "Designed a DuckDB star-schema finance warehouse transforming raw bank CSVs into automated cashflow dashboards." },
+        { title: "IPL / Sports Match Analytics Warehouse", lvl: "Beginner", st: "SQL & Data", stack: "PostgreSQL, Python, dbt", desc: "Ball-by-ball dataset modeled for strike rates, death-over economy, and venue win bias.", checks: ["Normalized match/delivery schema", "Window-function player rankings", "Interactive match explorer"], bullet: "Modeled 200k+ ball-by-ball sports events in PostgreSQL with indexed views powering sub-50ms player stats queries." },
+        { title: "End-to-End Modern Data Stack (dbt + DuckDB)", lvl: "Intermediate", st: "SQL & Data", stack: "dbt Core, DuckDB, Python, GitHub Actions", desc: "Automated ELT pipeline with staging/mart models, data-quality tests, and lineage docs.", checks: ["Staging -> Marts dbt models", "Not-null & uniqueness dbt tests", "Auto-deployed dbt docs"], bullet: "Built a zero-cost ELT pipeline with dbt Core and DuckDB enforcing 25+ automated data quality assertions in CI." },
+        { title: "Clickstream Funnel & Drop-Off Analyzer", lvl: "Intermediate", st: "SQL & Data", stack: "PostgreSQL, SQL Window Functions", desc: "Computes sessionization, 4-step signup funnel conversion, and time-to-convert.", checks: ["30-min inactivity sessionization", "Step-by-step funnel conversion", "Device & referrer breakdown"], bullet: "Engineered SQL sessionization and funnel drop-off queries across 1M+ clickstream events using LAG/LEAD window functions." },
+        { title: "SQL Query Performance Benchmark Lab", lvl: "Intermediate", st: "SQL & Data", stack: "PostgreSQL, EXPLAIN ANALYZE, Docker", desc: "Demonstrates B-Tree, GIN, partial, and composite index speedups on 5M synthetic rows.", checks: ["5M-row synthetic dataset", "Before/after EXPLAIN plans", "Query latency comparison report"], bullet: "Benchmarked PostgreSQL composite and partial indexes on 5M rows, reducing p95 query latency from 1.8s to 12ms." },
+        { title: "A/B Test Statistical Significance Calculator", lvl: "Intermediate", st: "SQL & Data", stack: "Python, SciPy, SQL, Streamlit", desc: "Evaluates conversion experiments with z-tests, p-values, confidence intervals, and sample sizing.", checks: ["Two-proportion z-test & power", "Sequential peeking warning", "Exportable experiment readout"], bullet: "Created an A/B testing analytics tool computing statistical power, confidence intervals, and minimum detectable effects." },
+        { title: "Real-Time Streaming Telemetry Dashboard", lvl: "Advanced", st: "SQL & Data", stack: "Kafka / Redpanda, ClickHouse, Grafana", desc: "Ingests live simulated IoT/app events into ClickHouse for sub-second rollups.", checks: ["Streaming producer & consumer", "Materialized rollup tables", "Live Grafana anomaly panels"], bullet: "Built a streaming analytics pipeline with Redpanda and ClickHouse delivering sub-second p99 latency metrics." },
+        { title: "Data Quality & Schema Drift Monitor", lvl: "Advanced", st: "SQL & Data", stack: "Python, Great Expectations, SQL, Slack", desc: "Detects null spikes, fresh-data delays, and unexpected column changes before dashboards break.", checks: ["Freshness & volume checks", "Schema drift diff alerts", "HTML validation report"], bullet: "Implemented an automated data observability suite catching schema drift and null-rate anomalies prior to BI refresh." },
+
+        // DEVOPS & SYSTEMS (9)
+        { title: "One-Command Dockerized Full-Stack Starter", lvl: "Beginner", st: "DevOps", stack: "Docker, Compose, Nginx, Postgres", desc: "Production-grade reverse proxy + API + Postgres + healthchecks ready in 1 command.", checks: ["Multi-stage slim Dockerfiles", "Nginx reverse proxy & gzip", "Healthchecks & named volumes"], bullet: "Packaged a multi-container Docker Compose stack with Nginx reverse proxying and health-checked PostgreSQL startup." },
+        { title: "Zero-Downtime CI/CD Pipeline Template", lvl: "Beginner", st: "DevOps", stack: "GitHub Actions, Docker, Trivy", desc: "Automates lint, unit tests, container vulnerability scanning, and tagged releases.", checks: ["Cached dependency builds", "Trivy CVE security scan", "Automated semantic release"], bullet: "Configured a GitHub Actions CI/CD pipeline with Trivy vulnerability scanning cutting deployment time by 80%." },
+        { title: "Linux Server Health & Uptime Monitor", lvl: "Beginner", st: "DevOps", stack: "Bash / Python, Cron, Webhook", desc: "Monitors CPU, RAM, disk %, SSL expiry, and HTTP endpoints with instant outage alerts.", checks: ["HTTP + SSL cert expiry checks", "Disk & memory thresholds", "Discord/Telegram alert payload"], bullet: "Built a lightweight server & SSL uptime monitor detecting endpoint failures and expiring certificates within 60 seconds." },
+        { title: "Infrastructure-as-Code Cloud VPC (Terraform)", lvl: "Intermediate", st: "DevOps", stack: "Terraform, AWS / GCP, GitHub Actions", desc: "Provisions public/private subnets, security groups, and managed DB declaratively.", checks: ["Modular Terraform networking", "Remote state locking", "Automated terraform plan on PR"], bullet: "Codified a multi-AZ cloud VPC and private database tier in Terraform with automated PR plan validation." },
+        { title: "Reverse Proxy & Load Balancer from Scratch", lvl: "Intermediate", st: "DevOps", stack: "Go / Node.js, HTTP, Healthchecks", desc: "Implements Round-Robin & Least-Connections load balancing with automatic failover.", checks: ["Round-Robin & Least-Conn routing", "Active backend health checks", "Graceful shutdown draining"], bullet: "Engineered a concurrent HTTP load balancer in Go with active health checks and automatic unhealthy-node failover." },
+        { title: "Self-Hosted Status Page & Incident Tracker", lvl: "Intermediate", st: "DevOps", stack: "Next.js, SQLite, Cron Workers", desc: "Public 90-day uptime bar chart, incident timeline, and RSS/webhook subscriber alerts.", checks: ["90-day uptime SLA bar chart", "Incident status updates", "Automated ping probes"], bullet: "Shipped a lightweight status page tracking 90-day SLA uptime bars and automated incident notifications." },
+        { title: "Kubernetes Microservices Observability Stack", lvl: "Advanced", st: "DevOps", stack: "K8s, Helm, Prometheus, Grafana", desc: "Deploys 3 microservices with HPA autoscaling, Prometheus metrics, and OpenTelemetry traces.", checks: ["Helm chart & HPA autoscaling", "Prometheus + Grafana dashboards", "Distributed request tracing"], bullet: "Deployed a Kubernetes microservices stack with Helm, HPA autoscaling, and Prometheus/Grafana observability." },
+        { title: "GitOps Deployment Pipeline with ArgoCD", lvl: "Advanced", st: "DevOps", stack: "Kubernetes, ArgoCD, GitHub Actions", desc: "Declarative cluster state synced from Git with instant rollback and drift self-healing.", checks: ["Automated Git-to-cluster sync", "Drift detection & self-heal", "1-click revision rollback"], bullet: "Implemented a GitOps delivery workflow using ArgoCD enabling declarative cluster state and instant rollbacks." },
+        { title: "Chaos Engineering Latency & Failure Injector", lvl: "Advanced", st: "DevOps", stack: "Go, Proxy, Docker", desc: "Fault-injection proxy that simulates 500ms latency, dropped packets, and 503 storms safely.", checks: ["Configurable fault percentages", "Latency jitter simulation", "Resilience test report"], bullet: "Built a chaos-testing HTTP proxy simulating latency spikes and 503 outages to verify client retry & circuit-breaker logic." }
+      ];
+
+      let lvl = "All", st = "All";
+      const grid = document.getElementById("pjGrid");
+      const search = document.getElementById("pjSearch");
+      const countEl = document.getElementById("pjCount");
+
+      function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+      function render() {
+        const q = (search.value || "").trim().toLowerCase();
+        const items = PROJECTS.filter((p) => {
+          const okL = lvl === "All" || p.lvl === lvl;
+          const okS = st === "All" || p.st === st;
+          const okQ = !q || (p.title + " " + p.desc + " " + p.stack + " " + p.bullet).toLowerCase().includes(q);
+          return okL && okS && okQ;
+        });
+
+        countEl.textContent = `Showing ${items.length} of ${PROJECTS.length} curated project ideas`;
+        grid.innerHTML = items.length ? items.map((p, idx) => {
+          const cls = p.lvl === "Beginner" ? "pill-success" : p.lvl === "Intermediate" ? "pill-warning" : "pill-danger";
+          return `<article class="hub-card">
+            <div class="hub-card-top">
+              <span class="hub-tag">${esc(p.st)}</span>
+              <span class="pill ${cls}">${esc(p.lvl)}</span>
+            </div>
+            <h2>${esc(p.title)}</h2>
+            <p>${esc(p.desc)}</p>
+            <div style="font-size:0.77rem;font-family:var(--font-mono);color:var(--accent);font-weight:600">Stack: ${esc(p.stack)}</div>
+            <ul style="margin:0.25rem 0;padding-left:1.15rem;font-size:0.82rem;color:var(--text-muted);line-height:1.55">
+              ${p.checks.map((c) => `<li>${esc(c)}</li>`).join("")}
+            </ul>
+            <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:10px;padding:0.65rem 0.75rem;font-size:0.79rem;color:var(--text);line-height:1.45">
+              <strong style="display:block;font-size:0.72rem;color:var(--text-muted);margin-bottom:0.2rem">ATS RESUME BULLET:</strong>
+              “${esc(p.bullet)}”
+            </div>
+            <div class="hub-card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-bullet="${idx}">Copy ATS Bullet</button>
+              <a href="../tools/resume-builder.html" class="btn btn-sm">Add to Resume →</a>
+            </div>
+          </article>`;
+        }).join("") : `<div class="hub-card" style="grid-column:1/-1;text-align:center"><p>No matching project ideas found.</p></div>`;
+
+        grid.querySelectorAll("[data-bullet]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const p = items[Number(b.dataset.bullet)];
+            if (p) window.copyText(`• ${p.bullet}`, "Copied ATS resume bullet!");
+          });
+        });
+      }
+
+      document.querySelectorAll("#pjLevel .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#pjLevel .cat-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active"); lvl = b.dataset.lvl; render();
+        });
+      });
+      document.querySelectorAll("#pjStack .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#pjStack .cat-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active"); st = b.dataset.st; render();
+        });
+      });
+      search.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

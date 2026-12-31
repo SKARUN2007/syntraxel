@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech &amp; Finance "X vs Y" Comparisons Hub | Syntraxel</title>
+  <meta name="description" content="Clear side-by-side comparisons of REST vs GraphQL vs gRPC, SQL vs NoSQL, JSON vs YAML vs TOML, JWT vs Cookies, Docker vs VMs, SIP vs Lumpsum, and Old vs New Tax Regime." />
+  <link rel="canonical" href="https://syntraxel.vercel.app/compare/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home">Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../simulators/index.html">Simulators</a>
+        <a href="../compare/index.html" class="active">Compare</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../projects/index.html">Projects</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span><span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="hub-shell">
+    <section class="hub-hero">
+      <h1>Tech &amp; Finance "X vs Y" Comparisons</h1>
+      <p>Zero-fluff side-by-side tables and decision rules to help you pick the right architecture, database, or investment strategy — linked directly to Syntraxel's free tools.</p>
+      <div class="hub-controls">
+        <input id="cmpSearch" class="input hub-search" type="search" placeholder="Search comparisons (e.g. REST, SQL, Docker, SIP, Tax)..." aria-label="Search comparisons" />
+        <div class="category-bar" style="margin:0" id="cmpCats">
+          <button type="button" class="cat-pill active" data-cat="All">All (9)</button>
+          <button type="button" class="cat-pill" data-cat="Tech">Tech &amp; CS (6)</button>
+          <button type="button" class="cat-pill" data-cat="Finance">Finance &amp; Tax (3)</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="topBanner" style="margin-bottom:1.5rem" aria-label="Advertisement"></div>
+    <section class="hub-grid" id="cmpGrid">
+      <article class="hub-card" data-cat="Tech" data-search="rest vs graphql vs grpc: complete api comparison guide compare rest, graphql, and grpc on payload format, caching, performance, streaming, and real-world use cases to pick the right api architecture. tech">
+        <div class="hub-card-top"><span class="hub-tag">Tech</span><span class="hub-meta">Side-by-Side</span></div>
+        <h2><a href="rest-vs-graphql-vs-grpc.html" style="text-decoration:none;color:inherit">REST vs GraphQL vs gRPC: Complete API Comparison Guide</a></h2>
+        <p>Compare REST, GraphQL, and gRPC on payload format, caching, performance, streaming, and real-world use cases to pick the right API architecture.</p>
+        <div class="hub-card-actions">
+          <a href="rest-vs-graphql-vs-grpc.html" class="btn btn-primary btn-sm">Compare Now →</a>
+          <a href="../tools/api-tester.html" class="btn btn-sm">Open Tool</a>
+        </div>
+      </article>
+      <article class="hub-card" data-cat="Tech" data-search="sql vs nosql databases: schema, scaling &amp; when to use each understand the real differences between relational sql (postgresql, mysql) and nosql (mongodb, redis, dynamodb) for system design and interviews. tech">
+        <div class="hub-card-top"><span class="hub-tag">Tech</span><span class="hub-meta">Side-by-Side</span></div>
+        <h2><a href="sql-vs-nosql.html" style="text-decoration:none;color:inherit">SQL vs NoSQL Databases: Schema, Scaling &amp; When to Use Each</a></h2>
+        <p>Understand the real differences between relational SQL (PostgreSQL, MySQL) and NoSQL (MongoDB, Redis, DynamoDB) for system design and interviews.</p>
+        <div class="hub-card-actions">
+          <a href="sql-vs-nosql.html" class="btn btn-primary btn-sm">Compare Now →</a>
+          <a href="../tools/sql-lab.html" class="btn btn-sm">Open Tool</a>
+        </div>
+      </article>
+      <article class="hub-card" data-cat="Tech" data-search="json vs yaml vs toml: which config format should you use? compare json, yaml, and toml on readability, comments, type safety, and speed for apis, kubernetes, github actions, and python/rust configs. tech">
+        <div class="hub-card-top"><span class="hub-tag">Tech</span><span class="hub-meta">Side-by-Side</span></div>
+        <h2><a href="json-vs-yaml-vs-toml.html" style="text-decoration:none;color:inherit">JSON vs YAML vs TOML: Which Config Format Should You Use?</a></h2>
+        <p>Compare JSON, YAML, and TOML on readability, comments, type safety, and speed for APIs, Kubernetes, GitHub Actions, and Python/Rust configs.</p>
+        <div class="hub-card-actions">
+          <a href="json-vs-yaml-vs-toml.html" class="btn btn-primary btn-sm">Compare Now →</a>
+          <a href="../tools/json.html" class="btn btn-sm">Open Tool</a>
+        </div>
+      </article>
+      <article class="hub-card" data-cat="Tech" data-search="jwt vs session cookies: which authentication is safer? compare stateless json web tokens (jwt) and server-side session cookies on security, revocation, scalability, and xss/csrf protection. tech">
+        <div class="hub-card-top"><span class="hub-tag">Tech</span><span class="hub-meta">Side-by-Side</span></div>
+        <h2><a href="jwt-vs-session-cookies.html" style="text-decoration:none;color:inherit">JWT vs Session Cookies: Which Authentication Is Safer?</a></h2>
+        <p>Compare stateless JSON Web Tokens (JWT) and server-side Session Cookies on security, revocation, scalability, and XSS/CSRF protection.</p>
+        <div class="hub-card-actions">
+          <a href="jwt-vs-session-cookies.html" class="btn btn-primary btn-sm">Compare Now →</a>
+          <a href="../tools/jwt.html" class="btn btn-sm">Open Tool</a>
+        </div>
+      </article>
+      <article class="hub-card" data-cat="Tech" data-search="docker containers vs virtual machines (vms) explained compare docker containers and virtual machines on boot speed, ram overhead, kernel isolation, and cloud cost. tech">
+        <div class="hub-card-top"><span class="hub-tag">Tech</span><span class="hub-meta">Side-by-Side</span></div>
+        <h2><a href="docker-vs-virtual-machines.html" style="text-decoration:none;color:inherit">Docker Containers vs Virtual Machines (VMs) Explained</a></h2>
+        <p>Compare Docker containers and Virtual Machines on boot speed, RAM overhead, kernel isolation, and cloud cost.</p>
+        <div class="hub-card-actions">
+          <a href="docker-vs-virtual-machines.html" class="btn btn-primary btn-sm">Compare Now →</a>
+          <a href="../tools/docker-compose.html" class="btn btn-sm">Open Tool</a>
+        </div>
+      </article>
+      <article class="hub-card" data-cat="Tech" data-search="git merge vs git rebase: visual difference &amp; golden rule learn when to use git merge vs git rebase to keep your commit history clean without breaking your teammates' branches. tech">
+        <div class="hub-card-top"><span class="hub-tag">Tech</span><span class="hub-meta">Side-by-Side</span></div>
+        <h2><a href="git-merge-vs-rebase.html" style="text-decoration:none;color:inherit">Git Merge vs Git Rebase: Visual Difference &amp; Golden Rule</a></h2>
+        <p>Learn when to use git merge vs git rebase to keep your commit history clean without breaking your teammates' branches.</p>
+        <div class="hub-card-actions">
+          <a href="git-merge-vs-rebase.html" class="btn btn-primary btn-sm">Compare Now →</a>
+          <a href="../tools/git-visualizer.html" class="btn btn-sm">Open Tool</a>
+        </div>
+      </article>
+      <article class="hub-card" data-cat="Finance" data-search="sip vs lumpsum investing: which gives better returns? compare systematic investment plans (sip) and lumpsum investing on market timing risk, rupee cost averaging, and long-term wealth creation. finance">
+        <div class="hub-card-top"><span class="hub-tag">Finance</span><span class="hub-meta">Side-by-Side</span></div>
+        <h2><a href="sip-vs-lumpsum.html" style="text-decoration:none;color:inherit">SIP vs Lumpsum Investing: Which Gives Better Returns?</a></h2>
+        <p>Compare Systematic Investment Plans (SIP) and Lumpsum investing on market timing risk, rupee cost averaging, and long-term wealth creation.</p>
+        <div class="hub-card-actions">
+          <a href="sip-vs-lumpsum.html" class="btn btn-primary btn-sm">Compare Now →</a>
+          <a href="../tools/sip-calc.html" class="btn btn-sm">Open Tool</a>
+        </div>
+      </article>
+      <article class="hub-card" data-cat="Finance" data-search="old vs new tax regime (india): which saves you more tax? side-by-side comparison of old vs new income tax regimes on slab rates, section 80c/hra deductions, and the breakeven rule for salaried employees. finance">
+        <div class="hub-card-top"><span class="hub-tag">Finance</span><span class="hub-meta">Side-by-Side</span></div>
+        <h2><a href="old-vs-new-tax-regime.html" style="text-decoration:none;color:inherit">Old vs New Tax Regime (India): Which Saves You More Tax?</a></h2>
+        <p>Side-by-side comparison of Old vs New Income Tax Regimes on slab rates, Section 80C/HRA deductions, and the breakeven rule for salaried employees.</p>
+        <div class="hub-card-actions">
+          <a href="old-vs-new-tax-regime.html" class="btn btn-primary btn-sm">Compare Now →</a>
+          <a href="../tools/salary-calc.html" class="btn btn-sm">Open Tool</a>
+        </div>
+      </article>
+      <article class="hub-card" data-cat="Finance" data-search="renting vs buying a home: financial math &amp; the 5% rule compare renting vs buying a house using emi interest, rental yield, down-payment opportunity cost, and the 5% rule. finance">
+        <div class="hub-card-top"><span class="hub-tag">Finance</span><span class="hub-meta">Side-by-Side</span></div>
+        <h2><a href="renting-vs-buying-home.html" style="text-decoration:none;color:inherit">Renting vs Buying a Home: Financial Math &amp; The 5% Rule</a></h2>
+        <p>Compare renting vs buying a house using EMI interest, rental yield, down-payment opportunity cost, and the 5% rule.</p>
+        <div class="hub-card-actions">
+          <a href="renting-vs-buying-home.html" class="btn btn-primary btn-sm">Compare Now →</a>
+          <a href="../tools/emi-calc.html" class="btn btn-sm">Open Tool</a>
+        </div>
+      </article>
+    </section>
+    <div class="ad-slot-wrapper" data-ad-slot="footerBanner" style="margin-top:1.75rem" aria-label="Advertisement"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools, tutorials, simulators &amp; comparisons.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../simulators/index.html">Simulators</a>
+        <a href="../compare/index.html">Compare</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="../templates/index.html">Templates</a>
+        <a href="../interview/index.html">Interview</a>
+        <a href="../daily/index.html">Daily</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/site.js"></script>
+  <script>
+    (function () {
+      let cat = "All";
+      const search = document.getElementById("cmpSearch");
+      const cards = [...document.querySelectorAll("#cmpGrid .hub-card")];
+      function filter() {
+        const q = (search.value || "").trim().toLowerCase();
+        cards.forEach((c) => {
+          c.style.display = (cat === "All" || c.dataset.cat === cat) && (!q || c.dataset.search.includes(q)) ? "" : "none";
+        });
+      }
+      document.querySelectorAll("#cmpCats .cat-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#cmpCats .cat-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active"); cat = b.dataset.cat; filter();
+        });
+      });
+      search.addEventListener("input", filter);
+    })();
+  </script>
+</body>
+</html>
