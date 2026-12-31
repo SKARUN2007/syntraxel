@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savings Goal Calc — Free Online Tool | Syntraxel</title>
+  <meta name="description" content="Find the exact monthly savings required to hit any financial target with compounding. Free, fast, no sign-up required — runs directly in your browser on Syntraxel." />
+  <meta name="keywords" content="savings goal planner compound finance monthly target, savings goal calc, free online tool, syntraxel" />
+  <link rel="canonical" href="https://syntraxel.vercel.app/tools/savings-goal.html" />
+  <meta property="og:title" content="Savings Goal Calc — Free Online Tool | Syntraxel" />
+  <meta property="og:description" content="Find the exact monthly savings required to hit any financial target with compounding. Free, fast, no sign-up required — runs directly in your browser on Syntraxel." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://syntraxel.vercel.app/tools/savings-goal.html" />
+  <meta property="og:image" content="https://syntraxel.vercel.app/syntraxel-cover-1200x400.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Savings Goal Calc — Free Online Tool | Syntraxel" />
+  <meta name="twitter:description" content="Find the exact monthly savings required to hit any financial target with compounding. Free, fast, no sign-up required — runs directly in your browser on Syntraxel." />
+  <meta name="twitter:image" content="https://syntraxel.vercel.app/syntraxel-cover-1200x400.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#f4f7fb" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Savings Goal Calc — Syntraxel","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","url":"https://syntraxel.vercel.app/tools/savings-goal.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Find the exact monthly savings required to hit any financial target with compounding. Free, fast, no sign-up required — runs directly in your browser on Syntraxel."},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the Savings Goal Calc tool on Syntraxel completely free?","acceptedAnswer":{"@type":"Answer","text":"Yes, Savings Goal Calc is 100% free to use with no logins, no watermarks, and no usage limits."}},{"@type":"Question","name":"Is my data private when using Savings Goal Calc?","acceptedAnswer":{"@type":"Answer","text":"Yes. Syntraxel processes your inputs directly inside your web browser using native Web APIs so your data stays on your device."}},{"@type":"Question","name":"Can I use Savings Goal Calc on mobile or offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Syntraxel is mobile-responsive and installable as a Progressive Web App (PWA) for fast access anytime."}}]}]</script>
+  <script>window.INITIAL_TOOL_ID = "savings-goal";</script>
+  <script src="../config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#home" class="brand">
+        <span class="brand-icon"><img src="../favicon.svg" alt="Syntraxel" /></span>
+        <span data-site-name>Syntraxel</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="../index.html#home" class="active">Tools</a>
+        <a href="../index.html#compiler">Compiler</a>
+        <a href="../index.html#playground">Playground</a>
+        <a href="../index.html#quiz">Quiz</a>
+        <a href="../index.html#cheatsheets">Cheat Sheets</a>
+        <a href="../guides.html">Guides</a>
+      </nav>
+      <div class="header-actions">
+        <button id="openSearchBtn" class="search-trigger" type="button" aria-label="Quick switch tool" title="Quick switch (⌘K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button id="openShortcutsBtn" class="icon-btn" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle color theme" title="Switch to dark mode">🌙</button>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span>
+          <span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Tools navigation">
+      <div class="sidebar-search-wrap">
+        <input id="sidebarSearch" class="sidebar-search" type="search" placeholder="Filter 150 tools..." aria-label="Filter tools" />
+      </div>
+      <div class="sidebar-label">Navigation</div>
+      <nav id="toolNav" class="tool-nav"></nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="ad-slot-wrapper" data-ad-slot="topBanner" aria-label="Advertisement"></div>
+
+      <section id="toolWorkspace" class="tool-panel" aria-live="polite">
+        <div class="tool-header">
+          <div>
+            <h1 class="tool-title">Savings Goal Calc</h1>
+            <p class="tool-desc">Find the exact monthly savings required to hit any financial target with compounding.</p>
+          </div>
+        </div>
+        <p style="color:var(--text-muted)">Loading Savings Goal Calc...</p>
+      </section>
+
+      <div class="support-banner">
+        <div>
+          <strong>Saved you a few minutes?</strong>
+          <span>Keep <span data-site-name>Syntraxel</span> 100% free, fast, and login-free forever.</span>
+        </div>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+          <span>☕</span>
+          <span data-support-label>Buy me a coffee</span>
+        </a>
+      </div>
+
+      <div class="ad-slot-wrapper" data-ad-slot="inContent" aria-label="Advertisement"></div>
+
+      <article id="toolGuide" class="guide-section">
+        <h2>About Savings Goal Calc</h2>
+        <p>Find the exact monthly savings required to hit any financial target with compounding. Free, fast, no sign-up required — runs directly in your browser on Syntraxel.</p>
+        <h3>Frequently Asked Questions</h3>
+        <ul>
+          <li><strong>Is the Savings Goal Calc tool on Syntraxel completely free?</strong> Yes, Savings Goal Calc is 100% free to use with no logins, no watermarks, and no usage limits.</li>
+          <li><strong>Is my data private when using Savings Goal Calc?</strong> Yes. Syntraxel processes your inputs directly inside your web browser using native Web APIs so your data stays on your device.</li>
+          <li><strong>Can I use Savings Goal Calc on mobile or offline?</strong> Yes. Syntraxel is mobile-responsive and installable as a Progressive Web App (PWA) for fast access anytime.</li>
+        </ul>
+      </article>
+
+      <div class="ad-slot-wrapper" data-ad-slot="footerBanner" aria-label="Advertisement"></div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong><span data-site-name>Syntraxel</span></strong> — 150 free browser tools for developers, students &amp; creators.</div>
+      <div class="footer-links">
+        <a href="../index.html">All Tools</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../contact.html">Contact</a>
+        <a data-support-link href="https://buymeacoffee.com/syntraxel" target="_blank" rel="noopener noreferrer">☕ Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="searchModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Switch tool">
+    <div class="modal-box">
+      <input id="modalSearchInput" class="modal-input" type="text" placeholder="Type a tool name (e.g. json, emi, resume, compiler, qr)..." autocomplete="off" />
+      <div id="modalToolList" class="modal-list"></div>
+    </div>
+  </div>
+
+  <div id="shortcutsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <div class="modal-box" style="padding:1.25rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem">
+        <strong>Keyboard Shortcuts</strong>
+        <button id="closeShortcutsBtn" class="btn btn-sm" type="button">Esc</button>
+      </div>
+      <div class="kv-list">
+        <div class="kv-row" style="grid-template-columns:100px 1fr"><span class="kbd">⌘K / Ctrl+K</span><span style="font-size:0.86rem;color:var(--text-muted)">Open quick tool switcher</span></div>
+        <div class="kv-row" style="grid-template-columns:100px 1fr"><span class="kbd">/</span><span style="font-size:0.86rem;color:var(--text-muted)">Focus sidebar tool filter</span></div>
+        <div class="kv-row" style="grid-template-columns:100px 1fr"><span class="kbd">?</span><span style="font-size:0.86rem;color:var(--text-muted)">Toggle shortcuts help</span></div>
+        <div class="kv-row" style="grid-template-columns:100px 1fr"><span class="kbd">Esc</span><span style="font-size:0.86rem;color:var(--text-muted)">Close modal / exit Focus Mode</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/site.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/tools-extra.js"></script>
+  <script src="../js/tools-pro.js"></script>
+  <script src="../js/tools-creative.js"></script>
+  <script src="../js/tools-pack-1.js"></script>
+  <script src="../js/tools-pack-2.js"></script>
+  <script src="../js/tools-studio.js"></script>
+  <script src="../js/tools-visuals.js"></script>
+  <script src="../js/tools-everyday.js"></script>
+  <script src="../js/tools-compiler.js"></script>
+  <script src="../js/tools-labs.js"></script>
+  <script src="../js/tools-wow.js"></script>
+  <script src="../js/tools-pack-3.js"></script>
+  <script src="../js/app.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

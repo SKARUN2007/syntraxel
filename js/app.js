@@ -1460,7 +1460,10 @@ Backup: dev.team+alerts@cloud.io</textarea>
         favBtn.textContent = isFav ? "★ Pinned" : "☆ Pin";
         favBtn.addEventListener("click", () => toggleFavorite(tool.id));
 
-        const toolUrl = `${location.origin}${location.pathname}#${tool.id}`;
+        const shareBtnUrl = window.INITIAL_TOOL_ID && tool.id === window.INITIAL_TOOL_ID
+          ? `${location.origin}${location.pathname}`
+          : `${location.origin}/tools/${tool.id}.html`;
+        const toolUrl = shareBtnUrl;
         const shareText = `Check out ${tool.name} on Syntraxel — free browser tool!`;
         const shareWrap = document.createElement("div");
         shareWrap.className = "share-wrap";
@@ -1635,7 +1638,7 @@ Backup: dev.team+alerts@cloud.io</textarea>
       selectTool(id, false);
     });
 
-    const initial = location.hash.replace("#", "") || "home";
+    const initial = location.hash.replace("#", "") || window.INITIAL_TOOL_ID || "home";
     selectTool(initial, false);
   }
 
